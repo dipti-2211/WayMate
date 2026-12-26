@@ -1,4 +1,4 @@
-FROM node:24.21.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 WORKDIR /app
 COPY api/package*.json ./
 RUN npm ci --ignore-scripts --omit=dev --no-audit

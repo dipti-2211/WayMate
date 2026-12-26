@@ -1,0 +1,1220 @@
+Area,Source,Line,Column,Function or callback,Execution evidence
+Android,android/app/src/main/java/com/sheshield/app/WaymateApp.kt,12,18,onCreate,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/AppDatabase.kt,11,18,tripDao,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/AppDatabase.kt,15,26,migrate,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/AppDatabase.kt,28,26,migrate,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/AppDatabase.kt,32,13,get,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/Converters.kt,6,24,fromTripState,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/Converters.kt,7,24,toTripState,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,17,9,seal,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,25,9,open,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,35,17,context,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,36,9,encode,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,42,9,decode,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,49,18,observeActiveTrip,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,50,18,observeHistory,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,51,26,getActiveTrip,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,52,26,getTripById,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,53,26,upsert,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,54,26,savePlan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,57,26,getPlan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,60,17,context,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,61,26,enqueue,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,64,26,queued,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,67,17,decode,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,68,26,saveIncident,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,71,26,incidents,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/ProtectedTripDao.kt,72,26,getIncident,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,9,9,observeActiveTrip,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,11,17,getActiveTrip,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,12,71,observeHistory,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,13,70,getTripById,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,14,66,upsert,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,15,107,delete,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,16,66,savePlan,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,17,71,getPlan,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,18,65,enqueue,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,19,73,queued,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,20,59,acknowledge,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,21,66,saveIncident,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,22,55,incidents,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,23,66,deleteIncident,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,24,63,clearTripQueue,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripDao.kt,25,68,getIncident,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripModels.kt,142,14,checkedWalkingDistance,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripModels.kt,153,14,withDemoLimit,Executed
+Android,android/app/src/main/java/com/sheshield/app/data/model/TripModels.kt,199,9,route,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/NetworkClient.kt,19,9,create,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/NetworkClient.kt,66,9,message,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,29,18,protectedDao,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,31,9,origin,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,32,17,encrypt,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,39,31,read,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,59,9,circle,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,60,23,saveCircle,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,64,9,token,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,65,9,refreshToken,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,66,9,enrollment,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,68,23,configure,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,76,23,accept,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,80,23,acceptPersonal,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,86,17,saveSession,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,92,23,rotate,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/ServiceCredentials.kt,96,23,clear,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,8,49,logoutAll,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,9,49,deleteInstallation,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,10,31,ready,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,11,44,issueBackup,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,12,46,prepareRecovery,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,13,46,confirmRecovery,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,14,42,register,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,15,38,enroll,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,16,36,places,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,17,35,plan,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,18,48,compare,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,19,47,nearby,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,20,35,start,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,21,39,trip,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,22,50,location,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,23,23,command,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,24,37,incident,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,25,48,reroute,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,26,46,share,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,27,44,deliveryCheck,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,28,54,companionSms,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,29,47,companionMessage,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,30,48,revokeShares,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,31,47,arrival,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,32,42,deleteTrip,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,33,48,batteryHeartbeat,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,34,47,batteryWatch,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,35,42,batteryDemo,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,36,46,batteryDemoStatus,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/network/WaymateApi.kt,37,49,cancelBatteryDemo,Not measured
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,32,25,queue,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,39,13,get,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,41,17,json,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,42,17,active,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,43,9,contacts,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,44,17,saveContacts,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,51,9,demo,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,52,9,setDemo,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,54,17,enroll,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,63,17,requestPersonalCode,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,69,17,connectPersonal,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,78,17,issueBackup,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,84,25,recoveryRequest,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,90,17,prepareRecovery,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,95,17,confirmRecovery,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,102,17,configureService,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,106,17,disconnect,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,112,17,ready,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,114,17,checkWalkingRoute,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,123,17,search,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,125,17,sendBatteryHeartbeat,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,136,17,batteryWatch,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,137,17,startBatteryDemo,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,138,17,batteryDemoStatus,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,139,17,cancelBatteryDemo,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,140,17,plan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,145,17,comparePlan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,148,17,nearby,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,152,17,recordedPlan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,156,17,savedPlan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,157,17,start,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,168,17,fromRemote,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,177,17,updateLocation,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,182,17,uploadLocation,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,185,9,departureProtection,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,186,9,isDepartureCheck,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,188,17,rememberCheckIn,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,197,25,mergeRemote,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,220,17,rehearsalCheckIn,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,228,17,departureCheck,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,238,17,openScheduledWatch,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,244,17,armWatch,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,268,17,confirmSafe,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,294,9,quiet,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,295,9,arrivalChannel,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,296,9,arrivalKey,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,297,17,arrivalStatus,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,306,17,end,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,324,17,createSos,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,366,17,incident,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,375,25,cancelIncidentLocal,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,376,17,cancelSos,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,384,17,sync,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,436,25,markAlertFailure,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,441,17,repoError,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,442,17,nextDemoCheckIn,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,443,17,share,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,450,17,revokeShares,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,451,17,deliveryCheck,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,452,17,sendCompanion,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,463,17,companionMessage,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,464,17,reroute,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,478,17,acceptRoute,Not observed
+Android,android/app/src/main/java/com/sheshield/app/data/repository/TripRepository.kt,497,17,deleteTrip,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/BootReceiver.kt,11,18,onReceive,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/JourneyShake.kt,12,9,monitor,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/JourneyShake.kt,23,18,onSensorChanged,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/JourneyShake.kt,28,18,onAccuracyChanged,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/SyncWorker.kt,9,26,doWork,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/SyncWorker.kt,15,13,schedule,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,46,73,onLocationResult,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,47,18,onStartCommand,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,67,17,startTracking,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,138,17,status,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,149,25,handleFix,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,178,17,stopTracking,Not observed
+Android,android/app/src/main/java/com/sheshield/app/service/TripTrackingService.kt,179,18,onDestroy,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/MainActivity.kt,26,18,onCreate,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/MainActivity.kt,41,9,navigate,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/MainActivity.kt,42,9,requestLocation,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/MainActivity.kt,49,9,requestNotifications,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/MainActivity.kt,50,18,onNewIntent,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/MainActivity.kt,51,17,handleIntent,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/BatteryProtection.kt,12,17,show,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/BatteryProtection.kt,37,17,demo,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/ConditionPreviewUi.kt,8,9,color,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/ConditionPreviewUi.kt,9,9,detail,Executed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/ConditionPreviewUi.kt,18,9,show,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/ExposureStrip.kt,17,18,onDraw,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/JourneyArtwork.kt,12,18,onDraw,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/PracticeCall.kt,14,9,choose,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/PracticeCall.kt,25,17,show,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/PracticeCall.kt,40,13,stop,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/components/PracticeCall.kt,49,30,run,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/PracticeCall.kt,60,26,onPause,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteEvidenceDialog.kt,10,9,show,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteEvidenceDialog.kt,48,17,reportRow,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteEvidenceDialog.kt,55,17,reportList,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteEvidenceDialog.kt,58,17,about,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteEvidenceDialog.kt,76,17,report,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteEvidenceDialog.kt,92,17,link,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,85,17,lines,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,88,13,feature,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,93,17,source,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,94,9,routes,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,95,17,draw,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,107,9,detailLayer,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,108,17,drawDetails,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,123,17,updatePosition,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,124,9,avoidAreas,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,125,17,drawAvoidance,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,130,9,navigation,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,131,9,location,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,140,17,followPosition,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,150,9,recenter,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,151,9,endpoints,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,158,9,showPoint,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,159,9,destroy,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/RouteMapRenderer.kt,160,17,helpMarker,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,24,9,dp,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,25,9,color,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,26,9,background,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,27,9,col,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,28,9,row,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,29,9,text,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,34,9,title,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,35,9,space,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,36,9,card,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,40,9,button,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,49,9,glyph,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,52,9,symbol,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,55,9,icon,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,59,9,header,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,64,9,section,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,65,9,divider,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,66,9,rowItem,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,72,9,toggle,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,77,9,notice,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,82,9,input,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,87,9,scroll,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,88,9,badge,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,91,9,dialog,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,92,9,error,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,93,9,info,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,94,9,confirm,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,98,9,sheet,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/Ui.kt,106,9,riskColor,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,11,9,show,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,12,9,layer,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,15,9,area,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,22,9,hours,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,26,9,place,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,32,9,source,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/components/WalkingDetails.kt,33,9,evidence,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,40,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,92,18,onViewCreated,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,97,17,render,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,160,17,requestAlternative,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,164,17,nearbyPlaces,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,173,17,chooseReroute,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,182,17,showAlternatives,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,194,13,choiceLabel,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,200,13,describe,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,221,17,durationLabel,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,222,17,timeLeft,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,223,17,intervalLabel,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,224,17,stopRepeating,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,229,17,chooseWatch,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,258,17,callSomeone,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,267,17,guardians,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,300,17,shareCompanion,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,330,17,service,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,331,17,end,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,337,13,finish,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,363,18,onStart,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,364,18,onResume,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,365,18,onPause,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,366,18,onStop,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,367,18,onSaveInstanceState,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ActiveTripFragment.kt,368,18,onDestroyView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ContactsFragment.kt,13,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ContactsFragment.kt,28,17,render,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ContactsFragment.kt,43,17,edit,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ContactsFragment.kt,46,13,showArea,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/HistoryFragment.kt,11,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/HistoryFragment.kt,12,18,onViewCreated,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/HomeFragment.kt,11,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/HomeFragment.kt,42,18,onViewCreated,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/HomeFragment.kt,48,18,onDestroyView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,22,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,50,17,protectionLabel,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,51,17,departureOptions,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,59,18,onViewCreated,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,60,17,render,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,89,17,preferences,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,114,17,avoidArea,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,119,17,start,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,144,18,onStart,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,145,18,onResume,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,146,18,onPause,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,147,18,onStop,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,148,18,onSaveInstanceState,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/RouteComparisonFragment.kt,149,18,onDestroyView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SafetyTools.kt,10,20,safetyRows,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SafetyTools.kt,32,20,findHelp,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SafetyTools.kt,36,9,show,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SafetyTools.kt,47,13,open,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ScreenFragment.kt,17,9,page,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ScreenFragment.kt,18,9,runAction,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ScreenFragment.kt,19,9,share,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/ScreenFragment.kt,20,9,sos,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,22,17,reflectSms,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,24,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,88,17,openPolicy,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,98,17,secureCode,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,106,17,connection,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,239,18,onResume,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SettingsFragment.kt,246,18,onDestroyView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SosFragment.kt,22,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SosFragment.kt,44,18,onViewCreated,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SosFragment.kt,56,17,render,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/SosFragment.kt,83,18,onDestroyView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,18,18,onCreateView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,46,17,refresh,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,51,17,select,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,52,17,chooseEndpoint,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,55,17,search,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,70,17,currentLocation,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,73,17,chooseMap,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,84,17,recordedDemo,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,85,13,openDemo,Not measured
+Android,android/app/src/main/java/com/sheshield/app/ui/screens/TripPlanningFragment.kt,97,18,onDestroyView,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,17,9,startTracking,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,18,9,confirmSafe,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,19,9,silentSos,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,30,9,endTrip,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,40,9,clearPlan,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,41,9,chooseOrigin,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,42,9,chooseDestination,Not observed
+Android,android/app/src/main/java/com/sheshield/app/ui/viewmodel/TripViewModel.kt,43,9,reset,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/ArrivalPolicy.kt,10,9,channel,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/BatteryReading.kt,10,13,current,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/CheckInPolicy.kt,7,9,scheduled,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/CheckInPolicy.kt,9,9,schedule,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/CheckInPolicy.kt,16,9,openIfDue,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/CheckInPolicy.kt,19,9,pending,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/CheckInPolicy.kt,24,9,prompt,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/DepartureDetector.kt,9,9,update,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/HelpDirectory.kt,15,17,police,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/HelpDirectory.kt,28,9,nearest,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/LocationProvider.kt,14,30,awaitCurrentLocation,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/LocationProvider.kt,19,9,permitted,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/LocationProvider.kt,20,17,current,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,16,25,label,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,18,9,createChannels,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,23,17,open,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,24,17,action,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,25,9,tripNotification,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,28,9,updateTrip,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,29,9,showCheckInNotification,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,36,9,checkInsEnabled,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,40,9,cancelCheckInNotification,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,41,9,showSos,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/NotificationHelper.kt,43,9,resume,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/ShakeDetector.kt,11,9,sample,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/SimSosPolicy.kt,8,9,supported,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/SimSosPolicy.kt,11,9,setting,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/SimSosPolicy.kt,13,9,recipients,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/SmsHelper.kt,14,17,key,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/SmsHelper.kt,18,9,statuses,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/SmsHelper.kt,27,9,sendSosMessages,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/SmsHelper.kt,48,21,callbacks,Not measured
+Android,android/app/src/main/java/com/sheshield/app/util/SmsHelper.kt,62,18,onReceive,Not observed
+Android,android/app/src/main/java/com/sheshield/app/util/TripMath.kt,8,9,distance,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/TripMath.kt,13,9,project,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/TripMath.kt,29,9,validFix,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/TripMath.kt,30,9,bearing,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/TripMath.kt,35,9,movementBearing,Executed
+Android,android/app/src/main/java/com/sheshield/app/util/TripMath.kt,44,9,navigationBearing,Executed
+Backend,api/src/alert_messages.js,1,1,recordedTime,Executed
+Backend,api/src/alert_messages.js,7,1,spokenAge,Executed
+Backend,api/src/alert_messages.js,15,8,voiceAlertMessage,Executed
+Backend,api/src/alert_messages.js,17,19,coordinate,Executed
+Backend,api/src/alert_messages.js,17,75,callback replace,Executed
+Backend,api/src/alert_messages.js,30,8,smsAlertMessage,Executed
+Backend,api/src/app.js,27,14,digest,Executed
+Backend,api/src/app.js,28,19,equalSecret,Executed
+Backend,api/src/app.js,31,10,id,Executed
+Backend,api/src/app.js,32,13,point,Executed
+Backend,api/src/app.js,33,1,location,Executed
+Backend,api/src/app.js,34,1,cleanFix,Executed
+Backend,api/src/app.js,35,1,contacts,Executed
+Backend,api/src/app.js,36,40,callback map,Executed
+Backend,api/src/app.js,44,8,buildApp,Executed
+Backend,api/src/app.js,50,72,callback anonymous,Executed
+Backend,api/src/app.js,51,2,warmAddress,Executed
+Backend,api/src/app.js,51,95,callback then,Executed
+Backend,api/src/app.js,53,17,matches,Executed
+Backend,api/src/app.js,60,11,callback catch,Not observed
+Backend,api/src/app.js,61,2,activeBatterySms,Executed
+Backend,api/src/app.js,62,2,activeBatteryDemoSms,Executed
+Backend,api/src/app.js,63,2,cancelBatterySms,Executed
+Backend,api/src/app.js,65,24,callback addHook,Executed
+Backend,api/src/app.js,72,22,walkingStatus,Executed
+Backend,api/src/app.js,75,2,wantsPreview,Executed
+Backend,api/src/app.js,77,2,compareRoutes,Executed
+Backend,api/src/app.js,78,58,callback map,Executed
+Backend,api/src/app.js,79,62,callback every,Executed
+Backend,api/src/app.js,85,2,comparisonInput,Executed
+Backend,api/src/app.js,86,2,areaGeometry,Executed
+Backend,api/src/app.js,86,166,callback map,Executed
+Backend,api/src/app.js,86,211,callback find,Executed
+Backend,api/src/app.js,86,250,callback find,Executed
+Backend,api/src/app.js,87,2,combinedAvoidance,Executed
+Backend,api/src/app.js,87,130,callback flatMap,Executed
+Backend,api/src/app.js,88,2,checkAreaEndpoints,Executed
+Backend,api/src/app.js,88,76,callback some,Executed
+Backend,api/src/app.js,90,82,callback addContentTypeParser,Executed
+Backend,api/src/app.js,91,22,callback setErrorHandler,Executed
+Backend,api/src/app.js,96,2,worker,Executed
+Backend,api/src/app.js,97,2,owned,Executed
+Backend,api/src/app.js,98,2,saveTrip,Executed
+Backend,api/src/app.js,99,2,activeTrip,Executed
+Backend,api/src/app.js,100,2,command,Executed
+Backend,api/src/app.js,101,95,callback transaction,Executed
+Backend,api/src/app.js,106,2,addTimeline,Executed
+Backend,api/src/app.js,107,2,eligibilityFor,Executed
+Backend,api/src/app.js,115,2,smsConfigured,Executed
+Backend,api/src/app.js,116,2,createSmsAttempts,Executed
+Backend,api/src/app.js,130,2,arrivalActive,Executed
+Backend,api/src/app.js,135,2,queueArrival,Executed
+Backend,api/src/app.js,150,2,updateSms,Executed
+Backend,api/src/app.js,166,21,expiredAlert,Executed
+Backend,api/src/app.js,167,20,expiredCall,Executed
+Backend,api/src/app.js,168,2,createAttempt,Executed
+Backend,api/src/app.js,170,146,callback every,Executed
+Backend,api/src/app.js,174,45,callback some,Executed
+Backend,api/src/app.js,181,2,createSos,Executed
+Backend,api/src/app.js,184,78,callback find,Executed
+Backend,api/src/app.js,203,179,callback map,Executed
+Backend,api/src/app.js,208,2,updateAttempt,Executed
+Backend,api/src/app.js,221,2,presentSos,Executed
+Backend,api/src/app.js,221,65,callback map,Executed
+Backend,api/src/app.js,221,133,callback map,Executed
+Backend,api/src/app.js,224,2,healthy,Executed
+Backend,api/src/app.js,230,20,GET /health,Executed
+Backend,api/src/app.js,231,19,GET /ready,Executed
+Backend,api/src/app.js,238,50,POST /v1/delivery/check,Executed
+Backend,api/src/app.js,238,163,callback map,Executed
+Backend,api/src/app.js,239,50,GET /v1/evidence/status,Executed
+Backend,api/src/app.js,239,132,callback filter,Not observed
+Backend,api/src/app.js,239,322,callback filter,Not observed
+Backend,api/src/app.js,243,2,places,Executed
+Backend,api/src/app.js,257,41,POST /v1/plans,Executed
+Backend,api/src/app.js,263,31,callback some,Not observed
+Backend,api/src/app.js,263,46,callback some,Not measured
+Backend,api/src/app.js,266,41,callback map,Executed
+Backend,api/src/app.js,270,53,POST /v1/plans/:id/compare,Executed
+Backend,api/src/app.js,274,41,POST /v1/trips,Executed
+Backend,api/src/app.js,274,65,callback command,Executed
+Backend,api/src/app.js,276,52,callback find,Not observed
+Backend,api/src/app.js,277,32,callback find,Executed
+Backend,api/src/app.js,278,142,callback find,Executed
+Backend,api/src/app.js,281,40,GET /v1/trips,Executed
+Backend,api/src/app.js,281,93,callback sort,Not observed
+Backend,api/src/app.js,282,44,GET /v1/trips/:id,Executed
+Backend,api/src/app.js,283,54,POST /v1/trips/:id/contacts,Executed
+Backend,api/src/app.js,283,77,callback command,Executed
+Backend,api/src/app.js,285,23,callback revoke,Executed
+Backend,api/src/app.js,285,61,callback some,Not observed
+Backend,api/src/app.js,289,55,POST /v1/trips/:id/locations,Executed
+Backend,api/src/app.js,302,53,POST /v1/trips/:id/battery,Executed
+Backend,api/src/app.js,308,107,callback map,Executed
+Backend,api/src/app.js,308,158,callback map,Executed
+Backend,api/src/app.js,310,52,GET /v1/trips/:id/battery,Executed
+Backend,api/src/app.js,311,182,callback map,Executed
+Backend,api/src/app.js,311,233,callback map,Executed
+Backend,api/src/app.js,313,48,POST /v1/battery-demo,Executed
+Backend,api/src/app.js,314,139,callback find,Executed
+Backend,api/src/app.js,317,57,callback some,Not observed
+Backend,api/src/app.js,321,51,GET /v1/battery-demo/:id,Executed
+Backend,api/src/app.js,321,208,callback map,Executed
+Backend,api/src/app.js,322,54,DELETE /v1/battery-demo/:id,Executed
+Backend,api/src/app.js,323,2,deliveryStatus,Executed
+Backend,api/src/app.js,324,36,callback filter,Executed
+Backend,api/src/app.js,327,2,scheduleWatch,Executed
+Backend,api/src/app.js,343,2,openDueWatch,Executed
+Backend,api/src/app.js,349,55,POST /v1/trips/:id/check-ins,Executed
+Backend,api/src/app.js,349,78,callback command,Executed
+Backend,api/src/app.js,360,53,callback find,Executed
+Backend,api/src/app.js,376,72,POST /v1/trips/:id/check-ins/:eventId/resolve,Executed
+Backend,api/src/app.js,376,95,callback command,Executed
+Backend,api/src/app.js,394,49,POST /v1/trips/:id/end,Executed
+Backend,api/src/app.js,394,72,callback command,Executed
+Backend,api/src/app.js,400,52,GET /v1/trips/:id/arrival,Executed
+Backend,api/src/app.js,402,48,callback map,Executed
+Backend,api/src/app.js,404,47,DELETE /v1/trips/:id,Executed
+Backend,api/src/app.js,405,52,POST /v1/trips/:id/nearby,Executed
+Backend,api/src/app.js,410,53,POST /v1/trips/:id/reroute,Executed
+Backend,api/src/app.js,416,60,callback find,Executed
+Backend,api/src/app.js,428,30,callback filter,Executed
+Backend,api/src/app.js,428,101,callback every,Not observed
+Backend,api/src/app.js,428,171,callback some,Executed
+Backend,api/src/app.js,430,41,callback map,Executed
+Backend,api/src/app.js,431,25,callback forEach,Executed
+Backend,api/src/app.js,435,51,POST /v1/trips/:id/route,Executed
+Backend,api/src/app.js,435,74,callback command,Executed
+Backend,api/src/app.js,437,53,callback find,Executed
+Backend,api/src/app.js,445,39,POST /v1/sos,Executed
+Backend,api/src/app.js,445,62,callback command,Executed
+Backend,api/src/app.js,446,42,GET /v1/sos/:id,Executed
+Backend,api/src/app.js,447,2,cancelIncident,Executed
+Backend,api/src/app.js,448,60,callback revoke,Executed
+Backend,api/src/app.js,451,50,POST /v1/sos/:id/cancel,Executed
+Backend,api/src/app.js,451,73,callback command,Executed
+Backend,api/src/app.js,454,62,POST /internal/attempts/:id/claim,Executed
+Backend,api/src/app.js,457,28,callback transaction,Executed
+Backend,api/src/app.js,463,63,POST /internal/attempts/:id/result,Executed
+Backend,api/src/app.js,468,57,POST /internal/sms/:id/claim,Executed
+Backend,api/src/app.js,468,86,callback transaction,Executed
+Backend,api/src/app.js,481,58,POST /internal/sms/:id/result,Executed
+Backend,api/src/app.js,487,59,POST /v1/trips/:id/companion-sms,Executed
+Backend,api/src/app.js,487,82,callback command,Executed
+Backend,api/src/app.js,491,27,callback some,Executed
+Backend,api/src/app.js,493,58,callback find,Executed
+Backend,api/src/app.js,500,52,GET /v1/companion-sms/:id,Executed
+Backend,api/src/app.js,501,2,validateSignature,Executed
+Backend,api/src/app.js,504,56,callback map,Executed
+Backend,api/src/app.js,508,2,validateTwilio,Executed
+Backend,api/src/app.js,513,40,POST /v1/provider/twilio/status,Executed
+Backend,api/src/app.js,514,37,POST /v1/provider/twilio/ack,Executed
+Backend,api/src/app.js,518,44,POST /v1/provider/twilio/sms-status,Executed
+Backend,api/src/app.js,524,15,callback register,Executed
+Backend,api/src/app.js,527,56,callback addContentTypeParser,Executed
+Backend,api/src/app.js,531,57,POST /v1/trips/:id/share,Executed
+Backend,api/src/app.js,536,31,GET /share/:token/data,Executed
+Backend,api/src/app.js,541,37,POST /share/:token/companion,Executed
+Backend,api/src/app.js,541,66,callback transaction,Executed
+Backend,api/src/app.js,548,53,DELETE /v1/trips/:id/share,Executed
+Backend,api/src/app.js,548,82,callback transaction,Executed
+Backend,api/src/app.js,556,26,GET /share/:token,Executed
+Backend,api/src/app.js,560,2,checkDeadlines,Executed
+Backend,api/src/app.js,565,155,callback transaction,Executed
+Backend,api/src/app.js,575,41,callback map,Executed
+Backend,api/src/app.js,584,23,callback transaction,Executed
+Backend,api/src/app.js,588,2,sendVoice,Executed
+Backend,api/src/app.js,596,2,tick,Executed
+Backend,api/src/app.js,617,50,callback some,Executed
+Backend,api/src/app.js,646,56,callback setInterval,Executed
+Backend,api/src/app.js,648,42,callback catch,Not observed
+Backend,api/src/app.js,648,79,callback finally,Executed
+Backend,api/src/app.js,650,34,callback catch,Not observed
+Backend,api/src/app.js,650,71,callback finally,Executed
+Backend,api/src/app.js,653,24,callback addHook,Executed
+Backend,api/src/app.js,654,50,callback decorate,Executed
+Backend,api/src/backup.js,11,1,check,Executed
+Backend,api/src/backup.js,15,8,snapshot,Executed
+Backend,api/src/backup.js,28,8,restore,Executed
+Backend,api/src/backup.js,45,8,scheduledSnapshot,Executed
+Backend,api/src/backup.js,57,33,callback sort,Executed
+Backend,api/src/backup.js,75,23,callback Promise,Not observed
+Backend,api/src/battery_watch.js,5,8,batteryHeartbeat,Executed
+Backend,api/src/battery_watch.js,20,8,batterySmsMessage,Executed
+Backend,api/src/boundary.js,7,1,origin,Executed
+Backend,api/src/boundary.js,13,8,validateRuntime,Executed
+Backend,api/src/boundary.js,40,8,boundary,Executed
+Backend,api/src/boundary.js,51,24,callback addHook,Executed
+Backend,api/src/boundary.js,55,26,callback addHook,Executed
+Backend,api/src/boundary.js,82,30,callback addHook,Executed
+Backend,api/src/boundary.js,88,25,callback setNotFoundHandler,Executed
+Backend,api/src/condition_preview.js,6,22,key,Executed
+Backend,api/src/condition_preview.js,7,14,length,Executed
+Backend,api/src/condition_preview.js,8,19,interpolate,Executed
+Backend,api/src/condition_preview.js,9,12,same,Executed
+Backend,api/src/condition_preview.js,13,8,conditionPreview,Executed
+Backend,api/src/condition_preview.js,14,133,callback anonymous,Not observed
+Backend,api/src/condition_preview.js,14,152,callback map,Not measured
+Backend,api/src/condition_preview.js,20,41,callback filter,Executed
+Backend,api/src/condition_preview.js,20,92,callback some,Executed
+Backend,api/src/condition_preview.js,31,2,match,Executed
+Backend,api/src/condition_preview.js,37,45,callback map,Executed
+Backend,api/src/condition_preview.js,40,19,callback sort,Executed
+Backend,api/src/condition_preview.js,41,29,callback some,Executed
+Backend,api/src/condition_preview.js,44,2,assess,Executed
+Backend,api/src/condition_preview.js,48,3,add,Executed
+Backend,api/src/condition_preview.js,65,39,callback flatMap,Executed
+Backend,api/src/condition_preview.js,65,102,callback sort,Executed
+Backend,api/src/condition_preview.js,69,33,callback filter,Executed
+Backend,api/src/condition_preview.js,69,87,callback map,Executed
+Backend,api/src/condition_preview.js,69,112,callback find,Executed
+Backend,api/src/condition_preview.js,69,155,callback sort,Executed
+Backend,api/src/condition_preview.js,86,36,callback filter,Executed
+Backend,api/src/condition_preview.js,86,68,callback map,Executed
+Backend,api/src/condition_preview.js,86,162,callback sort,Executed
+Backend,api/src/condition_preview.js,87,28,callback map,Executed
+Backend,api/src/condition_preview.js,90,9,callback anonymous,Executed
+Backend,api/src/condition_preview.js,92,35,callback some,Executed
+Backend,api/src/condition_preview.js,93,40,callback map,Executed
+Backend,api/src/condition_preview.js,94,32,callback filter,Executed
+Backend,api/src/condition_preview.js,96,16,burden,Executed
+Backend,api/src/condition_preview.js,97,17,callback sort,Executed
+Backend,api/src/condition_preview.js,98,51,callback reduce,Executed
+Backend,api/src/delivery.js,3,8,deliveryAvailability,Executed
+Backend,api/src/delivery.js,16,69,callback map,Executed
+Backend,api/src/delivery.js,23,8,trialRecipientRegistry,Executed
+Backend,api/src/delivery.js,25,3,refresh,Executed
+Backend,api/src/delivery.js,29,14,callback anonymous,Executed
+Backend,api/src/delivery.js,35,9,get,Executed
+Backend,api/src/delivery.js,40,54,callback map,Executed
+Backend,api/src/delivery.js,40,80,callback filter,Executed
+Backend,api/src/delivery.js,49,26,notice,Executed
+Backend,api/src/deviation.js,5,8,protection,Executed
+Backend,api/src/deviation.js,10,8,departureDistance,Executed
+Backend,api/src/deviation.js,12,49,callback map,Executed
+Backend,api/src/deviation.js,14,8,validateDeparture,Executed
+Backend,api/src/deviation.js,39,8,departureContacts,Executed
+Backend,api/src/deviation.js,42,17,distance,Executed
+Backend,api/src/deviation.js,47,27,callback toSorted,Executed
+Backend,api/src/evidence.js,6,14,date,Executed
+Backend,api/src/evidence.js,11,15,https,Executed
+Backend,api/src/evidence.js,12,17,present,Executed
+Backend,api/src/evidence.js,13,21,boundsValid,Executed
+Backend,api/src/evidence.js,14,16,inside,Executed
+Backend,api/src/evidence.js,17,8,auditDataset,Executed
+Backend,api/src/evidence.js,20,18,reject,Executed
+Backend,api/src/evidence.js,52,40,callback filter,Executed
+Backend,api/src/evidence.js,52,69,callback filter,Executed
+Backend,api/src/evidence.js,52,90,callback findIndex,Executed
+Backend,api/src/evidence.js,66,8,subdivideRoute,Executed
+Backend,api/src/evidence.js,76,57,callback map,Executed
+Backend,api/src/evidence.js,76,101,callback map,Executed
+Backend,api/src/evidence.js,79,8,assessRoute,Executed
+Backend,api/src/evidence.js,82,59,callback filter,Executed
+Backend,api/src/evidence.js,85,34,callback map,Executed
+Backend,api/src/evidence.js,92,46,callback filter,Executed
+Backend,api/src/evidence.js,93,19,callback every,Executed
+Backend,api/src/evidence.js,96,37,callback filter,Executed
+Backend,api/src/evidence.js,108,47,callback map,Executed
+Backend,api/src/evidence.js,114,48,callback filter,Executed
+Backend,api/src/evidence.js,114,109,callback some,Executed
+Backend,api/src/evidence.js,115,44,callback map,Executed
+Backend,api/src/evidence.js,119,51,callback filter,Executed
+Backend,api/src/evidence.js,119,70,callback some,Executed
+Backend,api/src/evidence.js,119,98,callback map,Executed
+Backend,api/src/evidence.js,128,8,labelRoutes,Executed
+Backend,api/src/evidence.js,129,40,callback map,Executed
+Backend,api/src/evidence.js,130,17,windows,Executed
+Backend,api/src/evidence.js,130,74,callback map,Not observed
+Backend,api/src/evidence.js,131,33,callback every,Executed
+Backend,api/src/evidence.js,132,15,callback sort,Executed
+Backend,api/src/evidence.js,133,18,callback forEach,Executed
+Backend,api/src/geography.js,3,13,cross,Executed
+Backend,api/src/geography.js,4,11,sub,Executed
+Backend,api/src/geography.js,5,8,validPolygon,Executed
+Backend,api/src/geography.js,7,65,callback every,Executed
+Backend,api/src/geography.js,7,106,callback every,Executed
+Backend,api/src/geography.js,17,8,bounds,Executed
+Backend,api/src/geography.js,17,63,callback map,Executed
+Backend,api/src/geography.js,17,96,callback map,Executed
+Backend,api/src/geography.js,17,129,callback map,Executed
+Backend,api/src/geography.js,17,162,callback map,Executed
+Backend,api/src/geography.js,18,26,overlapping,Executed
+Backend,api/src/geography.js,19,8,polygonBounds,Executed
+Backend,api/src/geography.js,20,1,inRing,Executed
+Backend,api/src/geography.js,23,8,insidePolygon,Executed
+Backend,api/src/geography.js,23,99,callback some,Executed
+Backend,api/src/geography.js,23,118,callback some,Executed
+Backend,api/src/geography.js,23,137,callback some,Executed
+Backend,api/src/geography.js,23,221,callback some,Executed
+Backend,api/src/geography.js,24,8,unionIntervals,Executed
+Backend,api/src/geography.js,24,71,callback sort,Executed
+Backend,api/src/geography.js,25,8,linePolygonIntervals,Executed
+Backend,api/src/geography.js,32,39,callback sort,Executed
+Backend,api/src/geography.js,37,8,routePolygonStretches,Executed
+Backend,api/src/geography.js,40,37,callback filter,Executed
+Backend,api/src/guardian_push.js,13,1,endpoint,Executed
+Backend,api/src/guardian_push.js,21,14,encode,Executed
+Backend,api/src/guardian_push.js,22,1,identity,Executed
+Backend,api/src/guardian_push.js,31,34,authorization,Executed
+Backend,api/src/guardian_push.js,39,8,installGuardianPush,Executed
+Backend,api/src/guardian_push.js,42,38,GET /share/guardian-worker.js,Executed
+Backend,api/src/guardian_push.js,43,28,GET /guardian-alert,Executed
+Backend,api/src/guardian_push.js,45,2,settings,Executed
+Backend,api/src/guardian_push.js,49,49,POST /share/:token/push,Executed
+Backend,api/src/guardian_push.js,49,78,callback transaction,Executed
+Backend,api/src/guardian_push.js,62,2,dispatch,Executed
+Backend,api/src/guardian_push.js,63,31,callback transaction,Executed
+Backend,api/src/guardian_push.js,79,57,callback find,Executed
+Backend,api/src/guardian_push.js,99,21,callback transaction,Executed
+Backend,api/src/guardian_push.js,107,2,tick,Executed
+Backend,api/src/guardian_push.js,109,41,callback filter,Executed
+Backend,api/src/guardian_push.js,110,74,callback map,Executed
+Backend,api/src/location_address.js,5,8,locationAddressResolver,Executed
+Backend,api/src/location_address.js,7,9,callback anonymous,Executed
+Backend,api/src/location_address.js,12,17,callback anonymous,Executed
+Backend,api/src/monitor.js,18,8,monitoring,Executed
+Backend,api/src/monitor.js,23,2,emit,Executed
+Backend,api/src/monitor.js,42,24,callback addHook,Executed
+Backend,api/src/monitor.js,43,24,callback addHook,Executed
+Backend,api/src/monitor.js,44,27,callback addHook,Executed
+Backend,api/src/plivo.js,7,12,base,Executed
+Backend,api/src/plivo.js,8,12,path,Executed
+Backend,api/src/plivo.js,9,8,approvals,Executed
+Backend,api/src/plivo.js,12,35,callback filter,Executed
+Backend,api/src/plivo.js,13,59,callback every,Executed
+Backend,api/src/plivo.js,16,8,plivoReady,Executed
+Backend,api/src/plivo.js,22,8,approved,Executed
+Backend,api/src/plivo.js,26,8,declined,Executed
+Backend,api/src/plivo.js,30,8,dial,Executed
+Backend,api/src/plivo.js,31,13,url,Executed
+Backend,api/src/plivo.js,49,1,verify,Executed
+Backend,api/src/plivo.js,51,14,deny,Executed
+Backend,api/src/plivo.js,55,49,callback map,Executed
+Backend,api/src/plivo.js,59,21,callback some,Executed
+Backend,api/src/plivo.js,63,13,speak,Executed
+Backend,api/src/plivo.js,65,11,xml,Executed
+Backend,api/src/plivo.js,66,8,registerPlivo,Executed
+Backend,api/src/plivo.js,67,43,POST /v1/provider/plivo/:id/:step,Executed
+Backend,api/src/plivo.js,67,79,callback transaction,Executed
+Backend,api/src/plivo.js,70,19,invalid,Executed
+Backend,api/src/plivo.js,81,18,update,Executed
+Backend,api/src/plivo.js,88,18,prompt,Executed
+Backend,api/src/privacy.js,2,8,privacyContact,Executed
+Backend,api/src/privacy.js,6,8,installPrivacy,Executed
+Backend,api/src/privacy.js,19,2,page,Executed
+Backend,api/src/privacy.js,35,21,GET /privacy,Executed
+Backend,api/src/privacy.js,52,28,GET /delete-account,Executed
+Backend,api/src/protected_copy.js,11,8,protectedCopy,Executed
+Backend,api/src/protected_copy.js,22,16,callback map,Executed
+Backend,api/src/protected_copy.js,24,62,callback map,Executed
+Backend,api/src/protected_copy.js,28,22,callback transaction,Executed
+Backend,api/src/providers.js,2,49,constructor,Executed
+Backend,api/src/providers.js,3,8,fetchJson,Executed
+Backend,api/src/providers.js,12,52,callback Promise,Executed
+Backend,api/src/providers.js,21,27,callback Promise,Executed
+Backend,api/src/providers.js,28,1,fallbackSlot,Executed
+Backend,api/src/providers.js,32,29,callback Promise,Not observed
+Backend,api/src/providers.js,34,8,parseOrs,Executed
+Backend,api/src/providers.js,37,32,callback flatMap,Executed
+Backend,api/src/providers.js,42,28,callback map,Executed
+Backend,api/src/providers.js,42,37,callback map,Executed
+Backend,api/src/providers.js,43,276,callback flatMap,Not observed
+Backend,api/src/providers.js,46,8,routeLive,Executed
+Backend,api/src/providers.js,51,19,calculate,Executed
+Backend,api/src/providers.js,52,19,transient,Executed
+Backend,api/src/providers.js,73,21,callback map,Executed
+Backend,api/src/providers.js,75,8,searchPlaces,Executed
+Backend,api/src/providers.js,78,16,within,Executed
+Backend,api/src/providers.js,78,38,callback filter,Executed
+Backend,api/src/providers.js,79,85,callback filter,Executed
+Backend,api/src/providers.js,84,49,callback map,Executed
+Backend,api/src/providers.js,85,33,callback filter,Executed
+Backend,api/src/providers.js,85,48,callback every,Executed
+Backend,api/src/providers.js,97,26,callback map,Executed
+Backend,api/src/rehearsal.js,6,38,callback filter,Executed
+Backend,api/src/rehearsal.js,7,38,callback filter,Executed
+Backend,api/src/rehearsal.js,8,16,distance,Executed
+Backend,api/src/rehearsal.js,9,1,nearest,Executed
+Backend,api/src/rehearsal.js,10,20,callback map,Executed
+Backend,api/src/rehearsal.js,11,9,callback sort,Executed
+Backend,api/src/rehearsal.js,16,1,simulatedBlock,Executed
+Backend,api/src/rehearsal.js,26,1,sections,Executed
+Backend,api/src/rehearsal.js,42,8,sectionPenalty,Executed
+Backend,api/src/rehearsal.js,48,1,evening,Executed
+Backend,api/src/rehearsal.js,70,8,rehearsalData,Executed
+Backend,api/src/rehearsal.js,71,35,callback every,Executed
+Backend,api/src/rehearsal.js,73,29,callback flatMap,Executed
+Backend,api/src/rehearsal.js,73,58,callback from,Executed
+Backend,api/src/rehearsal.js,77,8,compareRehearsal,Executed
+Backend,api/src/rehearsal.js,78,35,callback every,Executed
+Backend,api/src/rehearsal.js,79,39,callback map,Executed
+Backend,api/src/rehearsal.js,80,27,callback map,Executed
+Backend,api/src/rehearsal.js,81,26,callback filter,Executed
+Backend,api/src/rehearsal.js,83,14,mean,Executed
+Backend,api/src/rehearsal.js,83,40,callback reduce,Executed
+Backend,api/src/rehearsal.js,93,32,callback filter,Executed
+Backend,api/src/rehearsal.js,94,29,callback sort,Executed
+Backend,api/src/rehearsal.js,97,35,callback filter,Executed
+Backend,api/src/rehearsal.js,97,55,callback sort,Executed
+Backend,api/src/rerouting.js,4,14,meters,Executed
+Backend,api/src/rerouting.js,5,8,freshOrigin,Executed
+Backend,api/src/rerouting.js,12,8,remainingGeometry,Executed
+Backend,api/src/rerouting.js,23,8,pointAhead,Executed
+Backend,api/src/rerouting.js,27,69,callback map,Executed
+Backend,api/src/rerouting.js,32,8,avoidancePolygon,Executed
+Backend,api/src/rerouting.js,33,28,callback map,Executed
+Backend,api/src/rerouting.js,36,39,callback from,Executed
+Backend,api/src/rerouting.js,41,8,avoidsAreas,Executed
+Backend,api/src/rerouting.js,42,22,callback every,Executed
+Backend,api/src/rerouting.js,42,58,callback every,Executed
+Backend,api/src/rerouting.js,45,8,differentAhead,Executed
+Backend,api/src/rerouting.js,52,21,callback map,Executed
+Backend,api/src/rerouting.js,53,52,callback map,Executed
+Backend,api/src/route_cache.js,2,8,walkingRouteCache,Executed
+Backend,api/src/route_cache.js,4,17,geometry,Executed
+Backend,api/src/route_cache.js,5,15,keyFor,Executed
+Backend,api/src/route_cache.js,6,2,save,Executed
+Backend,api/src/route_cache.js,7,2,get,Executed
+Backend,api/src/route_cache.js,17,11,get.seed,Executed
+Backend,api/src/route_cache.js,18,175,callback some,Executed
+Backend,api/src/sealed.js,3,8,keyBytes,Executed
+Backend,api/src/sealed.js,9,8,codec,Executed
+Backend,api/src/sealed.js,12,9,encode,Executed
+Backend,api/src/sealed.js,20,9,decode,Executed
+Backend,api/src/server.js,13,2,shutdown,Not measured
+Backend,api/src/sessions.js,3,12,hash,Executed
+Backend,api/src/sessions.js,4,14,opaque,Executed
+Backend,api/src/sessions.js,5,13,valid,Executed
+Backend,api/src/sessions.js,7,14,denied,Executed
+Backend,api/src/sessions.js,8,8,installSessions,Executed
+Backend,api/src/sessions.js,11,19,personalId,Executed
+Backend,api/src/sessions.js,12,19,recoveryId,Executed
+Backend,api/src/sessions.js,13,2,verifyCode,Executed
+Backend,api/src/sessions.js,41,30,POST /v1/registration,Executed
+Backend,api/src/sessions.js,44,28,callback transaction,Executed
+Backend,api/src/sessions.js,54,2,issue,Executed
+Backend,api/src/sessions.js,61,2,auth,Executed
+Backend,api/src/sessions.js,67,2,revoke,Executed
+Backend,api/src/sessions.js,70,26,POST /v1/sessions,Executed
+Backend,api/src/sessions.js,71,28,callback transaction,Executed
+Backend,api/src/sessions.js,77,34,POST /v1/sessions/refresh,Executed
+Backend,api/src/sessions.js,77,63,callback transaction,Executed
+Backend,api/src/sessions.js,84,2,requireIdle,Executed
+Backend,api/src/sessions.js,85,36,callback some,Executed
+Backend,api/src/sessions.js,86,34,callback some,Not observed
+Backend,api/src/sessions.js,89,2,clearRecovery,Executed
+Backend,api/src/sessions.js,94,2,recoveryOwner,Executed
+Backend,api/src/sessions.js,102,50,POST /v1/recovery/issue,Executed
+Backend,api/src/sessions.js,102,79,callback transaction,Executed
+Backend,api/src/sessions.js,112,34,POST /v1/recovery/prepare,Executed
+Backend,api/src/sessions.js,112,63,callback transaction,Executed
+Backend,api/src/sessions.js,120,34,POST /v1/recovery/confirm,Executed
+Backend,api/src/sessions.js,120,63,callback transaction,Executed
+Backend,api/src/sessions.js,132,55,POST /v1/sessions/logout-all,Executed
+Backend,api/src/sessions.js,132,84,callback transaction,Executed
+Backend,api/src/sessions.js,135,2,erase,Executed
+Backend,api/src/sessions.js,137,28,callback transaction,Executed
+Backend,api/src/sessions.js,144,55,POST /v1/installation/delete,Executed
+Backend,api/src/sessions.js,148,29,POST /delete-account,Executed
+Backend,api/src/sharing.js,4,14,digest,Executed
+Backend,api/src/sharing.js,5,16,newToken,Executed
+Backend,api/src/sharing.js,6,14,closed,Executed
+Backend,api/src/sharing.js,7,14,denied,Executed
+Backend,api/src/sharing.js,8,1,codeFor,Executed
+Backend,api/src/sharing.js,15,8,installSharing,Executed
+Backend,api/src/sharing.js,18,15,usable,Executed
+Backend,api/src/sharing.js,20,34,callback some,Executed
+Backend,api/src/sharing.js,21,2,invite,Executed
+Backend,api/src/sharing.js,23,50,callback some,Executed
+Backend,api/src/sharing.js,30,2,lookup,Executed
+Backend,api/src/sharing.js,36,2,authorize,Executed
+Backend,api/src/sharing.js,41,32,POST /share/:token/code,Executed
+Backend,api/src/sharing.js,41,61,callback transaction,Executed
+Backend,api/src/sharing.js,51,34,POST /share/:token/verify,Executed
+Backend,api/src/sharing.js,52,33,callback transaction,Executed
+Backend,api/src/sharing.js,67,2,active,Executed
+Backend,api/src/sharing.js,72,2,message,Executed
+Backend,api/src/sharing.js,86,25,callback some,Executed
+Backend,api/src/sharing.js,91,2,revoke,Executed
+Backend,api/src/sharing.js,91,26,match,Executed
+Backend,api/src/store.js,6,14,constructor,Executed
+Backend,api/src/store.js,27,9,decode,Executed
+Backend,api/src/store.js,28,6,get,Executed
+Backend,api/src/store.js,32,6,put,Executed
+Backend,api/src/store.js,40,7,list,Executed
+Backend,api/src/store.js,43,21,callback map,Executed
+Backend,api/src/store.js,45,11,response,Executed
+Backend,api/src/store.js,46,15,cacheCommand,Executed
+Backend,api/src/store.js,49,21,purgeRegistrations,Executed
+Backend,api/src/store.js,55,8,sweep,Executed
+Backend,api/src/store.js,65,24,callback transaction,Executed
+Backend,api/src/store.js,82,9,remove,Executed
+Backend,api/src/store.js,83,14,transaction,Executed
+Backend,api/src/store.js,84,17,removeIncident,Executed
+Backend,api/src/store.js,91,16,removeReplies,Executed
+Backend,api/src/store.js,98,16,deleteJourney,Executed
+Backend,api/src/store.js,99,22,callback transaction,Executed
+Backend,api/src/store.js,111,54,callback some,Not observed
+Backend,api/src/store.js,116,8,close,Executed
+Backend,api/src/street_evidence.js,7,20,utc,Executed
+Backend,api/src/street_evidence.js,12,22,https,Executed
+Backend,api/src/street_evidence.js,13,17,present,Executed
+Backend,api/src/street_evidence.js,14,21,boundedText,Executed
+Backend,api/src/street_evidence.js,15,28,validBounds,Executed
+Backend,api/src/street_evidence.js,16,23,inside,Executed
+Backend,api/src/street_evidence.js,17,19,lineValid,Executed
+Backend,api/src/street_evidence.js,17,183,callback some,Executed
+Backend,api/src/street_evidence.js,18,14,norm,Executed
+Backend,api/src/street_evidence.js,19,15,array,Executed
+Backend,api/src/street_evidence.js,21,1,sectionOnStreet,Executed
+Backend,api/src/street_evidence.js,33,8,dateInterval,Executed
+Backend,api/src/street_evidence.js,49,1,reviewStatus,Executed
+Backend,api/src/street_evidence.js,50,58,callback filter,Executed
+Backend,api/src/street_evidence.js,52,31,callback map,Executed
+Backend,api/src/street_evidence.js,53,37,callback filter,Executed
+Backend,api/src/street_evidence.js,53,92,callback map,Executed
+Backend,api/src/street_evidence.js,54,38,callback some,Executed
+Backend,api/src/street_evidence.js,55,98,callback map,Executed
+Backend,api/src/street_evidence.js,58,1,cleanSource,Executed
+Backend,api/src/street_evidence.js,66,1,cleanLocation,Executed
+Backend,api/src/street_evidence.js,68,70,callback filter,Executed
+Backend,api/src/street_evidence.js,73,71,callback every,Executed
+Backend,api/src/street_evidence.js,79,75,callback filter,Executed
+Backend,api/src/street_evidence.js,79,156,callback every,Executed
+Backend,api/src/street_evidence.js,82,37,callback map,Executed
+Backend,api/src/street_evidence.js,87,8,auditStreetDataset,Executed
+Backend,api/src/street_evidence.js,90,16,reject,Executed
+Backend,api/src/street_evidence.js,125,48,callback some,Executed
+Backend,api/src/street_evidence.js,139,32,callback filter,Executed
+Backend,api/src/street_evidence.js,139,78,callback filter,Executed
+Backend,api/src/street_evidence.js,139,121,callback map,Executed
+Backend,api/src/street_evidence.js,140,87,callback flatMap,Executed
+Backend,api/src/street_evidence.js,140,108,callback map,Executed
+Backend,api/src/street_evidence.js,148,101,callback filter,Not observed
+Backend,api/src/street_evidence.js,148,153,callback filter,Not observed
+Backend,api/src/street_evidence.js,167,139,callback every,Executed
+Backend,api/src/street_evidence.js,170,52,callback some,Not observed
+Backend,api/src/street_evidence.js,171,67,callback filter,Executed
+Backend,api/src/street_evidence.js,172,99,callback every,Executed
+Backend,api/src/street_evidence.js,179,8,distanceToLine,Executed
+Backend,api/src/street_evidence.js,183,1,direction,Executed
+Backend,api/src/street_evidence.js,189,8,matchesStreet,Executed
+Backend,api/src/street_evidence.js,190,27,callback some,Executed
+Backend,api/src/street_evidence.js,190,67,callback some,Executed
+Backend,api/src/street_evidence.js,197,24,callback every,Executed
+Backend,api/src/street_evidence.js,202,8,scopeIntersectsRoute,Executed
+Backend,api/src/street_evidence.js,216,1,scopeDistance,Executed
+Backend,api/src/street_evidence.js,219,30,callback map,Executed
+Backend,api/src/street_evidence.js,219,77,callback map,Executed
+Backend,api/src/street_evidence.js,222,8,selectInsightContext,Executed
+Backend,api/src/street_evidence.js,223,38,callback map,Executed
+Backend,api/src/street_evidence.js,224,35,callback filter,Executed
+Backend,api/src/street_evidence.js,225,10,callback map,Executed
+Backend,api/src/street_evidence.js,225,70,callback map,Executed
+Backend,api/src/street_evidence.js,226,33,callback filter,Executed
+Backend,api/src/street_evidence.js,227,56,callback filter,Executed
+Backend,api/src/street_evidence.js,227,83,callback sort,Executed
+Backend,api/src/street_evidence.js,228,41,callback map,Executed
+Backend,api/src/street_evidence.js,234,8,assessStreetRoute,Executed
+Backend,api/src/street_evidence.js,235,48,callback filter,Executed
+Backend,api/src/street_evidence.js,235,95,callback map,Executed
+Backend,api/src/street_evidence.js,236,18,relevant,Executed
+Backend,api/src/street_evidence.js,236,47,callback some,Executed
+Backend,api/src/street_evidence.js,237,45,callback map,Executed
+Backend,api/src/street_evidence.js,238,42,callback filter,Executed
+Backend,api/src/street_evidence.js,243,42,callback filter,Executed
+Backend,api/src/street_evidence.js,243,98,callback map,Executed
+Backend,api/src/street_evidence.js,244,35,callback filter,Executed
+Backend,api/src/street_evidence.js,245,50,callback filter,Executed
+Backend,api/src/street_evidence.js,247,45,callback filter,Executed
+Backend,api/src/street_evidence.js,249,42,callback filter,Executed
+Backend,api/src/street_evidence.js,249,165,callback every,Executed
+Backend,api/src/street_evidence.js,250,22,callback forEach,Executed
+Backend,api/src/street_evidence.js,250,80,callback forEach,Executed
+Backend,api/src/street_evidence.js,251,40,callback map,Executed
+Backend,api/src/street_evidence.js,252,129,callback some,Executed
+Backend,api/src/street_evidence.js,252,146,callback every,Executed
+Backend,api/src/street_evidence.js,253,57,callback map,Executed
+Backend,api/src/street_evidence.js,260,28,callback map,Executed
+Backend,api/src/street_evidence.js,264,82,callback filter,Executed
+Backend,api/src/street_evidence.js,264,123,callback map,Executed
+Backend,api/src/street_evidence.js,265,22,publicRecord,Executed
+Backend,api/src/street_evidence.js,272,56,callback map,Executed
+Backend,api/src/street_evidence.js,273,87,callback filter,Executed
+Backend,api/src/street_evidence.js,280,117,callback filter,Executed
+Backend,api/src/street_evidence.js,280,187,callback map,Executed
+Backend,api/src/walking_environment.js,8,11,key,Executed
+Backend,api/src/walking_environment.js,9,12,date,Executed
+Backend,api/src/walking_environment.js,10,17,sourceURL,Executed
+Backend,api/src/walking_environment.js,11,14,meters,Executed
+Backend,api/src/walking_environment.js,12,17,direction,Executed
+Backend,api/src/walking_environment.js,13,12,norm,Executed
+Backend,api/src/walking_environment.js,14,8,loadWalkingData,Executed
+Backend,api/src/walking_environment.js,24,33,callback map,Executed
+Backend,api/src/walking_environment.js,24,78,callback map,Executed
+Backend,api/src/walking_environment.js,39,35,callback find,Executed
+Backend,api/src/walking_environment.js,52,1,candidates,Executed
+Backend,api/src/walking_environment.js,53,8,matchMapEdge,Executed
+Backend,api/src/walking_environment.js,55,40,callback filter,Executed
+Backend,api/src/walking_environment.js,58,47,callback some,Executed
+Backend,api/src/walking_environment.js,59,24,callback every,Executed
+Backend,api/src/walking_environment.js,60,9,callback map,Executed
+Backend,api/src/walking_environment.js,60,70,callback sort,Executed
+Backend,api/src/walking_environment.js,65,8,lightPhase,Executed
+Backend,api/src/walking_environment.js,66,1,indiaDate,Not observed
+Backend,api/src/walking_environment.js,66,252,callback map,Not measured
+Backend,api/src/walking_environment.js,67,8,listedHours,Executed
+Backend,api/src/walking_environment.js,75,1,shortPaths,Executed
+Backend,api/src/walking_environment.js,77,33,callback sort,Not observed
+Backend,api/src/walking_environment.js,81,1,publicPlace,Executed
+Backend,api/src/walking_environment.js,82,8,nearbyPlaces,Executed
+Backend,api/src/walking_environment.js,83,25,callback map,Executed
+Backend,api/src/walking_environment.js,83,67,callback filter,Executed
+Backend,api/src/walking_environment.js,83,85,callback sort,Executed
+Backend,api/src/walking_environment.js,83,116,callback map,Executed
+Backend,api/src/walking_environment.js,85,8,enrichWalkingRoute,Executed
+Backend,api/src/walking_environment.js,89,88,callback map,Executed
+Backend,api/src/walking_environment.js,90,67,callback find,Executed
+Backend,api/src/walking_environment.js,92,36,callback map,Executed
+Backend,api/src/walking_environment.js,93,92,callback map,Executed
+Backend,api/src/walking_environment.js,93,125,callback every,Executed
+Backend,api/src/walking_environment.js,93,363,callback reduce,Executed
+Backend,api/src/walking_environment.js,93,407,callback map,Executed
+Backend,api/src/walking_environment.js,95,39,callback filter,Executed
+Backend,api/src/walking_environment.js,95,305,callback map,Not observed
+Backend,api/src/walking_environment.js,95,475,callback filter,Not observed
+Backend,api/src/walking_environment.js,97,75,callback map,Executed
+Backend,api/src/walking_environment.js,100,40,callback filter,Executed
+Backend,api/src/walking_environment.js,100,96,callback map,Executed
+Backend,api/src/walking_environment.js,103,54,callback filter,Executed
+Backend,api/src/walking_environment.js,105,35,callback map,Executed
+Backend,api/src/walking_environment.js,123,103,callback every,Executed
+Backend,api/src/walking_environment.js,125,31,callback forEach,Executed
+Backend,api/src/walking_environment.js,126,38,callback filter,Executed
+Backend,api/src/walking_environment.js,126,93,callback map,Executed
+Backend,api/src/walking_environment.js,126,142,callback map,Executed
+Backend,api/src/walking_environment.js,126,213,callback filter,Executed
+Backend,api/src/walking_environment.js,126,231,callback sort,Executed
+Backend,api/src/walking_environment.js,127,51,callback flatMap,Executed
+Backend,api/src/walking_environment.js,127,79,callback filter,Executed
+Backend,api/src/walking_environment.js,127,127,callback map,Executed
+Backend,api/src/walking_environment.js,131,8,rankWalkingRoutes,Executed
+Backend,api/src/walking_environment.js,132,18,callback every,Executed
+Backend,api/src/walking_environment.js,133,31,callback filter,Executed
+Backend,api/src/walking_environment.js,134,49,callback every,Executed
+Backend,api/src/walking_environment.js,135,41,callback every,Executed
+Backend,api/src/walking_environment.js,136,41,callback every,Executed
+Backend,api/src/walking_environment.js,136,94,callback some,Not observed
+Backend,api/src/walking_environment.js,136,127,callback some,Not measured
+Backend,api/src/walking_environment.js,139,16,metric,Executed
+Backend,api/src/walking_environment.js,139,116,callback filter,Executed
+Backend,api/src/walking_environment.js,139,155,callback reduce,Not observed
+Backend,api/src/walking_environment.js,140,33,callback sort,Executed
+Backend,api/src/walking_environment.js,141,29,callback find,Executed
+Backend,api/src/walking_environment.js,144,26,callback sort,Executed
+Backend,api/src/walking_environment.js,146,17,callback forEach,Executed
+Backend,n8n/risk_engine.js,5,13,rad,Executed
+Backend,n8n/risk_engine.js,6,1,haversine,Executed
+Backend,n8n/risk_engine.js,10,1,validPoint,Executed
+Backend,n8n/risk_engine.js,11,1,segmentDistanceKm,Executed
+Backend,n8n/risk_engine.js,18,21,recencyWeight,Executed
+Backend,n8n/risk_engine.js,19,21,distanceDecay,Executed
+Backend,n8n/risk_engine.js,20,13,level,Executed
+Backend,n8n/risk_engine.js,21,1,normalizeIncidents,Executed
+Backend,n8n/risk_engine.js,23,31,callback flatMap,Executed
+Backend,n8n/risk_engine.js,33,1,scoreRoute,Executed
+Backend,n8n/risk_engine.js,53,42,callback filter,Executed
+Guardian,api/src/guardian-worker.js,2,30,callback addEventListener,Executed
+Guardian,api/src/guardian-worker.js,7,43,callback addEventListener,Executed
+Guardian,api/src/guardian-worker.js,9,19,callback anonymous,Executed
+Guardian,api/src/guardian-worker.js,11,29,callback filter,Not observed
+Guardian,api/src/share.html,62,10,el,Executed
+Guardian,api/src/share.html,99,10,tr,Executed
+Guardian,api/src/share.html,100,1,labels,Executed
+Guardian,api/src/share.html,109,1,pushControls,Executed
+Guardian,api/src/share.html,119,26,el.onclick,Executed
+Guardian,api/src/share.html,131,61,callback from,Executed
+Guardian,api/src/share.html,157,40,age,Executed
+Guardian,api/src/share.html,165,40,age,Executed
+Guardian,api/src/share.html,173,36,age,Executed
+Guardian,api/src/share.html,178,1,localSpeaker,Executed
+Guardian,api/src/share.html,180,40,callback filter,Executed
+Guardian,api/src/share.html,182,26,callback find,Executed
+Guardian,api/src/share.html,187,1,activeAlert,Executed
+Guardian,api/src/share.html,191,1,voiceControls,Executed
+Guardian,api/src/share.html,203,1,stopAudio,Executed
+Guardian,api/src/share.html,208,1,announce,Executed
+Guardian,api/src/share.html,214,36,utterance.onend.utterance.onerror,Executed
+Guardian,api/src/share.html,226,1,speakAlert,Executed
+Guardian,api/src/share.html,232,20,coordinate,Executed
+Guardian,api/src/share.html,232,86,callback replace,Executed
+Guardian,api/src/share.html,240,25,el.onclick,Executed
+Guardian,api/src/share.html,247,27,el.onclick,Executed
+Guardian,api/src/share.html,258,1,clearJourney,Executed
+Guardian,api/src/share.html,267,1,clock,Executed
+Guardian,api/src/share.html,291,18,authorized,Executed
+Guardian,api/src/share.html,292,1,access,Executed
+Guardian,api/src/share.html,310,27,el.onclick,Executed
+Guardian,api/src/share.html,311,22,el.onclick,Executed
+Guardian,api/src/share.html,315,1,refresh,Executed
+Guardian,api/src/share.html,334,1,render,Executed
+Guardian,api/src/share.html,355,23,callback map,Executed
+Guardian,api/src/share.html,355,46,callback map,Executed
+Guardian,api/src/share.html,358,12,xy,Executed
+Guardian,api/src/share.html,359,60,callback map,Executed
+Guardian,api/src/share.html,365,37,callback addEventListener,Not observed
+Guardian,api/src/share.html,371,21,el.onchange,Executed
+Guardian,api/src/share.html,373,46,callback addEventListener,Executed
+Guardian,api/src/share.html,377,13,callback setInterval,Executed
+Tooling,scripts/VerifyUpload.java,11,20,matches,Executed
+Tooling,scripts/VerifyUpload.java,39,24,main,Executed
+Tooling,scripts/android_ui.py,7,1,run,Not measured
+Tooling,scripts/android_ui.py,8,1,nodes,Not measured
+Tooling,scripts/build_rehearsal.mjs,5,39,callback map,Not measured
+Tooling,scripts/build_rehearsal.mjs,9,45,callback map,Not measured
+Tooling,scripts/build_rehearsal.mjs,9,61,callback map,Not measured
+Tooling,scripts/check_staging.sh,9,1,cleanup,Not measured
+Tooling,scripts/check_staging.sh,41,1,stack,Not measured
+Tooling,scripts/collect_walking_data.py,17,1,fetch,Not measured
+Tooling,scripts/collect_walking_data.py,34,1,compile_data,Not measured
+Tooling,scripts/collect_walking_data.py,52,2,relevant,Not measured
+Tooling,scripts/evaluate_evidence.mjs,5,8,evaluateEvidence,Executed
+Tooling,scripts/evaluate_evidence.mjs,10,65,callback map,Executed
+Tooling,scripts/evaluate_evidence.mjs,22,61,callback filter,Executed
+Tooling,scripts/evidence_workbench.mjs,10,14,escape,Not measured
+Tooling,scripts/evidence_workbench.mjs,10,50,callback replace,Not measured
+Tooling,scripts/evidence_workbench.mjs,11,53,callback map,Not measured
+Tooling,scripts/evidence_workbench.mjs,11,536,callback map,Not measured
+Tooling,scripts/evidence_workbench.mjs,15,51,callback map,Not measured
+Tooling,scripts/export_pinecone.mjs,11,1,request,Not measured
+Tooling,scripts/export_pinecone.mjs,13,195,callback map,Not measured
+Tooling,scripts/export_pinecone.mjs,15,154,callback map,Not measured
+Tooling,scripts/inspect_delivery.mjs,9,63,callback map,Not measured
+Tooling,scripts/inspect_delivery.mjs,13,80,callback map,Not measured
+Tooling,scripts/inspect_delivery.mjs,13,108,callback sort,Not measured
+Tooling,scripts/inspect_delivery.mjs,14,59,callback map,Not measured
+Tooling,scripts/prepare_host.mjs,11,1,address,Executed
+Tooling,scripts/prepare_host.mjs,13,30,callback reduce,Executed
+Tooling,scripts/prepare_host.mjs,15,1,checkNetwork,Executed
+Tooling,scripts/prepare_host.mjs,19,80,callback some,Executed
+Tooling,scripts/prepare_host.mjs,24,8,prepareHost,Executed
+Tooling,scripts/prepare_host.mjs,30,17,template,Executed
+Tooling,scripts/prepare_host.mjs,42,42,callback map,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,7,8,prepareCloudWorkflow,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,9,32,callback find,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,18,35,callback find,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,19,14,callback find,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,20,14,callback find,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,21,28,callback find,Executed
+Tooling,scripts/prepare_n8n_cloud.mjs,23,34,callback find,Executed
+Tooling,scripts/publish_evidence.mjs,7,8,publishEvidence,Executed
+Tooling,scripts/publish_evidence.mjs,17,129,callback filter,Not observed
+Tooling,scripts/publish_walking_data.mjs,6,8,publishWalking,Executed
+Tooling,scripts/record_rehearsal.mjs,6,29,callback reduce,Not measured
+Tooling,scripts/record_rehearsal.mjs,9,43,callback filter,Not measured
+Tooling,scripts/record_rehearsal.mjs,9,63,callback map,Not measured
+Tooling,scripts/record_rehearsal.mjs,9,102,callback map,Not measured
+Tooling,scripts/record_rehearsal.mjs,13,43,callback from,Not measured
+Tooling,scripts/record_rehearsal.mjs,14,50,callback from,Not measured
+Tooling,scripts/release_audit.py,24,1,report,Not measured
+Tooling,scripts/release_audit.py,26,1,scan,Not measured
+Tooling,scripts/release_audit.py,29,1,git,Not measured
+Tooling,scripts/release_audit.py,31,1,current,Not measured
+Tooling,scripts/release_audit.py,50,1,history,Not measured
+Tooling,scripts/release_audit.py,62,1,artifact,Not measured
+Tooling,scripts/release_manifest.py,17,1,check,Not measured
+Tooling,scripts/test_release.py,17,5,run,Not measured
+Tooling,scripts/test_release.py,27,5,verify,Not measured
+Tooling,scripts/verify_api.mjs,3,1,call,Not measured
+Tooling,scripts/verify_api.mjs,6,42,callback some,Not measured
+Tooling,scripts/verify_battery_demo.mjs,4,1,call,Not measured
+Tooling,scripts/verify_battery_demo.mjs,7,51,callback Promise,Not measured
+Tooling,scripts/verify_battery_demo.mjs,8,222,callback every,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,7,76,callback map,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,7,96,callback filter,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,11,1,call,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,12,1,provider,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,16,87,callback map,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,17,28,callback find,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,22,39,callback filter,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,26,13,sleep,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,26,29,callback Promise,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,33,67,callback map,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,33,108,callback map,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,36,28,callback every,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,36,179,callback every,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,54,27,callback some,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,59,87,callback catch,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,60,79,callback catch,Not measured
+Tooling,scripts/verify_cloud_delivery.mjs,60,137,callback catch,Not measured
+Tooling,scripts/verify_companion.mjs,8,44,now,Not measured
+Tooling,scripts/verify_companion.mjs,14,2,post,Not measured
+Tooling,scripts/verify_companion.mjs,21,38,callback on,Not measured
+Tooling,scripts/verify_companion.mjs,22,45,callback route,Not measured
+Tooling,scripts/verify_companion.mjs,30,29,callback waitForFunction,Not measured
+Tooling,scripts/verify_companion.mjs,31,22,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,32,46,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,33,32,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,40,33,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,43,29,callback waitForFunction,Not measured
+Tooling,scripts/verify_companion.mjs,47,22,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,47,64,callback waitForFunction,Not measured
+Tooling,scripts/verify_companion.mjs,50,52,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,50,94,callback waitForFunction,Not measured
+Tooling,scripts/verify_companion.mjs,52,61,callback evaluate,Not measured
+Tooling,scripts/verify_companion.mjs,52,103,callback waitForFunction,Not measured
+Tooling,scripts/verify_connection.mjs,5,1,call,Not measured
+Tooling,scripts/verify_connection.mjs,38,48,callback some,Not measured
+Tooling,scripts/verify_connection.mjs,42,44,callback map,Not measured
+Tooling,scripts/verify_delivery_readiness.mjs,10,195,callback map,Not measured
+Tooling,scripts/verify_delivery_readiness.mjs,12,72,callback map,Not measured
+Tooling,scripts/verify_delivery_readiness.mjs,14,50,callback some,Not measured
+Tooling,scripts/verify_live.mjs,4,33,callback some,Not measured
+Tooling,scripts/verify_live.mjs,6,20,callback Promise,Not measured
+Tooling,scripts/verify_live.mjs,10,17,callback every,Not measured
+Tooling,scripts/verify_n8n_cloud.mjs,12,78,callback some,Not measured
+Tooling,scripts/verify_n8n_cloud.mjs,13,115,callback map,Not measured
+Tooling,scripts/verify_n8n_cloud.mjs,13,368,callback some,Not measured
+Tooling,scripts/verify_plivo.mjs,6,8,verifyPlivo,Executed
+Tooling,scripts/verify_plivo.mjs,12,2,read,Executed
+Tooling,scripts/verify_real_battery_demo.mjs,5,76,callback map,Not measured
+Tooling,scripts/verify_real_battery_demo.mjs,5,96,callback filter,Not measured
+Tooling,scripts/verify_real_battery_demo.mjs,8,1,call,Not measured
+Tooling,scripts/verify_real_battery_demo.mjs,12,20,callback Promise,Not measured
+Tooling,scripts/verify_rerouting.mjs,7,28,callback filter,Not measured
+Tooling,scripts/verify_rerouting.mjs,9,125,callback map,Not measured
+Tooling,scripts/verify_rerouting.mjs,9,173,callback map,Not measured
+Tooling,scripts/verify_route_changes.mjs,4,1,post,Not measured
+Tooling,scripts/verify_saltlake.mjs,5,1,call,Not measured
+Tooling,scripts/verify_saltlake.mjs,15,65,callback Promise,Not measured
+Tooling,scripts/verify_saltlake.mjs,22,25,callback Promise,Not measured
+Tooling,scripts/verify_saltlake.mjs,23,39,callback find,Not measured
+Tooling,scripts/verify_saltlake.mjs,30,88,callback filter,Not measured
+Tooling,scripts/verify_saltlake.mjs,31,65,callback every,Not measured
+Tooling,scripts/verify_saltlake.mjs,32,42,callback every,Not measured
+Tooling,scripts/verify_saltlake.mjs,34,81,callback map,Not measured
+Tooling,scripts/verify_search.mjs,9,20,callback Promise,Not measured
+Tooling,scripts/verify_twilio.mjs,5,76,callback map,Not measured
+Tooling,scripts/verify_twilio.mjs,8,41,callback some,Not measured
+Tooling,scripts/verify_twilio.mjs,10,2,get,Not measured
+Tooling,scripts/verify_twilio.mjs,19,35,callback find,Not measured
+Tooling,scripts/verify_twilio.mjs,19,104,callback find,Not measured
+Tooling,scripts/verify_twilio.mjs,21,54,callback find,Not measured
+Tooling,scripts/verify_twilio.mjs,24,146,callback filter,Not measured
+Tooling,scripts/verify_twilio.mjs,24,184,callback some,Not measured
+Tooling,scripts/verify_walking_environment.mjs,7,1,call,Not measured
+Tooling,scripts/verify_walking_environment.mjs,15,34,callback find,Not measured

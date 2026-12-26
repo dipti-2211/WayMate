@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {searchPlaces,fetchJson,ApiError} from '../src/providers.js';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code} from './fixture.js';
 const fallback=[{place_id:1,display_name:'Indian Museum, Kolkata',lat:'22.558',lon:'88.351'}];
 test('primary timeout, gateway, quota and credential failures still try the bounded Kolkata fallback',async()=>{
  for(const code of ['PROVIDER_UNAVAILABLE','PROVIDER_ERROR','RATE_LIMITED','INVALID_PROVIDER_RESPONSE']){
@@ -22,10 +22,32 @@ test('single-attempt search requests never use up the phone timeout by retrying 
 test('duplicate simultaneous searches share one provider lookup and successful queries reuse normalized cache',async()=>{
  let finish,requests=0;const app=buildApp({disableWorker:true,searchPlaces:()=>{requests++;return new Promise(r=>{finish=r;});}});
  try{
-  const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();const headers={authorization:'Bearer '+session.session_token};
-  const first=app.inject({url:'/v1/places?q=Indian%20Museum',headers});await new Promise(r=>setImmediate(r));
-  const second=app.inject({url:'/v1/places?q=indian%20%20museum',headers});await new Promise(r=>setImmediate(r));assert.equal(requests,1);
+  const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();const headers={authorization:'Bearer '+session.session_token};
+  const first=app.inject({url:'/v1/places',method:'POST',payload:{q:'Indian Museum'},headers});await new Promise(r=>setImmediate(r));
+  const second=app.inject({url:'/v1/places',method:'POST',payload:{q:'indian  museum'},headers});await new Promise(r=>setImmediate(r));assert.equal(requests,1);
   finish([{label:'Indian Museum',latitude:22.558,longitude:88.351}]);assert.equal((await first).statusCode,200);assert.equal((await second).statusCode,200);
-  assert.equal((await app.inject({url:'/v1/places?q=INDIAN%20MUSEUM',headers})).statusCode,200);assert.equal(requests,1);
+  assert.equal((await app.inject({url:'/v1/places',method:'POST',payload:{q:'INDIAN MUSEUM'},headers})).statusCode,200);assert.equal(requests,1);
  }finally{await app.close();}
+});
+
+test('Bengali place names do not accept unrelated primary results',async()=>{
+ let calls=0;
+ const places=await searchPlaces('পার্ক স্ট্রিট','key',async()=>{
+  calls++;
+  return {features:['Indian Museum','পার্ক স্ট্রিট'].map(label=>({properties:{label},geometry:{coordinates:[88.35,22.56]}}))};
+ });
+ assert.equal(calls,1);
+ assert.deepEqual(places.map(p=>p.label),['পার্ক স্ট্রিট']);
+});
+
+test('fallback-only search uses the bounded provider and filters outside Kolkata',async t=>{
+ let calls=0;
+ t.mock.method(globalThis,'fetch',async url=>{
+  calls++;
+  assert.equal(new URL(url).searchParams.get('bounded'),'1');
+  return Response.json([...fallback,{place_id:2,display_name:'Other city',lat:'28.6',lon:'77.2'}]);
+ });
+ const places=await searchPlaces('Indian Museum',null);
+ assert.equal(calls,1);
+ assert.deepEqual(places.map(p=>p.id),['1']);
 });

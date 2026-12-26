@@ -19,7 +19,7 @@ export function validateDeparture(trip,body,now) {
  if(!Array.isArray(fixes)||fixes.length<4||fixes.length>20)throw new ApiError('INVALID_DEPARTURE','A sustained departure requires several accurate readings.',422);
  let previous=null;
  for(const f of fixes){
-  const p=[f.longitude,f.latitude];
+  const p=[f?.longitude,f?.latitude];
   if(!validPoint(p)||!Number.isFinite(f.timestamp_ms)||f.timestamp_ms>now+5000||f.timestamp_ms<now-120000||!Number.isFinite(f.accuracy_meters)||f.accuracy_meters<=0||f.accuracy_meters>DEVIATION_POLICY.max_accuracy_meters)throw new ApiError('INVALID_DEPARTURE','Departure readings are stale or uncertain.',422);
   if(previous){const gap=f.timestamp_ms-previous.timestamp_ms;
    if(gap<3000||gap>DEVIATION_POLICY.max_gap_ms||haversine(previous.latitude,previous.longitude,f.latitude,f.longitude)*1000/(gap/1000)>6)throw new ApiError('INVALID_DEPARTURE','Departure readings contain a gap or an implausible walking jump.',422);
@@ -33,4 +33,16 @@ export function validateDeparture(trip,body,now) {
  if(fixes.at(-1).timestamp_ms-fixes[0].timestamp_ms<DEVIATION_POLICY.sustain_ms||now-fixes.at(-1).timestamp_ms>30000)throw new ApiError('INVALID_DEPARTURE','Departure has not persisted or the latest position is stale.',422);
  if(body.window_seconds!==trip.departure_protection.window_seconds)throw new ApiError('INVALID_WINDOW','Use the departure window selected for this journey.');
  return fixes.at(-1);
+}
+
+// A saved public landmark is only a proximity hint. Keep Circle priority for ties and distant areas.
+export function departureContacts(contacts,fix,now){
+ if(!fix||!Number.isFinite(fix.timestamp_ms)||now-fix.timestamp_ms>120000||fix.timestamp_ms>now+5000||
+    !(fix.accuracy_meters>0&&fix.accuracy_meters<=100))return contacts;
+ const distance=({area})=>{
+  if(!area)return Infinity;
+  const km=haversine(fix.latitude,fix.longitude,area.latitude,area.longitude);
+  return km<=5?km:Infinity;
+ };
+ return contacts.toSorted((a,b)=>distance(a)-distance(b));
 }

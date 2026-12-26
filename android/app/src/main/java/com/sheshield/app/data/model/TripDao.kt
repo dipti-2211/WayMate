@@ -19,5 +19,8 @@ interface TripDao {
     @Query("SELECT * FROM outbox ORDER BY createdAtMs ASC") suspend fun queued(): List<OutboxEvent>
     @Query("DELETE FROM outbox WHERE id=:id") suspend fun acknowledge(id: String)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveIncident(incident: SavedIncident)
+    @Query("SELECT * FROM sos_incidents") suspend fun incidents(): List<SavedIncident>
+    @Query("DELETE FROM sos_incidents WHERE id=:id") suspend fun deleteIncident(id: String)
+    @Query("DELETE FROM outbox WHERE tripId=:id") suspend fun clearTripQueue(id: String)
     @Query("SELECT * FROM sos_incidents WHERE id=:id") suspend fun getIncident(id: String): SavedIncident?
 }

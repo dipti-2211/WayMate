@@ -31,13 +31,13 @@ export function prepareCloudWorkflow(template,legacy,accountSid='',senders={}) {
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  try{
-  const source=process.argv[2]||'SheShield.json',destination=process.argv[3]||'.tools/n8n/SheShield-cloud-import.json';
+  const source=process.argv[2]||'.tools/n8n/private-source.json',destination=process.argv[3]||'.tools/n8n/SheShield-cloud-import.json';
   const template=JSON.parse(readFileSync(new URL('../n8n/workflows/04_cloud_delivery_v2.json',import.meta.url)));
   const workflow=prepareCloudWorkflow(template,JSON.parse(readFileSync(source)),process.env.TWILIO_ACCOUNT_SID||'',{
    fromNumber:process.env.TWILIO_FROM_NUMBER,smsFromNumber:process.env.TWILIO_SMS_FROM_NUMBER
   });
   mkdirSync(dirname(destination),{recursive:true});writeFileSync(destination,JSON.stringify(workflow,null,2)+'\n',{mode:0o600});
-  console.log(JSON.stringify({file:destination,sender_source:process.env.TWILIO_FROM_NUMBER?'api/.env':'source workflow',twilio_credential_reference_reused:true,account_sid_configured:Boolean(process.env.TWILIO_ACCOUNT_SID),published:false}));
+  console.log(JSON.stringify({sender_source:process.env.TWILIO_FROM_NUMBER?'api/.env':'source workflow',twilio_credential_reference_reused:true,account_sid_configured:Boolean(process.env.TWILIO_ACCOUNT_SID),published:false}));
   console.log('Import into n8n Cloud, confirm the Twilio credential, bind SheShield worker Header Auth, set Account SID if still blank, and publish. No workflow was executed.');
- }catch(error){console.error(error.message);process.exitCode=1;}
+ }catch(error){console.error('Cloud import preparation failed. Check the private workflow and sender settings.');process.exitCode=1;}
 }

@@ -2,7 +2,7 @@
 """Download bounded OSM extracts and publish only public map facts, without contributor metadata.
 No map record is a live observation or an independent safety audit.
 """
-import argparse, collections, datetime, hashlib, json, time, urllib.request, urllib.error
+import argparse, datetime, hashlib, json, time, urllib.request, urllib.error
 import xml.etree.ElementTree as ET
 from pathlib import Path
 

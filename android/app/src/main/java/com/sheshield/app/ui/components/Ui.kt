@@ -46,7 +46,6 @@ object Ui {
         setPadding(dp(c,16),dp(c,12),dp(c,16),dp(c,12));layoutParams=LinearLayout.LayoutParams(-1,-2).apply{topMargin=dp(c,8)}
         setOnClickListener{action()}
     }
-    fun sosButton(c:Context,action:()->Unit)=button(c,"Request SOS",danger=true,action=action).apply{contentDescription="Request SOS. Opens confirmation."}
     fun glyph(c:Context,drawable:Int,tint:Int=R.color.purple_primary,size:Int=24)=ImageView(c).apply{
         setImageResource(drawable);imageTintList=ColorStateList.valueOf(color(c,tint));layoutParams=LinearLayout.LayoutParams(dp(c,size),dp(c,size));importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
@@ -58,9 +57,9 @@ object Ui {
         layoutParams=LinearLayout.LayoutParams(dp(c,48),dp(c,48));setPadding(dp(c,13),dp(c,13),dp(c,13),dp(c,13));setOnClickListener{action()}
     }
     fun header(c:Context,title:String,back:(()->Unit)?=null,settings:(()->Unit)?=null):LinearLayout= row(c).apply{
-        if(back!=null)addView(icon(c,R.drawable.ic_back,"Back",back))
+        if(back!=null)addView(icon(c,R.drawable.ic_back,c.getString(R.string.wm_back),back))
         addView((if(back==null)title(c,title,30)else text(c,title,18,true)).apply{layoutParams=LinearLayout.LayoutParams(0,-2,1f);if(back!=null)setPadding(dp(c,12),0,0,0)})
-        if(settings!=null)addView(icon(c,R.drawable.ic_settings,"Settings",settings))
+        if(settings!=null)addView(icon(c,R.drawable.ic_settings,c.getString(R.string.wm_settings),settings))
     }
     fun section(c:Context,label:String)=text(c,label.uppercase(java.util.Locale.getDefault()),12,true,R.color.on_surface_secondary).apply{letterSpacing=.075f;setPadding(dp(c,4),dp(c,18),0,dp(c,10));ViewCompat.setAccessibilityHeading(this,true)}
     fun divider(c:Context,inset:Int=16)=View(c).apply{setBackgroundColor(color(c,R.color.separator));layoutParams=LinearLayout.LayoutParams(-1,dp(c,1)).apply{marginStart=dp(c,inset);marginEnd=dp(c,inset)};importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO}
@@ -91,10 +90,10 @@ object Ui {
     }
     fun dialog(c:Context)=MaterialAlertDialogBuilder(c,R.style.ThemeOverlay_Waymate_Dialog)
     fun error(c:Context,message:String){val title=when{message.contains("connection",true)||message.contains("internet",true)->"Connection unavailable";message.contains("GPS",true)||message.contains("location permission",true)->"Location unavailable";else->"Unable to continue"};dialog(c).setTitle(title).setMessage(message).setPositiveButton("OK",null).show()}
-    fun info(c:Context,title:String,message:String){dialog(c).setTitle(title).setMessage(message).setPositiveButton("Done",null).show()}
-    fun confirm(c:Context,title:String,message:String,positive:String="Continue",action:()->Unit){
-        val alert=dialog(c).setTitle(title).setMessage(message).setNegativeButton("Cancel",null).setPositiveButton(positive){_,_->action()}.show()
-        if(positive in listOf("Request SOS","Remove","Delete","Cancel alert"))alert.getButton(-1).setTextColor(color(c,R.color.risk_high))
+    fun info(c:Context,title:String,message:String){dialog(c).setTitle(title).setMessage(message).setPositiveButton(c.getString(R.string.wm_done),null).show()}
+    fun confirm(c:Context,title:String,message:String,positive:String=c.getString(R.string.wm_continue_action),action:()->Unit){
+        val alert=dialog(c).setTitle(title).setMessage(message).setNegativeButton(c.getString(R.string.wm_cancel),null).setPositiveButton(positive){_,_->action()}.show()
+        if(positive in listOf(c.getString(R.string.wm_request_sos),c.getString(R.string.wm_remove),c.getString(R.string.wm_delete),c.getString(R.string.wm_cancel_alert)))alert.getButton(-1).setTextColor(color(c,R.color.risk_high))
     }
     fun sheet(c:Context,title:String,body:View):BottomSheetDialog{
         val dialog=BottomSheetDialog(c);val root=col(c);root.setPadding(0,dp(c,10),0,dp(c,12));val handle=View(c).apply{background=background(c,R.color.separator,4)}

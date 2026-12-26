@@ -7,17 +7,29 @@ import com.sheshield.app.data.model.*
 import com.sheshield.app.data.repository.TripRepository
 import com.sheshield.app.service.TripTrackingService
 import com.sheshield.app.util.NotificationHelper
+import com.sheshield.app.util.ArrivalChannel
 import kotlinx.coroutines.launch
 
 class TripViewModel(app:Application):AndroidViewModel(app){
     val repo=TripRepository.get(app)
     val activeTrip=repo.activeTrip.asLiveData()
     val history=repo.history.asLiveData()
-    private val _error=MutableLiveData<String>()
-    val error:LiveData<String> = _error
     fun startTracking(){getApplication<Application>().startForegroundService(Intent(getApplication(),TripTrackingService::class.java).setAction(TripTrackingService.ACTION_START))}
-    fun confirmSafe(){viewModelScope.launch{repo.confirmSafe();NotificationHelper.cancelCheckInNotification(getApplication());repo.active()?.takeIf{it.state==TripState.SOS_ACTIVE}?.let{t->repo.incident(t.sosId,false)?.let{NotificationHelper.showSos(getApplication(),it)}};repo.sync()}}
-    fun endTrip(onEnded:()->Unit){viewModelScope.launch{repo.end();getApplication<Application>().stopService(Intent(getApplication(),TripTrackingService::class.java));NotificationHelper.cancelCheckInNotification(getApplication());onEnded();repo.sync()}}
+    fun confirmSafe(t:ActiveTrip){viewModelScope.launch{repo.confirmSafe(t.tripId,t.checkInId);repo.sync()}}
+    fun silentSos(){
+        viewModelScope.launch {
+            val ctx=getApplication<Application>()
+            val gps=com.sheshield.app.util.LocationProvider(ctx)
+            val fix=if(repo.active()==null&&!repo.demo()&&gps.permitted())kotlinx.coroutines.withTimeoutOrNull(2000){
+                runCatching{gps.current()}.getOrNull()
+            } else null
+            repo.createSos("MANUAL",fix,silent=true)
+            repo.sync()
+        }
+    }
+    fun endTrip(id:String,arrival:ArrivalChannel?,onEnded:(Boolean)->Unit){viewModelScope.launch{
+        if(!repo.end(expectedId=id,arrival=arrival)){onEnded(false);return@launch}
+        getApplication<Application>().stopService(Intent(getApplication(),TripTrackingService::class.java));NotificationHelper.cancelCheckInNotification(getApplication());onEnded(true);repo.sync()}}
 }
 class PlanningViewModel(app:Application):AndroidViewModel(app){
     val repo=TripRepository.get(app)
@@ -25,7 +37,6 @@ class PlanningViewModel(app:Application):AndroidViewModel(app){
     var destination:Place?=null
     var plan:TripPlan?=null
     var selectedRouteId:String?=null
-    var busy=false
     fun clearPlan(){plan=null;selectedRouteId=null}
     fun chooseOrigin(place:Place){origin=place;clearPlan()}
     fun chooseDestination(place:Place){destination=place;clearPlan()}

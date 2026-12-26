@@ -3,25 +3,24 @@ package com.sheshield.app.ui.components
 import com.sheshield.app.R
 
 import android.content.Context
-import android.graphics.PointF
 import android.os.Bundle
-import com.mapbox.geojson.*
-import com.mapbox.mapboxsdk.Mapbox
-import com.mapbox.mapboxsdk.camera.CameraUpdateFactory
-import com.mapbox.mapboxsdk.camera.CameraPosition
-import com.mapbox.mapboxsdk.geometry.LatLng
-import com.mapbox.mapboxsdk.geometry.LatLngBounds
-import com.mapbox.mapboxsdk.maps.*
-import com.mapbox.mapboxsdk.style.layers.*
-import com.mapbox.mapboxsdk.style.layers.PropertyFactory.*
-import com.mapbox.mapboxsdk.style.sources.GeoJsonSource
-import com.mapbox.mapboxsdk.style.expressions.Expression
+import org.maplibre.geojson.*
+import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.maps.*
+import org.maplibre.android.style.layers.*
+import org.maplibre.android.style.layers.PropertyFactory.*
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.android.style.expressions.Expression
 import com.sheshield.app.data.model.*
 import com.sheshield.app.util.TripMath
 
 class RouteMapRenderer(context:Context,state:Bundle?=null){
     val view:MapView
-    private var map:MapboxMap?=null
+    private var map:MapLibreMap?=null
     private var style:Style?=null
     private var options:List<RouteOption> = emptyList()
     private var selected:String?=null
@@ -46,7 +45,7 @@ class RouteMapRenderer(context:Context,state:Bundle?=null){
     var onSelect:((String)->Unit)?=null
     var onReady:(()->Unit)?=null
     init{
-        Mapbox.getInstance(context);view=MapView(context);view.onCreate(state)
+        MapLibre.getInstance(context);view=MapView(context);view.onCreate(state)
         view.addView(previewLabel,android.widget.FrameLayout.LayoutParams(-2,-2,android.view.Gravity.BOTTOM or android.view.Gravity.START).apply{setMargins(Ui.dp(context,12),0,0,Ui.dp(context,28))})
         view.getMapAsync{m->map=m
             m.setStyle(Style.Builder().fromJson("""{"version":8,"sources":{"osm":{"type":"raster","tiles":["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],"tileSize":256,"attribution":"© OpenStreetMap contributors"}},"layers":[{"id":"osm","type":"raster","source":"osm","paint":{"raster-saturation":-0.65,"raster-contrast":-0.05,"raster-brightness-max":${if(view.context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES)0.45 else 1.0}}}]}""")){s->
@@ -80,7 +79,7 @@ class RouteMapRenderer(context:Context,state:Bundle?=null){
                 if(poi!=null){r?.environment?.let{e->(e.helpPlaces.orEmpty()+e.nearbyPlaces.orEmpty()+e.facilities.orEmpty()).firstOrNull{it.id==poi.getStringProperty("place_id")}?.let{onPlace?.invoke(it)}};true}
                 else{val a=m.queryRenderedFeatures(screen,"report-area-fill").firstOrNull();if(a!=null){r?.environment?.reportAreas.orEmpty().firstOrNull{it.id==a.getStringProperty("area_id")}?.let{onArea?.invoke(it)};true}else false}
             }}
-            m.addOnCameraMoveStartedListener{reason->if(reason==MapboxMap.OnCameraMoveStartedListener.REASON_API_GESTURE)follow=false}
+            m.addOnCameraMoveStartedListener{reason->if(reason==MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE)follow=false}
         }
     }
     private fun lines(r:RouteOption,alternative:Boolean=false):List<Feature>{
@@ -149,7 +148,6 @@ class RouteMapRenderer(context:Context,state:Bundle?=null){
         if(animated)m.animateCamera(CameraUpdateFactory.newCameraPosition(camera),700)else m.moveCamera(CameraUpdateFactory.newCameraPosition(camera))
     }
     fun recenter(){follow=true;followPosition(true)}
-    fun overview(){follow=false;draw(true)}
     fun endpoints(origin:Place?,destination:Place?,fit:Boolean=false){
         requestedOrigin=origin;requestedDestination=destination
         val fallback=options.firstOrNull{it.routeId==selected}?.geometry

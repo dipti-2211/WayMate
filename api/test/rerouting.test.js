@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code} from './fixture.js';
 import {routeLive,ApiError} from '../src/providers.js';
 import {avoidancePolygon,avoidsAreas,pointAhead,freshOrigin} from '../src/rerouting.js';
 
@@ -12,7 +12,7 @@ const west=route('west',[origin,[88.348,22.56],[88.348,22.57],destination],900);
 const fix=(extra={})=>({longitude:origin[0],latitude:origin[1],timestamp_ms:at,accuracy_meters:5,sequence:at,...extra});
 async function client(provider=async()=>[straight,east,west]){
  let time=at,counter=0;const app=buildApp({disableWorker:true,now:()=>time,routeLive:provider});
- const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();
+ const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();
  const owner=session.installation_id;
  app.store.put('trip',{id:'trip',owner,mode:'LIVE',state:'CHECK_IN_PENDING',origin:{longitude:origin[0],latitude:origin[1]},destination:{longitude:destination[0],latitude:destination[1],label:'Destination'},route:{...straight,route_revision:1},last_location:fix(),last_sequence:at,contacts:[],check_in:{id:'watch',status:'PENDING',deadline_ms:at+300000},version:1});
  const call=(path,payload,key)=>app.inject({method:'POST',url:'/v1/trips/trip/'+path,payload,headers:{authorization:'Bearer '+session.session_token,'idempotency-key':key||'cmd-'+counter++}});
@@ -69,5 +69,16 @@ test('accepting a route with an outdated check-in state cannot discard the curre
  const c=await client();try{
   const proposal=(await c.call('reroute',{origin:fix()})).json();
   const result=await c.call('route',{proposal_id:proposal.proposal_id,route_id:'east',route_revision:2,expected_check_in_id:null});assert.equal(result.json().code,'CHECK_IN_CHANGED');assert.equal(c.app.store.get('trip','trip').check_in.id,'watch');assert.equal(c.app.store.get('trip','trip').route.route_id,'current');
+ }finally{await c.app.close();}
+});
+
+test('the normal GPS upload preserves accuracy for route acceptance and the companion page',async()=>{
+ const c=await client();
+ try{
+  const upload=(await c.call('locations',fix({sequence:at+1}))).json();
+  const proposal=(await c.call('reroute',{origin:fix()})).json();
+  const accepted=await c.call('route',{proposal_id:proposal.proposal_id,route_id:'east',route_revision:2});
+  assert.equal(accepted.statusCode,200,accepted.json().code);
+  assert.equal(upload.last_location.accuracy_meters,5);
  }finally{await c.app.close();}
 });

@@ -8,10 +8,10 @@ import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 
 enum class TripState { IDLE, PLANNING, ACTIVE, CHECK_IN_PENDING, SOS_ACTIVE, COMPLETED, CANCELLED }
-enum class RiskLevel { LOW, MEDIUM, HIGH, UNKNOWN }
 data class LatLng(val latitude: Double, val longitude: Double)
 data class Place(val label: String, val latitude: Double, val longitude: Double, val id: String = "")
-data class TrustedContact(val name: String, val phone: String)
+data class ContactArea(val label:String,val latitude:Double,val longitude:Double)
+data class TrustedContact(val name: String, val phone: String, val area: ContactArea? = null)
 data class RiskSegment(@SerializedName("segment_id") val id: String, @SerializedName("start_index") val startIndex: Int,
     @SerializedName("end_index") val endIndex: Int, val score: Double, @SerializedName("risk_level") val level: String,
     @SerializedName("distance_meters") val distanceMeters: Double, @SerializedName("evidence_count") val evidenceCount: Int = 0,
@@ -35,7 +35,7 @@ data class Evidence(val id: String, val category: String, @SerializedName("days_
     val references: List<EvidenceReference>? = null)
 data class EvidenceDate(val start: String, val end: String, val precision: String, val label: String?)
 data class EvidenceReference(val source: String, val url: String)
-data class RouteDecision(val basis: String, val summary: String, val reasons: List<DecisionReason>?)
+data class RouteDecision(val basis: String, val summary: String, val reasons: List<DecisionReason>?, val burden:Int?=null)
 data class DecisionReason(val kind: String, val text: String)
 data class StreetObservation(val id: String, val kind: String, val source: String,
     @SerializedName("source_url") val sourceUrl: String,
@@ -139,11 +139,39 @@ data class TripPlan(val id: String, val mode: String, val origin: Place, val des
     @SerializedName("geometry_source") val geometrySource: String = "",
     @SerializedName("expires_at_ms") val expiresAtMs: Long = 0, val preference:String?=null,
     @SerializedName("avoid_area_ids") val avoidAreaIds:List<String>?=null)
+fun TripPlan.checkedWalkingDistance():Int {
+    check(mode=="LIVE" && routes.isNotEmpty() && routes.all { route ->
+        !route.isDemoData && route.distanceMeters.isFinite() && route.distanceMeters>0 &&
+            route.geometry.size>2 && route.geometry.all { point ->
+                point.size>=2 && point[0] in -180.0..180.0 && point[1] in -90.0..90.0
+            }
+    }){"The service did not return a usable live walking route."}
+    return kotlin.math.round(routes.minOf { it.distanceMeters }).toInt()
+}
+
+// The bundled evening series belongs only to the recorded rehearsal.
+fun TripPlan.withDemoLimit(minutes:Int):TripPlan {
+    require(minutes in 0..15 && mode=="REHEARSAL" && routes.isNotEmpty())
+    require(routes.all { it.isDemoData && it.decision?.basis=="RECORDED_CONDITIONS" && it.decision.burden!=null })
+    val fastest=routes.minOf { it.durationSeconds }
+    val best=routes.filter { it.durationSeconds-fastest<=minutes*60 }
+        .minWith(compareBy<RouteOption> { it.decision?.burden }.thenBy { it.durationSeconds })
+    val ordered=routes.sortedWith(compareBy<RouteOption> { it.routeId!=best.routeId }.thenBy { it.durationSeconds })
+    return copy(routes=ordered.map { r ->
+        val chosen=r.routeId==best.routeId
+        val label=when { chosen -> "Demo choice"; r.durationSeconds==fastest -> "Fastest walking route"; else -> "Alternative walking route" }
+        val summary="61 simulated evenings · Oct–Nov 2026"+if(chosen)" · Best support within $minutes extra minutes" else ""
+        r.copy(label=label,decision=r.decision?.copy(summary=summary))
+    })
+}
+
 data class LocationFix(val latitude: Double, val longitude: Double,
     @SerializedName("accuracy_meters") val accuracy: Float = 0f, @SerializedName("timestamp_ms") val timestampMs: Long = System.currentTimeMillis(),
     val sequence: Long = 0)
 data class CheckInEvent(val id: String, @SerializedName("segment_id") val segmentId: String,
     val status: String, @SerializedName("deadline_ms") val deadlineMs: Long,
+    @SerializedName("repeat_seconds") val repeatSeconds:Int=0,
+    @SerializedName("prompt_at_ms") val promptAtMs:Long=0,
     @SerializedName("delivery_ready") val deliveryReady: Boolean = false,
     @SerializedName("companion_seen_at_ms") val companionSeenAtMs: Long? = null, val kind:String? = null)
 data class DepartureProtection(val enabled:Boolean=false,@SerializedName("window_seconds") val windowSeconds:Int=120)
@@ -153,7 +181,9 @@ data class RemoteTrip(val id: String, val mode: String, val state: String, val o
     @SerializedName("check_in") val checkIn: CheckInEvent? = null, @SerializedName("sos_id") val sosId: String? = null,
     @SerializedName("started_at_ms") val startedAtMs: Long, @SerializedName("ended_at_ms") val endedAtMs: Long? = null,
     val version: Int = 0, @SerializedName("departure_protection") val departureProtection:DepartureProtection? = null,
-    @SerializedName("departure_grace_until_ms") val departureGraceUntilMs:Long=0)
+    @SerializedName("departure_grace_until_ms") val departureGraceUntilMs:Long=0,
+    @SerializedName("sos_channel") val sosChannel:String?=null,
+    @SerializedName("device_timeout_id") val deviceTimeoutId:String?=null)
 @Entity(tableName = "active_trip")
 data class ActiveTrip(@PrimaryKey val tripId: String, val sessionToken: String = "", val originLat: Double,
     val originLng: Double, val destinationLat: Double, val destinationLng: Double, val destinationLabel: String,
@@ -166,7 +196,8 @@ data class ActiveTrip(@PrimaryKey val tripId: String, val sessionToken: String =
     @ColumnInfo(defaultValue="0") val accuracyMeters: Float = 0f,
     @ColumnInfo(defaultValue="''") val sosId: String = "", @ColumnInfo(defaultValue="0") val endedAtMs: Long = 0,
     @ColumnInfo(defaultValue="0") val version: Int = 0, @ColumnInfo(defaultValue="0") val progressIndex: Int = 0,
-    @ColumnInfo(defaultValue="0") val lastCheckInAtMs: Long = 0) {
+    @ColumnInfo(defaultValue="0") val lastCheckInAtMs: Long = 0,
+    @ColumnInfo(defaultValue="0") val repeatSeconds:Int = 0) {
     fun route(): RouteOption? = runCatching { Gson().fromJson(routeJson, RouteOption::class.java) }.getOrNull()
     val isRehearsal get() = mode == "REHEARSAL"
     val isEnded get() = state == TripState.COMPLETED || state == TripState.CANCELLED
@@ -203,16 +234,21 @@ data class SosIncident(val id: String, @SerializedName("trip_id") val tripId: St
     val mode: String, val status: String, val cancelled: Boolean = false, val location: LocationFix? = null,
     val contacts: List<TrustedContact> = emptyList(), val timeline: List<TimelineEvent> = emptyList(),
     val attempts: List<DeliveryAttempt> = emptyList(), @SerializedName("sms_attempts") val smsAttempts: List<DeliveryAttempt>? = null,
-    @SerializedName("created_at_ms") val createdAtMs: Long)
-data class SessionResponse(@SerializedName("session_token") val token: String)
+    @SerializedName("created_at_ms") val createdAtMs: Long,
+    @SerializedName("sos_channel") val sosChannel:String?=null)
+data class SessionResponse(@SerializedName("session_token") val token: String, @SerializedName("installation_id") val installationId:String?=null, @SerializedName("refresh_token") val refreshToken:String?=null)
+data class BackupCredential(@SerializedName("backup_code") val backupCode:String)
+data class PersonalRegistration(@SerializedName("personal_code") val personalCode: String)
 data class PlacesResponse(val places: List<Place>)
-data class TripsResponse(val trips: List<RemoteTrip>)
 data class ReadyResponse(val status: String, val routing: Boolean, @SerializedName("risk_data") val riskData: Boolean,
     val n8n: Boolean, val callbacks: Boolean, @SerializedName("live_alerts") val liveAlerts: Boolean,
     @SerializedName("cloud_sms") val cloudSms: Boolean = false,
     @SerializedName("evidence_context") val evidenceContext: Int = 0,
-    @SerializedName("street_reports") val streetReports: Int = 0)
-data class ShareResponse(val url: String)
+    @SerializedName("street_reports") val streetReports: Int = 0,
+    @SerializedName("walking_data") val walkingData:String? = null,
+    @SerializedName("walking_collected_at") val walkingCollectedAt:String? = null,
+    @SerializedName("public_signup") val publicSignup:Boolean = false)
+data class ShareResponse(val url:String,val code:String?)
 data class AvoidArea(val center: List<Double>, @SerializedName("radius_meters") val radiusMeters: Int)
 data class RerouteProposal(@SerializedName("trip_id") val tripId: String,
     @SerializedName("proposal_id") val proposalId: String, val routes: List<RouteOption>,

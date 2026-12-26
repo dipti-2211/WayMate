@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {conditionPreview,DEFAULT_CONDITION_PREVIEW} from '../src/condition_preview.js';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code} from './fixture.js';
 
 const a=[88.431,22.572],b=[88.431,22.578],east=[88.433,22.572],north=[88.433,22.578];
 const at=Date.parse('2026-10-03T12:00:00Z');
@@ -55,7 +55,7 @@ test('a hypothetical zone clips a mapped road precisely and significant exposed 
 test('LIVE plan, opt-out, persistence and reroutes preserve preview provenance; synthetic stretches cannot trigger alerts',async()=>{
  let n=0;const app=buildApp({disableWorker:true,now:()=>at,walkingDataset:walking(),config:{INCIDENT_DATA_PATH:'',WALKING_DATA_PATH:'',SALT_LAKE_CONDITION_PREVIEW:'true',ENROLLMENT_CODE:'',LIVE_ALERTS_ENABLED:'false'},routeLive:async()=>routes()});
  try{
-  const token=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json().session_token;
+  const token=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json().session_token;
   const call=(method,url,payload)=>app.inject({method,url,payload,headers:{authorization:'Bearer '+token,'idempotency-key':String(n++)}});
   const make=async(extra={})=>(await call('POST','/v1/plans',{mode:'LIVE',origin:{longitude:a[0],latitude:a[1]},destination:{longitude:b[0],latitude:b[1]},...extra})).json();
   const p=await make();assert.ok(p.routes.every(r=>r.condition_preview));assert.equal(p.mode,'LIVE');

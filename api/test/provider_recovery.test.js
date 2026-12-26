@@ -1,6 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fetchJson,routeLive} from '../src/providers.js';
+import {fetchJson,routeLive,searchPlaces} from '../src/providers.js';
+import {locationAddressResolver} from '../src/location_address.js';
+
+test('place and address lookups use HeiGIT Pelias with credentials only in headers',async()=>{
+  const requests=[];
+  const request=async(url,options)=>{
+    requests.push([url.split('?')[0],options.headers.Authorization,url.includes('test-key')]);
+    return {features:[{geometry:{coordinates:[88.351,22.558]},properties:{label:'Indian Museum, Kolkata'}}]};
+  };
+  const [place]=await searchPlaces('Indian Museum','test-key',request);
+  assert.equal(place.label,'Indian Museum, Kolkata');
+  assert.equal(await locationAddressResolver('test-key',request)(place),place.label);
+  assert.deepEqual(requests,[
+    ['https://api.heigit.org/pelias/v1/search','test-key',false],
+    ['https://api.heigit.org/pelias/v1/reverse','test-key',false]
+  ]);
+});
 
 const policy={retryTimeouts:true,retryTransientStatuses:true};
 test('a routing timeout recovers on one retry with a fresh abort signal',async t=>{
@@ -40,6 +56,8 @@ test('ordinary lookups keep their existing timeout policy and malformed JSON is 
 test('walking routes request a single bounded calculation before simplifying recovery',async()=>{
   let captured;
   await routeLive([88.35,22.56],[88.35,22.57],'test-key',{},async(url,options,timeout,recovery)=>{
+    assert.equal(url,'https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson');
+    assert.equal(options.headers.Authorization,'test-key');
     captured={timeout,recovery};
     return {features:[{geometry:{type:'LineString',coordinates:[[88.35,22.56],[88.35,22.57]]},properties:{summary:{distance:1200,duration:800}}}]};
   });

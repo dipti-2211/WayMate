@@ -1,0 +1,136 @@
+{
+  "kind": "RECORDED_DEMO_ONLY",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. Police stations and hospitals from the 3 Oct 2026 Kolkata extract. Metro points via Mapcarta. No access or hours verified.",
+  "places": [
+    {
+      "id": "node/2813667209",
+      "name": "New Market Police Station",
+      "point": [
+        88.3541137,
+        22.5627183
+      ],
+      "category": "police",
+      "source": "https://www.openstreetmap.org/node/2813667209"
+    },
+    {
+      "id": "node/6147021003",
+      "name": "Park Street Police Station",
+      "point": [
+        88.3564067,
+        22.5516265
+      ],
+      "category": "police",
+      "source": "https://www.openstreetmap.org/node/6147021003"
+    },
+    {
+      "id": "node/7048456215",
+      "name": "Priyamvada Birla Aravind Eye Hospital",
+      "point": [
+        88.3554102,
+        22.5424238
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/node/7048456215"
+    },
+    {
+      "id": "node/7048590774",
+      "name": "Life Line Diagnostic Centre And Nursing Home",
+      "point": [
+        88.3542247,
+        22.5477696
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/node/7048590774"
+    },
+    {
+      "id": "node/7050974464",
+      "name": "Nightingale Hospital",
+      "point": [
+        88.3515425,
+        22.546022
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/node/7050974464"
+    },
+    {
+      "id": "node/7069095555",
+      "name": "GD Hospital and Diabetes Institute",
+      "point": [
+        88.3622351,
+        22.5622368
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/node/7069095555"
+    },
+    {
+      "id": "node/9911020617",
+      "name": "Maidan police station",
+      "point": [
+        88.3471124,
+        22.5420279
+      ],
+      "category": "police",
+      "source": "https://www.openstreetmap.org/node/9911020617"
+    },
+    {
+      "id": "way/52097642",
+      "name": "SSKM College and Hospital",
+      "point": [
+        88.3423509,
+        22.5399518
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/way/52097642"
+    },
+    {
+      "id": "way/122192000",
+      "name": "Sambhunath Pandit Hospital",
+      "point": [
+        88.3481379,
+        22.5386347
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/way/122192000"
+    },
+    {
+      "id": "way/197120148",
+      "name": "Belle Vue Clinic",
+      "point": [
+        88.3550525,
+        22.5424989
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/way/197120148"
+    },
+    {
+      "id": "way/656173034",
+      "name": "Royd Nursing Home and Healthcare Limited",
+      "point": [
+        88.3543494,
+        22.5532667
+      ],
+      "category": "hospital",
+      "source": "https://www.openstreetmap.org/way/656173034"
+    },
+    {
+      "id": "node/5421543288",
+      "name": "Maidan metro",
+      "point": [
+        88.34879,
+        22.54947
+      ],
+      "category": "metro",
+      "source": "https://mapcarta.com/N5421543288"
+    },
+    {
+      "id": "node/5421528503",
+      "name": "Park Street metro",
+      "point": [
+        88.35012,
+        22.55516
+      ],
+      "category": "metro",
+      "source": "https://mapcarta.com/N5421528503"
+    }
+  ]
+}

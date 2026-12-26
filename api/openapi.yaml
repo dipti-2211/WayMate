@@ -1,10 +1,10 @@
 openapi: 3.0.3
 info:
-  title: SheShield API
-  version: 4.1.0
+  title: WayMate API
+  version: 5.0.0
   description: Installation-owned journey state and idempotent commands. Coordinates in route geometry are [longitude, latitude].
 servers:
-  - url: http://localhost:8787
+  - url: https://api.example.invalid
 security:
   - installation: []
 paths:
@@ -18,6 +18,45 @@ paths:
       security: []
       responses:
         '200': {description: Configuration presence, not provider verification}
+  /privacy:
+    get:
+      security: []
+      responses:
+        '200': {description: Public privacy and retention information}
+  /delete-account:
+    get:
+      security: []
+      responses:
+        '200': {description: Public account deletion instructions and form}
+    post:
+      security: []
+      description: Requires the same service origin and personal code. Refuses active journeys and alerts.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [confirm, enrollment_code]
+              properties:
+                enrollment_code: {type: string, writeOnly: true}
+                confirm: {type: string, enum: [DELETE_MY_INSTALLATION]}
+      responses:
+        '200': {description: Deleted the owner of the submitted personal access code}
+        '403': {description: Invalid origin or access code}
+        '409': {description: Active journey or contact attempt}
+  /v1/registration:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [accept], properties: {accept: {type: boolean, enum: [true]}}}
+      responses:
+        '200': {description: Personal code issued once. Activate by signing in within 30 minutes}
+        '403': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
   /v1/sessions:
     post:
       security: []
@@ -27,18 +66,113 @@ paths:
             schema:
               type: object
               properties:
-                enrollment_code: {type: string}
+                enrollment_code: {type: string, writeOnly: true, description: Personal access code or private pilot enrollment}
+                expected_installation_id: {type: string, description: Optional consistency check. Never used to grant access}
       responses:
-        '200': {description: Random session_token for this installation}
+        '200': {description: Installation ID plus access and rotating refresh credentials}
         '403': {$ref: '#/components/responses/Error'}
+  /v1/recovery/issue:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enrollment_code]
+              properties:
+                enrollment_code: {type: string, writeOnly: true}
+      responses:
+        '200': {description: Replaces the prior backup code. Requires the current personal code and session}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /v1/recovery/prepare:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [backup_code]
+              properties:
+                backup_code: {type: string, writeOnly: true}
+                expected_installation_id: {type: string, description: Consistency check only}
+      responses:
+        '200': {description: Issues a pending replacement valid for ten minutes without changing the current login}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /v1/recovery/confirm:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [backup_code, personal_code]
+              properties:
+                backup_code: {type: string, writeOnly: true}
+                personal_code: {type: string, writeOnly: true}
+                expected_installation_id: {type: string, description: Consistency check only}
+      responses:
+        '200': {description: Revokes former credentials and links. Requires a fresh login}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /v1/sessions/refresh:
+    post:
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [refresh_token], properties: {refresh_token: {type: string, writeOnly: true}}}
+      responses:
+        '200': {description: Rotates both credentials while retaining the installation and absolute expiry}
+        '401': {$ref: '#/components/responses/Error'}
+  /v1/sessions/logout-all:
+    post:
+      responses:
+        '200': {description: Revoked installation sessions and shares}
+        '409': {$ref: '#/components/responses/Error'}
+  /v1/installation/delete:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirm, enrollment_code]
+              properties:
+                enrollment_code: {type: string, writeOnly: true}
+                confirm: {type: string, enum: [DELETE_MY_INSTALLATION]}
+      responses:
+        '200': {description: Inactive installation and associated server records removed}
+        '409': {$ref: '#/components/responses/Error'}
+  /v1/delivery/check:
+    post:
+      responses:
+        '200': {description: Delivery configuration for supplied contacts. Does not send a notification}
   /v1/evidence/status:
     get:
       responses:
         '200': {description: Dated incident snapshot version and SHA-256, street/context counts, source registry, observations and feed coverage, plus walking snapshot version, collection time, audit counts and loading errors; metadata validation does not authenticate source truth or independent review}
   /v1/places:
-    get:
-      parameters:
-        - {name: q, in: query, required: true, schema: {type: string, minLength: 3, maxLength: 200}}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [q], properties: {q: {type: string, minLength: 3, maxLength: 200}}}
       responses:
         '200': {description: Explicit place candidates; no implicit destination selection}
         '429': {$ref: '#/components/responses/Error'}
@@ -54,9 +188,10 @@ paths:
               required: [mode]
               properties:
                 mode: {type: string, enum: [LIVE, REHEARSAL], description: Both modes calculate real routes for the selected endpoints; REHEARSAL simulates alerts}
-                recorded_scenario: {type: boolean, default: false, description: Explicitly load the fixed Kolkata fixture in REHEARSAL mode; otherwise origin and destination are required}
+                recorded_scenario: {type: boolean, default: false, description: In REHEARSAL load the recorded Kolkata walk and compare 61 simulated evenings within max_extra_minutes. Other walks require both endpoints.}
                 origin: {$ref: '#/components/schemas/Place'}
                 destination: {$ref: '#/components/schemas/Place'}
+                condition_preview: {type: boolean, description: Optional synthetic Salt Lake overlay when enabled on the server for live routes. Independent of recorded rehearsals.}
                 preference: {type: string, enum: [FASTEST, LIGHTING, NEARBY_PLACES], default: FASTEST}
                 max_extra_minutes: {type: integer, minimum: 0, maximum: 15, default: 5}
                 avoid_area_ids: {type: array, maxItems: 3, items: {type: string}, description: Known named-report area IDs; no guessed danger zones}
@@ -74,6 +209,7 @@ paths:
             schema:
               type: object
               properties:
+                condition_preview: {type: boolean, description: Optional synthetic Salt Lake overlay when enabled on the server for live routes. Independent of recorded rehearsals.}
                 preference: {type: string, enum: [FASTEST, LIGHTING, NEARBY_PLACES], default: FASTEST}
                 max_extra_minutes: {type: integer, minimum: 0, maximum: 15, default: 5}
       responses:
@@ -112,6 +248,26 @@ paths:
       responses:
         '200': {description: Ended journey removed}
         '409': {$ref: '#/components/responses/Error'}
+  /v1/trips/{id}/contacts:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    post:
+      parameters:
+        - {$ref: '#/components/parameters/Command'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [contacts]
+              properties:
+                contacts:
+                  type: array
+                  maxItems: 10
+                  items: {type: object, required: [name, phone], properties: {name: {type: string}, phone: {type: string}}}
+      responses:
+        '200': {description: Updated owned journey and closed invitations for removed recipients}
   /v1/trips/{id}/locations:
     parameters:
       - {$ref: '#/components/parameters/Id'}
@@ -139,7 +295,9 @@ paths:
               properties:
                 event_id: {type: string}
                 segment_id: {type: string, description: Required for SEGMENT check-ins}
-                kind: {type: string, enum: [SEGMENT, PERSONAL, DEVIATION], default: SEGMENT}
+                kind: {type: string, enum: [SEGMENT, PERSONAL, DEVIATION, RECURRING], default: SEGMENT}
+                repeat_seconds: {type: integer, enum: [20, 120, 300, 600], description: RECURRING only. 20 is for rehearsal. Live responses have a separate 120 second deadline.}
+                started_at_ms: {type: integer, format: int64, description: When the first interval began on the phone}
                 window_seconds: {type: integer, minimum: 20, maximum: 1800, description: Required for PERSONAL; live minimum 60 seconds, rehearsal minimum 20. DEVIATION must match the opted-in 120 or 300 second window}
                 route_revision: {type: integer, description: Required for DEVIATION; must match the selected route}
                 fixes: {type: array, minItems: 4, maxItems: 20, items: {$ref: '#/components/schemas/Fix'}, description: Required for DEVIATION; 45 seconds of fresh accurate GPS outside the route, independently validated}
@@ -163,6 +321,8 @@ paths:
               required: [status]
               properties:
                 status: {type: string, enum: [SAFE, SOS]}
+                next_event_id: {type: string, description: Fresh watch ID for the next interval after SAFE}
+                stop_repeating: {type: boolean, description: Stop the current schedule on SAFE without ending the journey}
                 resolved_at_ms: {type: integer, format: int64, description: Original timely acknowledgement time for offline recovery}
       responses:
         '200': {description: Resolved trip; late SAFE cannot reverse an expired deadline}
@@ -176,9 +336,27 @@ paths:
       requestBody:
         content:
           application/json:
-            schema: {type: object, properties: {cancelled: {type: boolean}}}
+            schema:
+              type: object
+              properties:
+                cancelled: {type: boolean}
+                notify_arrival: {type: boolean, description: Explicit traveller confirmation to send one cloud SMS per eligible Circle member on successful live completion}
+                arrived_at_ms: {type: integer, format: int64, description: Confirmation time. Messages expire after five minutes.}
       responses:
         '200': {description: Completed/cancelled trip with pending escalation stopped}
+  /v1/trips/{id}/arrival:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      responses:
+        '200':
+          description: Arrival SMS states in Circle order
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  statuses: {type: array, items: {type: string}}
   /v1/trips/{id}/reroute:
     parameters:
       - {$ref: '#/components/parameters/Id'}
@@ -233,14 +411,24 @@ paths:
     parameters:
       - {$ref: '#/components/parameters/Id'}
     post:
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, properties: {phone: {type: string, description: Required for live trips and must match a current contact}}}
       responses:
-        '200': {description: Private URL, expires in two hours; permits viewing and acknowledgement of the current watch only}
+        '200': {description: Invitation URL and separate one-use code. Send separately to the intended guardian}
+        '409': {$ref: '#/components/responses/Error'}
         '503': {$ref: '#/components/responses/Error'}
     delete:
       responses:
         '200': {description: All links for this owned journey revoked; the watch deadline continues}
   /v1/sos:
     post:
+      description: >
+        Live SOS defaults to DEVICE_ONLY. This records an incident without a cloud call or text.
+        The phone reports its own SMS status. The server selects the
+        channel for manual alerts and missed check-ins. SMS never invokes a call
+        on failure. Delivery is separate from acknowledgement. Rehearsals are simulated.
       parameters:
         - {$ref: '#/components/parameters/Command'}
       requestBody:
@@ -252,6 +440,9 @@ paths:
                 trip_id: {type: string}
                 mode: {type: string, enum: [LIVE, REHEARSAL]}
                 trigger: {type: string, enum: [MANUAL, TIMEOUT]}
+                check_in_id: {type: string, description: Check-in that expired on the device}
+                check_in_kind: {type: string, enum: [DEVIATION, PERSONAL, SEGMENT]}
+                deadline_ms: {type: integer, format: int64}
                 contacts: {type: array, items: {$ref: '#/components/schemas/Contact'}}
                 location: {$ref: '#/components/schemas/Fix'}
       responses:
@@ -289,6 +480,31 @@ paths:
             schema: {type: object, properties: {call_sid: {type: string, nullable: true}, outcome_unknown: {type: boolean}}}
       responses:
         '200': {description: Provider request result; uncertain outcomes do not trigger duplicate calls}
+  /v1/provider/plivo/{id}/{step}:
+    post:
+      summary: Signed Plivo outbound voice callback
+      security: [{plivo: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: step, in: path, required: true, schema: {type: string, enum: [ring, answer, listen, ack, end]}}
+        - {name: X-Plivo-Signature-V3-Nonce, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [CallUUID, From, To]
+              properties:
+                CallUUID: {type: string, format: uuid}
+                From: {type: string}
+                To: {type: string}
+                Digits: {type: string}
+                CallStatus: {type: string}
+      responses:
+        '200': {description: Plivo XML voice prompt or JSON lifecycle receipt}
+        '403': {description: Invalid signature or delivery disabled}
+        '409': {description: Closed or mismatched call or replayed callback}
   /v1/provider/twilio/status:
     post:
       security: [{twilio: []}]
@@ -312,15 +528,23 @@ paths:
             schema: {type: object, properties: {CallSid: {type: string}, Digits: {type: string}}}
       responses:
         '200': {description: TwiML response; digit 1 records acknowledgement}
-  /share/{token}/data:
+  /share/{token}:
     parameters:
       - {name: token, in: path, required: true, schema: {type: string}}
     get:
       security: []
       responses:
-        '200': {description: Read-only journey state, route and last recorded location}
+        '200': {description: Empty verification page without personal details}
+  /share/{token}/code:
+    parameters:
+      - {name: token, in: path, required: true, schema: {type: string}}
+    post:
+      security: []
+      responses:
+        '200': {description: SMS verification queued for the previously approved cloud recipient}
+        '403': {$ref: '#/components/responses/Error'}
         '410': {$ref: '#/components/responses/Error'}
-  /share/{token}/companion:
+  /share/{token}/verify:
     parameters:
       - {name: token, in: path, required: true, schema: {type: string}}
     post:
@@ -329,10 +553,65 @@ paths:
         required: true
         content:
           application/json:
+            schema: {type: object, required: [code], properties: {code: {type: string, pattern: '^[0-9]{8}$', writeOnly: true}}}
+      responses:
+        '200': {description: Single viewer bearer credential and expiry}
+        '403': {$ref: '#/components/responses/Error'}
+        '410': {$ref: '#/components/responses/Error'}
+  /share/{token}/data:
+    parameters:
+      - {name: token, in: path, required: true, schema: {type: string}}
+    get:
+      security: [{viewer: []}]
+      responses:
+        '200': {description: Guardian view with journey state, route, start time, link expiry, alert status and last recorded location}
+        '403': {$ref: '#/components/responses/Error'}
+        '410': {$ref: '#/components/responses/Error'}
+  /share/guardian-worker.js:
+    get:
+      security: []
+      responses:
+        '200': {description: Public background notification worker without viewer credentials}
+  /guardian-alert:
+    get:
+      security: []
+      responses:
+        '200': {description: Generic safety notification guidance}
+  /share/{token}/push:
+    parameters:
+      - {name: token, in: path, required: true, schema: {type: string}}
+    post:
+      security: [{viewer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled]
+              properties:
+                enabled: {type: boolean}
+                endpoint: {type: string, format: uri, maxLength: 2000, writeOnly: true, description: Required when enabling}
+      responses:
+        '200': {description: Per-invitation subscription state}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '410': {$ref: '#/components/responses/Error'}
+  /share/{token}/companion:
+    parameters:
+      - {name: token, in: path, required: true, schema: {type: string}}
+    post:
+      security: [{viewer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
             schema: {type: object, required: [event_id], properties: {event_id: {type: string}}}
       responses:
         '200': {description: Idempotent viewer acknowledgement; cannot resolve SAFE or change deadline}
         '409': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
         '410': {$ref: '#/components/responses/Error'}
   /internal/sms/{id}/claim:
     parameters:
@@ -367,8 +646,10 @@ paths:
         '403': {$ref: '#/components/responses/Error'}
 components:
   securitySchemes:
+    viewer: {type: http, scheme: bearer}
     installation: {type: http, scheme: bearer}
     worker: {type: apiKey, in: header, name: X-Worker-Token}
+    plivo: {type: apiKey, in: header, name: X-Plivo-Signature-V3}
     twilio: {type: apiKey, in: header, name: X-Twilio-Signature, description: HMAC validated against the exact public URL and sorted form fields}
   parameters:
     Id: {name: id, in: path, required: true, schema: {type: string}}
@@ -393,6 +674,10 @@ components:
       properties:
         name: {type: string}
         phone: {type: string, description: Unique international E.164 number}
+        area:
+          description: Optional public landmark for nearby call priority after a missed departure check
+          allOf:
+            - {$ref: '#/components/schemas/Place'}
     Fix:
       type: object
       required: [latitude, longitude, timestamp_ms, accuracy_meters]

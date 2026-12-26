@@ -12,14 +12,14 @@ try {
   const status=await call('/v1/evidence/status');assert.equal(status.dataset?.dataset_id,'saltlake-public-references');assert.equal(status.audit.context_only,5);assert.equal(status.audit.accepted,0);
   const groups=[['Sector V','Technopolis Kolkata','Wipro Kolkata'],['Sector II','BG Block Salt Lake Kolkata','BJ Block Salt Lake Kolkata']];
   if(process.argv[3]==='--search') {
-    for(const query of process.argv.slice(4)){await new Promise(resolve=>setTimeout(resolve,1200));console.log(JSON.stringify({query,...await call('/v1/places?q='+encodeURIComponent(query))}));}
+    for(const query of process.argv.slice(4)){await new Promise(resolve=>setTimeout(resolve,1200));const result=await call('/v1/places',{q:query});console.log(JSON.stringify({count:result.places.length}));}
     process.exit(0);
   }
   const checks=[];
   for(const [area,fromQuery,toQuery] of groups) {
     const pair=[];
     for(const query of [fromQuery,toQuery]) {
-      await new Promise(resolve=>setTimeout(resolve,1200));const result=await call('/v1/places?q='+encodeURIComponent(query));
+      await new Promise(resolve=>setTimeout(resolve,1200));const result=await call('/v1/places',{q:query});
       const place=result.places?.find(p=>p.longitude>=88.39&&p.longitude<=88.46&&p.latitude>=22.55&&p.latitude<=22.65);
       if(!place)throw Error('No Salt Lake search match for '+query);
       pair.push(place);console.log('Verified search:',query);

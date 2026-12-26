@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {loadWalkingData,enrichWalkingRoute,listedHours,matchMapEdge,rankWalkingRoutes,lightPhase,nearbyPlaces} from '../src/walking_environment.js';
 import {routePolygonStretches,validPolygon} from '../src/geography.js';
 import {subdivideRoute,labelRoutes} from '../src/evidence.js';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code} from './fixture.js';
 
 const at=Date.parse('2026-10-03T12:00:00Z'),a=[88.43,22.57],b=[88.43,22.58];
 const route=()=>subdivideRoute({route_id:'r',geometry:[a,b],distance_meters:1112,duration_seconds:900,steps:[{name:'Test Road',way_points:[0,1]}],risk_level:'UNKNOWN',decision:{basis:'WALKING_TIME',summary:'',reasons:[]},extra_minutes:0},10);
@@ -50,7 +50,7 @@ test('real downloaded snapshot retains public map provenance and no contributor 
 test('API preference refresh, nearby lookup and area endpoint rejection preserve the current journey and pending watch',async()=>{
  const i=input();i.areas=[{id:'way/9',name:'Block',geometry:square(88.429,22.574),tags:{place:'city_block'},source_url:'https://www.openstreetmap.org/way/9'}];i.report_areas=[{id:'area',area_id:'way/9',event_ids:['event'],relation:'NAMED_AREA_CONTEXT',method:'Named block',association_source_url:'https://publisher.example/report'}];
  const requested=[];const app=buildApp({disableWorker:true,now:()=>at,walkingDataset:i,config:{INCIDENT_DATA_PATH:'',WALKING_DATA_PATH:'',LIVE_ALERTS_ENABLED:'false'},routeLive:async(origin,destination,key,options)=>{requested.push(options);return [{...route(),geometry:[origin,...(options.via?[options.via]:[]),destination],origin_snap_meters:0,destination_snap_meters:0}];}});
- try{const token=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json().session_token;let n=0;const call=(method,url,payload)=>app.inject({method,url,payload,headers:{authorization:'Bearer '+token,'idempotency-key':String(n++)}});
+ try{const token=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json().session_token;let n=0;const call=(method,url,payload)=>app.inject({method,url,payload,headers:{authorization:'Bearer '+token,'idempotency-key':String(n++)}});
   const p=(await call('POST','/v1/plans',{mode:'LIVE',origin:{longitude:a[0],latitude:a[1]},destination:{longitude:b[0],latitude:b[1]}})).json();
   assert.equal((await call('POST',`/v1/plans/${p.id}/compare`,{preference:'LIGHTING',max_extra_minutes:5})).statusCode,200);
   assert.equal((await call('POST','/v1/plans',{mode:'LIVE',origin:{longitude:88.43,latitude:22.575},destination:{longitude:b[0],latitude:b[1]},avoid_area_ids:['area']})).json().code,'AREA_INCLUDES_ENDPOINT');
@@ -77,4 +77,12 @@ test('a reviewed lighting observation cannot remain cached beyond its expiry or 
  const r=enrichWalkingRoute(route(),loadWalkingData(input(),at),incidents,at);
  assert.equal(Date.parse(r.environment.valid_until),expiry);assert.ok(r.environment.stretches.some(s=>s.lighting==='OBSERVED_OUT'));assert.ok(r.environment.stretches.some(s=>s.lighting==='MAPPED_LIT'));
  const expired=enrichWalkingRoute(route(),loadWalkingData(input(),at),incidents,expiry);assert.ok(expired.environment.stretches.every(s=>s.lighting==='MAPPED_LIT'));
+});
+
+test('an extra second above the detour limit cannot be rounded down',()=>{
+ const options=[900,1201].map((duration_seconds,index)=>enrichWalkingRoute({...route(),route_id:String(index),duration_seconds},loadWalkingData(input(),at),{},at));
+ options[0].environment.summary.mapped_unlit_meters=1112;
+ const result=rankWalkingRoutes(labelRoutes(options),'LIGHTING',5);
+ assert.equal(result[0].route_id,'0');
+ assert.equal(result[1].extra_minutes,6);
 });

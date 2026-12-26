@@ -131,9 +131,9 @@ export function labelRoutes(routes) {
   const comparable=routes.every(r=>r.is_demo_data===true&&r.coverage==='AVAILABLE'&&windows(r)===windows(routes[0]));
   routes.sort((a,b)=>comparable?(a.passport.peak_exposure-b.passport.peak_exposure || a.risk_score-b.risk_score || a.duration_seconds-b.duration_seconds):a.duration_seconds-b.duration_seconds);
   routes.forEach((r,i)=>{
-    r.extra_minutes=Math.round((r.duration_seconds-fastest)/60);r.label=comparable&&i===0?'Lower reported exposure':r.duration_seconds===fastest?'Fastest walking route':'Alternative walking route';
+    r.extra_minutes=Math.ceil((r.duration_seconds-fastest)/60);r.label=comparable&&i===0?'Lower reported exposure':r.duration_seconds===fastest?'Fastest walking route':'Alternative walking route';
     if(!r.is_demo_data) {
-      r.decision=r.decision||{basis:'WALKING_TIME',reasons:[]};
+      r.decision={basis:'WALKING_TIME',reasons:[]};
       r.decision.summary=r.duration_seconds===fastest?'Shortest walking time among the returned options. Safety cannot be ranked from the available evidence.':`${Math.ceil((r.duration_seconds-fastest)/60)} extra minutes. Safety cannot be ranked from the available evidence.`;
       r.decision.reasons=[{kind:'TIME',text:`${Math.ceil(r.duration_seconds/60)} min walking · ${r.distance_meters} m`},
         {kind:'REPORTS',text:r.algorithm_version==='street-evidence-4.0'?`${r.incident_count} reports matched to reviewed street sections. Wider-area reports do not identify this lane.`:`${r.incident_count} nearby reports. Geographic proximity does not establish the same street.`},

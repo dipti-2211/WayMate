@@ -2,7 +2,7 @@
 2026-10-03T09:40:46Z INF Requesting new quick Tunnel on trycloudflare.com...
 2026-10-03T09:40:52Z INF +--------------------------------------------------------------------------------------------+
 2026-10-03T09:40:52Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
-2026-10-03T09:40:52Z INF |  https://shepherd-recruiting-wildlife-drivers.trycloudflare.com                            |
+2026-10-03T09:40:52Z INF |  https://redacted.invalid                            |
 2026-10-03T09:40:52Z INF +--------------------------------------------------------------------------------------------+
 2026-10-03T09:40:52Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp /etc/cloudflared /usr/local/etc/cloudflared]
 2026-10-03T09:40:52Z INF Version 2026.9.3 (Checksum 77e26d8d900e0b8469f416239d14b5f296525fdf79fee6f511ef55609e3fbac2)

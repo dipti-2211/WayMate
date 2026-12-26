@@ -26,7 +26,9 @@ class MainActivity:AppCompatActivity(){
     override fun onCreate(state:Bundle?){
         val mode=getSharedPreferences("sheshield_prefs",MODE_PRIVATE).getInt("appearance",AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         AppCompatDelegate.setDefaultNightMode(mode)
-        super.onCreate(state);binding=ActivityMainBinding.inflate(layoutInflater);setContentView(binding.root)
+        super.onCreate(state)
+        if(!com.sheshield.app.BuildConfig.DEBUG)window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        binding=ActivityMainBinding.inflate(layoutInflater);setContentView(binding.root)
         WindowCompat.setDecorFitsSystemWindows(window,false)
         val light=resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK != android.content.res.Configuration.UI_MODE_NIGHT_YES
         WindowCompat.getInsetsController(window,binding.root).apply{isAppearanceLightStatusBars=light;isAppearanceLightNavigationBars=light}
@@ -37,7 +39,13 @@ class MainActivity:AppCompatActivity(){
         if(state==null)binding.root.post{handleIntent(intent)}
     }
     fun navigate(destination:Int){if(nav.currentDestination?.id!=destination)nav.navigate(destination)}
-    fun requestLocation(callback:(Boolean)->Unit){permissionCallback=callback;locationPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))}
+    fun requestLocation(callback:(Boolean)->Unit){
+        com.sheshield.app.ui.components.Ui.dialog(this)
+            .setTitle("How Waymate uses location")
+            .setMessage("Waymate uses your location for directions, check-ins and SOS. During a live journey it sends location to the journey service even when the screen is off or you use another app. Map and routing providers receive map or route requests. Automated calls, texts and private links can share your recorded position with trusted contacts. End the journey to stop monitoring.")
+            .setPositiveButton("Continue"){_,_->permissionCallback=callback;locationPermission.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION))}
+            .setNegativeButton("Cancel"){_,_->callback(false)}.setOnCancelListener{callback(false)}.show()
+    }
     fun requestNotifications(){if(android.os.Build.VERSION.SDK_INT>=33)notifications.launch(Manifest.permission.POST_NOTIFICATIONS)}
     override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);handleIntent(intent)}
     private fun handleIntent(intent:Intent){when(intent.getStringExtra("screen")){"trip"->navigate(R.id.activeTripFragment);"sos"->navigate(R.id.sosFragment)}}

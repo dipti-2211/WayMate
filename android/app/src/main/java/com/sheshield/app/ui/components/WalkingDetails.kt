@@ -43,9 +43,9 @@ object WalkingDetails {
         }
         e.surroundings.orEmpty().forEach{body.addView(Ui.text(c,"Mapped surroundings: ${it.kind.replace('_',' ')} · ${it.name}. This does not establish safety.",13))}
         body.addView(Ui.space(c,10));body.addView(Ui.text(c,"Nearby mapped places",18,true))
-        val places=(e.facilities.orEmpty()+e.nearbyPlaces.orEmpty()).distinctBy{it.id}.take(5)
+        val places=(e.helpPlaces.orEmpty()+e.facilities.orEmpty()+e.nearbyPlaces.orEmpty()).distinctBy{it.id}.take(13)
         if(places.isEmpty())body.addView(Ui.text(c,"No facilities found in the available map records; this does not establish that none exist.",14))
-        places.forEach{p->body.addView(Ui.card(c,Ui.rowItem(c,p.name,hours(p),R.drawable.ic_location){place(c,p)}))}
+        places.forEach{p->body.addView(Ui.card(c,Ui.rowItem(c,p.name,"${p.straightDistanceMeters} m on map · ${hours(p)}",R.drawable.ic_location){place(c,p)}))}
         body.addView(Ui.text(c,"Map snapshot ${e.version?:"unavailable"} · collected ${e.collectedAt?.take(10)?:"unknown"}\n${e.limitations.orEmpty()}",12,tint=R.color.on_surface_secondary))
     }
 }

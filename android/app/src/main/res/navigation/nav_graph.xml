@@ -7,54 +7,27 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.sheshield.app.ui.screens.HomeFragment"
-        android:label="@string/title_home">
-        <action android:id="@+id/action_home_to_tripPlanning"
-            app:destination="@id/tripPlanningFragment" />
-        <action android:id="@+id/action_home_to_contacts"
-            app:destination="@id/contactsFragment" />
-        <action android:id="@+id/action_home_to_sos"
-            app:destination="@id/sosFragment" />
-        <action android:id="@+id/action_home_to_activeTrip"
-            app:destination="@id/activeTripFragment" />
-    </fragment>
+        android:label="@string/title_home" />
 
     <fragment
         android:id="@+id/tripPlanningFragment"
         android:name="com.sheshield.app.ui.screens.TripPlanningFragment"
-        android:label="@string/title_plan_trip">
-        <action android:id="@+id/action_tripPlanning_to_routeComparison"
-            app:destination="@id/routeComparisonFragment" />
-    </fragment>
+        android:label="@string/title_plan_trip" />
 
     <fragment
         android:id="@+id/routeComparisonFragment"
         android:name="com.sheshield.app.ui.screens.RouteComparisonFragment"
-        android:label="@string/title_route_comparison">
-        <action android:id="@+id/action_routeComparison_to_activeTrip"
-            app:destination="@id/activeTripFragment" />
-    </fragment>
+        android:label="@string/title_route_comparison" />
 
     <fragment
         android:id="@+id/activeTripFragment"
         android:name="com.sheshield.app.ui.screens.ActiveTripFragment"
-        android:label="@string/title_active_trip">
-        <action android:id="@+id/action_activeTrip_to_sos"
-            app:destination="@id/sosFragment" />
-        <action android:id="@+id/action_activeTrip_to_home"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="true" />
-    </fragment>
+        android:label="@string/title_active_trip" />
 
     <fragment
         android:id="@+id/sosFragment"
         android:name="com.sheshield.app.ui.screens.SosFragment"
-        android:label="@string/title_sos">
-        <action android:id="@+id/action_sos_to_home"
-            app:destination="@id/homeFragment"
-            app:popUpTo="@id/homeFragment"
-            app:popUpToInclusive="true" />
-    </fragment>
+        android:label="@string/title_sos" />
 
     <fragment
         android:id="@+id/contactsFragment"

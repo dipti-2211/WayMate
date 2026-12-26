@@ -7,7 +7,7 @@ test('a call without GPS asks for help and acknowledgement without announcing a 
  const incident={trigger:'MANUAL',location:null};
  assert.equal(voiceAlertMessage(incident,now),'Waymate alert. Your contact requested help. Please call them now. Press 1 to acknowledge you have received this alert.');
  assert.ok(smsAlertMessage(incident).includes('No location was shared with this alert.'));
- assert.ok(!smsAlertMessage(incident).includes('maps.google.com'));
+ assert.ok(!smsAlertMessage(incident).includes('www.google.com/maps/place'));
 });
 test('recorded GPS uses clear spoken age, keeps coordinates out of speech and preserves the SMS map link',()=>{
  const incident={trigger:'TIMEOUT',location:{latitude:22.55783,longitude:88.35124,timestamp_ms:now-120000}};
@@ -18,7 +18,7 @@ test('recorded GPS uses clear spoken age, keeps coordinates out of speech and pr
  assert.ok(speech.includes('recorded 2 minutes ago'));
  assert.ok(!speech.includes('2026-'));
  assert.ok(sms.includes('2026-10-02T11:58:00.000Z'));
- assert.ok(sms.includes('https://maps.google.com/?q=22.55783,88.35124'));
+ assert.ok(sms.includes('https://www.google.com/maps/place/22.55783,88.35124'));
  assert.ok(voiceAlertMessage({...incident,location:{...incident.location,timestamp_ms:now-3600000}},now).includes('1 hour ago'));
 });
 test('spoken alerts use a readable nearby address with age instead of reciting GPS numbers',()=>{
@@ -31,7 +31,7 @@ test('missing or invalid location timestamps cannot break delivery or pretend a 
   const incident={location:{latitude:0,longitude:0,timestamp_ms}};
   assert.ok(voiceAlertMessage(incident,now).includes('We do not know when that position was recorded.'));
   assert.ok(smsAlertMessage(incident).includes('recording time unknown'));
-  assert.ok(smsAlertMessage(incident).includes('https://maps.google.com/?q=0,0'));
+  assert.ok(smsAlertMessage(incident).includes('https://www.google.com/maps/place/0,0'));
  }
  assert.ok(voiceAlertMessage({location:{latitude:0,longitude:0,timestamp_ms:now+60000}},now).includes('We do not know when that position was recorded.'));
 });

@@ -28,10 +28,49 @@ Thumbs.db
 __pycache__/
 *:Zone.Identifier
 
-# Keep original workflow as reference
-# SheShield.json is intentionally tracked (reference/backup)
+# Historical exports can contain bot credentials and pinned messages.
+/SheShield.json
+*.workflow.private.json
 /.idea/
 
 # Raw map downloads contain contributor metadata; publish the stripped snapshot only.
 evidence/saltlake/environment/*.osm.xml
 evidence/saltlake/environment/*.osm.json
+
+# Local credentials, private exports, logs and release bundles
+**/.env.*
+!**/.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.jks
+*.keystore
+*.sqlite*
+*.db
+*.aab
+*.apk
+*.log
+**/key.properties
+**/keystore.properties
+**/service-account*.json
+**/google-services.json
+*.pfx
+*.der
+*.kdbx
+*.age
+*.sqlite3*
+*.bak
+*.db-*
+*.env
+!**/.env.example
+!/.env.example
+*.secrets.*
+**/credentials.json
+**/secrets/
+**/backups/
+**/node_modules/
+**/.npmrc
+**/id_rsa*
+**/id_ed25519*
+**/*.eml

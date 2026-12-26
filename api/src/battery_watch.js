@@ -19,7 +19,7 @@ export function batteryHeartbeat(previous,body,now){
 }
 export function batterySmsMessage(watch,now,demo=false){
  const loc=watch.location,age=loc?Math.max(0,Math.floor((now-loc.timestamp_ms)/60000)):null;
- const map=loc?`https://maps.google.com/?q=${loc.latitude},${loc.longitude}`:'';
+ const map=loc?`https://www.google.com/maps/place/${loc.latitude},${loc.longitude}`:'';
  // A single smart apostrophe/em dash can turn an entire SMS into UCS-2 and
  // exceed Twilio's trial segment limit. Keep optional address prose short and
  // ASCII; the exact map link still works for addresses in any writing system.

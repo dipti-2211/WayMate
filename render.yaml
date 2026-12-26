@@ -1,0 +1,40 @@
+# Private pilot. Runtime secrets are entered in Render, never in the client.
+services:
+  - type: web
+    name: waymate-api
+    runtime: docker
+    plan: free
+    region: frankfurt  # Near the existing Supabase database in Ireland.
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: DATABASE_URL
+        sync: false
+      - key: ORS_API_KEY
+        sync: false
+      - key: PRIVACY_CONTACT_EMAIL
+        sync: false
+      - key: DATA_KEY
+        generateValue: true
+      - key: ENROLLMENT_CODE
+        generateValue: true
+      - key: PUBLIC_SIGNUP_ENABLED
+        value: "false"
+      - key: LIVE_ALERTS_ENABLED
+        value: "false"
+      - key: LIVE_SMS_ENABLED
+        value: "false"
+      - key: SOS_CHANNEL
+        value: device
+      - key: WEB_PUSH_ENABLED
+        value: "false"
+      - key: RETENTION_DAYS
+        value: "7"
+      - key: HSTS_ENABLED
+        value: "true"

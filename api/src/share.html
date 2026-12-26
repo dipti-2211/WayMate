@@ -2,67 +2,378 @@
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Waymate · Walk with me</title>
+<title>Waymate · Guardian dashboard</title>
 <style>
+#pin{font:inherit;display:block;width:100%;padding:12px;border-radius:10px;color:inherit;background:transparent;border:1px solid var(--border);margin:8px 0 16px}
+#gate button,#voicePlay{margin-bottom:10px}
+#requestCode{background:var(--soft);color:var(--accent)}
+
 :root{color-scheme:light dark;--bg:#f3f5f7;--card:#fff;--ink:#182334;--muted:#606b7b;--accent:#2457c5;--border:#e1e5eb;--soft:#eaf0fc;--warning:#fbf1df;--error:#ba3840}
 @media(prefers-color-scheme:dark){:root{--bg:#10151d;--card:#1b2430;--ink:#f3f5f9;--muted:#b1bdce;--accent:#9ab8ff;--border:#344050;--soft:#26364e;--warning:#3a3022;--error:#ffa5a9}}
 *{box-sizing:border-box}body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:28px 20px 40px}main{max-width:560px;margin:auto}section{background:var(--card);border-radius:22px;padding:22px;margin:20px 0}h1{font-size:36px;line-height:1.12;letter-spacing:-1.3px;margin:24px 0 10px}h2{font-size:21px;line-height:1.3;letter-spacing:-.4px;margin:0 0 12px}p{line-height:1.55}small,.muted{color:var(--muted)}small{font-size:12px}svg{width:100%;height:230px;background:var(--bg);border-radius:16px}button,a.button{display:block;width:100%;min-height:52px;background:var(--accent);color:var(--card);border:0;border-radius:15px;padding:15px 18px;font:inherit;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}button:disabled{background:var(--soft);color:var(--muted);cursor:default}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}a{color:var(--accent)}#timer{font-size:52px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:650;letter-spacing:-2px;margin:14px 0}.notice{background:var(--warning);border-radius:12px;padding:14px;font-size:14px}#error{color:var(--error)}.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.4px;font-size:20px}.brand svg{width:34px;height:34px;background:none;border-radius:8px}.privacy{display:inline-block;color:var(--muted);font-size:12px;margin-top:12px;letter-spacing:.03em}#route{stroke:var(--accent)}#position{fill:var(--ink);stroke:var(--card);stroke-width:3}[hidden]{display:none!important}@media(max-width:360px){body{padding:20px 14px}section{padding:18px}h1{font-size:32px}}
+
+*{box-sizing:border-box}select{margin-left:auto;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--border);padding:10px;font:inherit;font-size:15px}
+#summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+#summary div{background:var(--soft);padding:14px;border-radius:14px}strong{display:block;font-size:19px}
+#alert{color:var(--error);font-weight:600}#destination{overflow-wrap:anywhere}#refresh{background:var(--soft);color:var(--accent)}
 </style>
 <main>
-<div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#143A50"/><path d="M33 39 42 67C43 70 47 70 48 67L54 51 60 67C61 70 65 70 66 67L75 39" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#79DFBF"><circle cx="33" cy="39" r="5"/><circle cx="75" cy="39" r="5"/></g></svg>Waymate</div><span class="privacy">PRIVATE COMPANION LINK</span>
-<h1>Walk with me</h1><p id="destination">Connecting to the journey…</p>
-<section id="watch" hidden aria-live="polite">
-<small>CHECK-IN DEADLINE</small><div id="timer">—</div><p id="watchText"></p>
-<button id="join" type="button">I'm watching this walk</button><p id="joined" class="muted"></p>
-<p class="notice">Acknowledging tells the traveller someone is watching. Only the traveller can confirm they are safe. If you are concerned, contact them directly.</p>
+<div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#143A50"/><path d="M33 39 42 67C43 70 47 70 48 67L54 51 60 67C61 70 65 70 66 67L75 39" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g fill="#79DFBF"><circle cx="33" cy="39" r="5"/><circle cx="75" cy="39" r="5"/></g></svg>Waymate<select aria-label="Language" id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option></select></div><span class="privacy" id="private">PRIVATE COMPANION LINK</span>
+<h1 id="heading">Guardian dashboard</h1><p id="destination">Connecting to the journey…</p>
+<div id="summary" hidden>
+<div><small id="elapsedLabel"></small><strong id="elapsed"></strong></div>
+<div><small id="expiryLabel"></small><strong id="expiry"></strong></div>
+</div>
+<section id="gate">
+<h2>Verify your invitation</h2>
+<p>Enter the code sent separately by your contact. If Waymate texted you this link, request a code below. Keep this page open after verifying.</p>
+<label for="pin">One-time code</label>
+<input id="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
+<button type="button" id="verify">View journey</button>
+<button type="button" id="requestCode">Request SMS code</button>
+<p id="verification" role="status"></p>
 </section>
-<section><h2 id="status">Waiting for an update</h2><p id="age" class="notice"></p>
+<p role="alert" id="alert" hidden></p>
+<section id="push" hidden>
+<button id="pushToggle" type="button">Enable background SOS notifications</button>
+<p class="muted">For this journey only. Your browser may show a generic alert on the lock screen. Delivery can be delayed or missed. Keep this tab for private details. A closed tab requires a new invitation.</p>
+<p id="pushStatus" role="status"></p>
+</section>
+<section id="voice" hidden>
+<button id="voicePlay" type="button" hidden>Play SOS message</button>
+<button id="voiceToggle" type="button" aria-pressed="false">Enable spoken SOS alerts</button>
+<p class="muted" id="voiceHint"></p>
+<p id="voiceError" role="status" hidden></p>
+</section>
+<section id="watch" hidden>
+<small id="watchLabel">CHECK-IN DEADLINE</small><div id="timer">—</div><p id="watchText" role="status"></p>
+<button id="join" type="button">I'm watching this walk</button><p id="joined" class="muted"></p>
+<p id="watchNotice" class="notice">Acknowledging tells the traveller someone is watching. Only the traveller can confirm they are safe. If you are concerned, contact them directly.</p>
+</section>
+<section><h2 id="status" aria-live="polite">Waiting for an update</h2><p id="age" class="notice"></p>
 <svg viewBox="0 0 400 260" role="img" aria-label="Route outline, not a street map"><polyline id="route" fill="none" stroke="#8874e4" stroke-width="4"/><circle id="position" r="7" fill="#238b7f" visibility="hidden"/></svg>
-<small>Route outline · not a street map</small><p><a id="map" class="button" hidden rel="noreferrer" target="_blank">Open last position in Maps</a></p></section>
+<small id="outline">Route outline · not a street map</small><p><a id="map" class="button" hidden rel="noreferrer" target="_blank">Open last position in Maps</a></p></section>
 <p id="error" role="status"></p>
-<p class="muted">The link expires in two hours and stops sharing when the journey ends or the traveller revokes it. Anyone with this link can view the journey and acknowledge a watch; keep it private.</p>
-<p class="muted">Waymate requests configured contact alerts for missed check-ins. It does not dispatch emergency services. For an emergency in India, call <a href="tel:112">112</a>.</p>
+<button type="button" id="refresh">Refresh now</button>
+<p class="muted" id="limits"></p>
+<p class="muted"><span id="emergency"></span> <a href="tel:112">112</a></p>
 </main>
 <script>
 const el=id=>document.getElementById(id);
-let data=null,offset=0,received=0,stopped=false;
+const words={
+ heading:['Guardian dashboard','अभिभावक डैशबोर्ड','অভিভাবকের ড্যাশবোর্ড'],
+ private:['PRIVATE COMPANION LINK','निजी लिंक','ব্যক্তিগত লিঙ্ক'],
+ elapsedLabel:['Journey time','यात्रा का समय','যাত্রার সময়'],
+ expiryLabel:['Sharing ends by','लिंक की समय सीमा','লিঙ্কের মেয়াদ'],
+ join:["I'm watching this walk","मैं इस यात्रा पर नज़र रख रहा हूँ","আমি এই যাত্রার খোঁজ রাখছি"],
+ watchNotice:['Only the traveller can confirm safety. Contact them directly if concerned.','केवल यात्री अपनी सुरक्षा की पुष्टि कर सकते हैं। चिंता हो तो उनसे संपर्क करें।','শুধু যাত্রীই নিরাপত্তা নিশ্চিত করতে পারেন। চিন্তা হলে সরাসরি যোগাযোগ করুন।'],
+ outline:['Route outline · not a street map','मार्ग की रूपरेखा · सड़क का नक्शा नहीं','পথের রেখাচিত্র · রাস্তার মানচিত্র নয়'],
+ map:['Open last position in Maps','अंतिम स्थान मैप्स में खोलें','শেষ অবস্থান ম্যাপে দেখুন'],
+ refresh:['Refresh now','अपडेट करें','আপডেট করুন'],
+ limits:['Keep your invitation and code private. Access ends on revocation, expiry or journey completion.','लिंक और कोड निजी रखें। यात्रा समाप्त होने पर पहुंच बंद हो जाती है।','লিঙ্ক ও কোড গোপন রাখুন। যাত্রা শেষ হলে দেখা বন্ধ হয়।'],
+ emergency:['Waymate does not dispatch emergency services. For emergencies in India, call','Waymate आपात सेवा नहीं भेजता। भारत में आपात स्थिति में कॉल करें','Waymate জরুরি পরিষেবা পাঠায় না। ভারতে জরুরি প্রয়োজনে কল করুন'],
+ destination:['Journey to ','गंतव्य · ','গন্তব্য · '],minutes:['min','मिनट','মিনিট'],
+ last:['Last position','अंतिम स्थान','শেষ অবস্থান'],stale:['POSITION STALE','पुराना स्थान','পুরনো অবস্থান'],
+ seconds:['sec ago','सेकंड पहले','সেকেন্ড আগে'],
+ accuracy:['GPS accuracy','जीपीएस की सटीकता','জিপিএসের নির্ভুলতা'],
+ unknownTime:['Recording time unknown','रिकॉर्ड करने का समय उपलब्ध नहीं है','রেকর্ডের সময় অজানা'],
+ unknownAccuracy:['GPS accuracy unknown','जीपीएस की सटीकता अज्ञात है','জিপিএসের নির্ভুলতা অজানা'],
+ waiting:['No position received yet.','स्थान अभी नहीं मिला।','অবস্থান এখনও পাওয়া যায়নি।'],
+ offline:['Connection interrupted. Showing the last update.','संपर्क टूटा। पिछली जानकारी दिख रही है।','সংযোগ বিচ্ছিন্ন। শেষ আপডেট দেখানো হচ্ছে।'],
+ closed:['Location sharing stopped.','स्थान साझा करना बंद है।','অবস্থান শেয়ার বন্ধ হয়েছে।'],
+ ACTIVE:['ACTIVE','यात्रा जारी','যাত্রা চলছে'],SOS_ACTIVE:['SOS ACTIVE','SOS सक्रिय','SOS সক্রিয়'],
+ CHECK_IN_PENDING:['CHECK-IN PENDING','जवाब की प्रतीक्षा','উত্তরের অপেক্ষা'],
+ demo:['PRACTICE','अभ्यास','অনুশীলন'],next:['NEXT CHECK-IN','अगला चेक-इन','পরবর্তী চেক-ইন'],
+ deadline:['CHECK-IN DEADLINE','जवाब की समय सीमा','উত্তরের সময়সীমা'],
+ due:['Time reached. Waiting for the server.','समय पूरा हुआ। अपडेट की प्रतीक्षा है।','সময় শেষ। আপডেটের অপেক্ষা।'],
+ upcoming:['The traveller will be asked to confirm they are safe.','यात्री से उनकी सुरक्षा की पुष्टि माँगी जाएगी।','যাত্রীকে নিরাপত্তা নিশ্চিত করতে বলা হবে।'],
+ practice:['Practice countdown. No real alerts.','अभ्यास है। असली अलर्ट नहीं भेजे जाएंगे।','অনুশীলন। আসল সতর্কবার্তা যাবে না।'],
+ watching:['Server timer active. Calls configured, delivery unconfirmed.','सर्वर टाइमर चालू। कॉल की सुविधा है, डिलीवरी की पुष्टि नहीं हुई।','সার্ভারের টাইমার চলছে। কলের ব্যবস্থা আছে, পৌঁছানো নিশ্চিত নয়।'],
+ nocalls:['Server timer active. Automatic calls unavailable.','सर्वर टाइमर चालू। स्वचालित कॉल उपलब्ध नहीं।','সার্ভারের টাইমার চলছে। স্বয়ংক্রিয় কল উপলব্ধ নয়।'],
+ away:['The traveller moved away from the planned route. ','यात्री तय रास्ते से दूर हैं। ','যাত্রী নির্ধারিত পথ থেকে সরে গেছেন। '],
+ seen:['Someone with this link acknowledged at ','लिंक पर निगरानी की पुष्टि हुई · ','নজর রাখার কথা জানানো হয়েছে · '],
+ acknowledged:['A contact acknowledged the SOS.','एक संपर्क ने SOS की पुष्टि की।','একজন পরিচিত SOS পেয়েছেন বলে জানিয়েছেন।'],
+ unconfirmed:['SOS · No contact acknowledgement confirmed.','SOS · संपर्क से पुष्टि नहीं मिली।','SOS · কোনো পরিচিতের সাড়া নিশ্চিত হয়নি।']
+};
+let lang=0;
+const tr=k=>words[k][lang];
+function labels(){
+ document.documentElement.lang=el('lang').value;
+ document.title='Waymate · '+tr('heading');
+ for(const id of ['heading','private','elapsedLabel','expiryLabel','join','watchNotice','outline','map','refresh','limits','emergency'])el(id).textContent=tr(id);
+ document.querySelector('svg[role="img"]').setAttribute('aria-label',tr('outline'));
+}
+labels();
+let viewer=null,data=null,offset=0,received=0,stopped=false,requestId=0,joining=false;
+let pushBusy=false,pushStopped=false;
+function pushControls(){
+ const supported=window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+ el('push').hidden=!data?.push||!viewer||stopped||!supported;
+ if(el('push').hidden||pushBusy)return;
+ const {enabled,status}=data.push;
+ el('pushToggle').textContent=enabled?'Stop background notifications':'Enable background SOS notifications';
+ if(enabled&&Notification.permission!=='granted')el('pushStatus').textContent='Notifications are blocked. Stop alerts here and check browser permissions.';
+ else if(status==='FAILED'&&(enabled||!pushStopped))el('pushStatus').textContent='Notification failed. Check on your contact directly.';
+ else if(enabled&&(status==='UNCONFIRMED'||status==='ACCEPTED'))el('pushStatus').textContent='Notification delivery is unconfirmed.';
+}
+el('pushToggle').onclick=async()=>{
+ if(pushBusy||!viewer||stopped||!data?.push)return;
+ const enabled=!data.push.enabled;
+ pushBusy=true;el('pushToggle').disabled=true;
+ try{
+  let endpoint;
+  if(enabled){
+   if(await Notification.requestPermission()!=='granted')throw Error();
+   await navigator.serviceWorker.register('/share/guardian-worker.js',{scope:'/share/'});
+   const registration=await navigator.serviceWorker.ready;
+   if(stopped||!viewer||!data?.push)return;
+   const encoded=data.push.key.replace(/-/g,'+').replace(/_/g,'/');
+   const applicationServerKey=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+   endpoint=subscription.endpoint;
+  }
+  if(stopped||!viewer)return;
+  const response=await fetch(location.pathname+'/push',{method:'POST',cache:'no-store',
+   headers:{...authorized(),'Content-Type':'application/json'},body:JSON.stringify({enabled,endpoint})});
+  if([401,403,404,410].includes(response.status)){clearJourney();return;}
+  if(!response.ok||(await response.json()).enabled!==enabled)throw Error();
+  if(stopped)return;
+  pushStopped=!enabled;
+  data.push.enabled=enabled;
+  if(!enabled)data.push.status=null;
+  el('pushStatus').textContent=enabled?'Enabled for this journey. Delivery is not guaranteed.':'Notifications stopped for this journey.';
+  await refresh();
+ }catch{
+  el('pushStatus').textContent=enabled?'Could not enable alerts. Keep the dashboard open.':'Could not confirm stop. Disable notifications in browser settings.';
+ }finally{pushBusy=false;el('pushToggle').disabled=false;pushControls();}
+};
+const speech=window.speechSynthesis;
+const voiceText=[
+ {
+  enable:'Enable spoken SOS alerts',disable:'Turn off spoken SOS alerts',play:'Play SOS message',stop:'Stop message',
+  hint:'Private location will be read aloud. Keep this page visible and sound on for automatic alerts. No phone call is placed.',
+  enabled:'Spoken alerts enabled. Keep this page open.',error:'Audio unavailable. Check the dashboard and call your contact.',
+  near:'Last recorded near ',lat:'Last recorded latitude ',lon:', longitude ',minus:'minus ',point:' point ',
+  recent:'Less than a minute ago.',age:n=>'About '+n+(n===1?' minute ago.':' minutes ago.'),unknown:'Recording time unknown.',
+  missing:'No location is available.',call:'Call your contact now.'
+ },
+ {
+  enable:'एसओएस की आवाज़ चालू करें',disable:'एसओएस की आवाज़ बंद करें',play:'एसओएस संदेश सुनें',stop:'संदेश रोकें',
+  hint:'निजी स्थान बोलकर बताया जाएगा। अपने आप अलर्ट सुनने के लिए पेज खुला रखें और आवाज़ चालू रखें। फ़ोन कॉल नहीं होगा।',
+  enabled:'आवाज़ चालू है। पेज खुला रखें।',error:'आवाज़ उपलब्ध नहीं है। डैशबोर्ड देखें और अपने संपर्क को कॉल करें।',
+  near:'आखिरी बार इस जगह के पास दर्ज किया गया। ',lat:'अंतिम दर्ज अक्षांश ',lon:', देशांतर ',minus:'ऋण ',point:' दशमलव ',
+  recent:'एक मिनट से कम समय पहले।',age:n=>'लगभग '+n+' मिनट पहले।',unknown:'समय उपलब्ध नहीं है।',
+  missing:'स्थान उपलब्ध नहीं है।',call:'अपने संपर्क को अभी कॉल करें।'
+ },
+ {
+  enable:'এসওএস বার্তা শোনা চালু করুন',disable:'এসওএস বার্তা শোনা বন্ধ করুন',play:'এসওএস বার্তা শুনুন',stop:'বার্তা থামান',
+  hint:'ব্যক্তিগত অবস্থান পড়ে শোনানো হবে। স্বয়ংক্রিয় বার্তা শুনতে এই পেজটি সামনে রাখুন এবং শব্দ চালু রাখুন। ফোন করা হবে না।',
+  enabled:'বার্তা শোনা চালু হয়েছে। এই পেজটি খোলা রাখুন।',error:'শব্দ শোনা যাচ্ছে না। ড্যাশবোর্ড দেখে আপনার পরিচিতকে ফোন করুন।',
+  near:'শেষ নথিভুক্ত অবস্থান এই জায়গার কাছে। ',lat:'শেষ নথিভুক্ত অক্ষাংশ ',lon:', দ্রাঘিমাংশ ',minus:'ঋণাত্মক ',point:' দশমিক ',
+  recent:'এক মিনিটেরও কম আগে।',age:n=>'প্রায় '+n+' মিনিট আগে।',unknown:'সময় জানা যায়নি।',
+  missing:'অবস্থান জানা যায়নি।',call:'এখনই আপনার পরিচিতকে ফোন করুন।'
+ }
+];
+let automatic=false,spokenAt=null,playing=null,playingAlert=null,playRequest=null;
+function localSpeaker(){
+ if(!speech||typeof SpeechSynthesisUtterance!=='function')return null;
+ const local=speech.getVoices().filter(v=>v.localService);
+ for(const index of lang?[lang,0]:[0]){
+  const voice=local.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===['en','hi','bn'][index]);
+  if(voice)return {voice,copy:voiceText[index]};
+ }
+ return null;
+}
+function activeAlert(){
+ return viewer&&!stopped&&!document.hidden&&data?.mode==='LIVE'&&data.state==='SOS_ACTIVE'
+  &&data.alert_at_ms&&Date.now()+offset<data.expires_at_ms;
+}
+function voiceControls(){
+ const speaker=data?.mode==='LIVE'&&viewer&&!stopped?localSpeaker():null;
+ el('voice').hidden=!speaker;
+ if(!speaker)return;
+ const {copy,voice}=speaker;
+ el('voice').lang=voice.lang;
+ el('voicePlay').hidden=!activeAlert();
+ el('voicePlay').textContent=playing?copy.stop:copy.play;
+ el('voiceToggle').setAttribute('aria-pressed',String(automatic));
+ el('voiceToggle').textContent=automatic?copy.disable:copy.enable;
+ el('voiceHint').textContent=copy.hint;
+}
+function stopAudio(){
+ playRequest=null;playingAlert=null;
+ if(playing){playing=null;speech.cancel();}
+ voiceControls();
+}
+function announce(speaker,text,alert=null){
+ stopAudio();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.voice=speaker.voice;utterance.lang=speaker.voice.lang;
+ playing=utterance;playingAlert=alert;
+ el('voiceError').hidden=true;
+ utterance.onend=utterance.onerror=event=>{
+  if(playing!==utterance)return;
+  playing=null;playingAlert=null;
+  if(event.type==='error'){
+   el('voiceError').textContent=speaker.copy.error;
+   el('voiceError').hidden=false;
+  }
+  voiceControls();
+ };
+ voiceControls();
+ try{speech.speak(utterance);}catch{utterance.onerror({type:'error'});}
+}
+function speakAlert(){
+ const speaker=localSpeaker();
+ if(!activeAlert()||!speaker)return;
+ const {copy}=speaker,fix=data.location;
+ let place=copy.missing;
+ if(fix){
+  const coordinate=value=>value.toFixed(5).replace('-',copy.minus).replace(/\.(\d+)/,(_,n)=>copy.point+n.split('').join(' '));
+  const age=Math.floor((data.server_now_ms-fix.timestamp_ms)/60000);
+  place=fix.address?copy.near+fix.address:copy.lat+coordinate(fix.latitude)+copy.lon+coordinate(fix.longitude);
+  place+='. '+(Number.isFinite(fix.timestamp_ms)&&age>=0?(age===0?copy.recent:copy.age(age)):copy.unknown);
+ }
+ spokenAt=data.alert_at_ms;
+ announce(speaker,'Waymate SOS. '+place+' '+copy.call,data.alert_at_ms);
+}
+el('voicePlay').onclick=async()=>{
+ if(playing){stopAudio();return;}
+ if(!activeAlert()||playRequest)return;
+ // Recheck authorization and incident state before reading any private data.
+ playRequest=data.alert_at_ms;
+ await refresh();
+};
+el('voiceToggle').onclick=()=>{
+ const speaker=localSpeaker();
+ if(!speaker||!viewer||stopped||document.hidden||data?.mode!=='LIVE')return;
+ automatic=!automatic;
+ stopAudio();
+ if(automatic){
+  spokenAt=null;
+  if(activeAlert())refresh();
+  else announce(speaker,speaker.copy.enabled);
+ }
+};
+function clearJourney(){
+ automatic=false;stopAudio();el('voice').hidden=true;
+ viewer=null;el('gate').hidden=true;el('pin').value='';stopped=true;data=null;requestId++;
+ for(const id of ['watch','map','summary','alert','push'])el(id).hidden=true;
+ for(const id of ['age','alert','destination','joined','timer','watchText','expiry','elapsed','error'])el(id).textContent='';
+ el('map').removeAttribute('href');el('route').setAttribute('points','');el('position').setAttribute('visibility','hidden');
+ el('position').removeAttribute('cx');el('position').removeAttribute('cy');
+ el('status').textContent=tr('closed');el('refresh').disabled=true;
+}
 function clock(){
  if(!data)return;
- const check=data.check_in,age=Date.now()-received;
- if(check?.status==='PENDING'){
-  const seconds=Math.max(0,Math.ceil((check.deadline_ms-(Date.now()+offset))/1000));
+ const check=data.check_in,age=Date.now()-received,now=Date.now()+offset;
+ if(now>=data.expires_at_ms){clearJourney();return}
+ el('elapsed').textContent=Math.max(0,Math.floor((now-data.started_at_ms)/60000))+' '+tr('minutes');
+ if(check?.status==='PENDING'||check?.status==='SCHEDULED'){
+  const scheduled=check.status==='SCHEDULED';
+  const target=scheduled?check.prompt_at_ms:check.deadline_ms;
+  const seconds=Math.max(0,Math.ceil((target-(Date.now()+offset))/1000));
   el('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-  el('join').disabled=seconds===0||age>20000||Boolean(check.companion_seen_at_ms);
-  if(seconds===0)el('watchText').textContent='Deadline reached. Waiting for the server’s contact status. Contact the traveller if concerned.';
+  el('join').disabled=scheduled||joining||seconds===0||age>20000||Boolean(check.companion_seen_at_ms);
+  if(seconds===0)el('watchText').textContent=tr('due');
  }
- if(data.location){const ageSeconds=Math.max(0,Math.floor((Date.now()+offset-data.location.timestamp_ms)/1000));el('age').textContent=(ageSeconds>60?'POSITION STALE · ':'Last position · ')+Math.floor(ageSeconds/60)+' min '+ageSeconds%60+' sec ago · GPS accuracy ±'+Math.round(data.location.accuracy_meters)+' m';}
- else el('age').textContent='No position has been received. The check-in timer does not require GPS.';
- if(age>20000)el('error').textContent='Connection interrupted. The information below is from the last update; the server timer may still be running.';
+ if(data.location){
+  const fix=data.location,accuracy=fix.accuracy_meters??fix.accuracy;
+  const known=Number.isFinite(fix.timestamp_ms)&&fix.timestamp_ms>0&&fix.timestamp_ms<=now+30000;
+  const seconds=known?Math.max(0,Math.floor((now-fix.timestamp_ms)/1000)):null;
+  const when=known?tr(seconds>60?'stale':'last')+' · '+Math.floor(seconds/60)+' '+tr('minutes')+' '+seconds%60+' '+tr('seconds'):tr('unknownTime');
+  const precision=Number.isFinite(accuracy)&&accuracy>0?tr('accuracy')+' ±'+Math.ceil(accuracy)+' m':tr('unknownAccuracy');
+  el('age').textContent=when+' · '+precision;
+ }else el('age').textContent=tr('waiting');
+ if(age>15000&&viewer){clearJourney();return}
+ if(age>8000)el('error').textContent=tr('offline');
 }
-async function refresh(){
- if(stopped)return;
+const authorized=()=>({Authorization:'Bearer '+viewer});
+async function access(step){
+ if(stopped||viewer)return;
+ const button=el(step==='code'?'requestCode':'verify');
+ button.disabled=true;
  try{
-  const response=await fetch(location.pathname+'/data',{cache:'no-store'});const d=await response.json();
-  if(!response.ok){if(response.status===410||response.status===404){stopped=true;data=null;el('watch').hidden=true;el('map').hidden=true;el('route').setAttribute('points','');el('position').setAttribute('visibility','hidden');el('age').textContent='Location sharing stopped.';el('status').textContent=d.message;el('destination').textContent='This link is no longer active.';}throw Error(d.message);}
-  data=d;received=Date.now();offset=d.server_now_ms-received;el('error').textContent='';el('destination').textContent='Journey to '+d.destination;
-  el('status').textContent=(d.mode==='REHEARSAL'?'PRACTICE · ':'')+d.state.replaceAll('_',' ');
-  const check=d.check_in;el('watch').hidden=check?.status!=='PENDING';
+  const r=await fetch(location.pathname+'/'+step,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(step==='code'?{}:{code:el('pin').value.trim()})});
+  if(r.status===410){clearJourney();return;}
+  if(!r.ok)throw Error();
+  if(step==='code'){el('verification').textContent='Code requested. Delivery is unconfirmed.';return;}
+  const grant=await r.json();
+  if(stopped)return;
+  viewer=grant.viewer;
+  el('pin').value='';el('gate').hidden=true;el('refresh').disabled=false;
+  await refresh();
+ }catch{el('verification').textContent='Unable to verify. Check the code or ask your contact for a new invitation.';}
+ finally{button.disabled=false;}
+}
+el('requestCode').onclick=()=>access('code');
+el('verify').onclick=()=>access('verify');
+el('refresh').disabled=true;
+el('destination').textContent='Private journey';
+let loading=false;
+async function refresh(){
+ if(stopped||!viewer)return;
+ const id=++requestId;loading=true;
+ try{
+  const signal=typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(10000):undefined;
+  const response=await fetch(location.pathname+'/data',{cache:'no-store',headers:authorized(),signal});
+  if(!stopped&&[401,403,404,410].includes(response.status)){clearJourney();return}
+  const d=await response.json();
+  if(stopped||id!==requestId)return;
+  if(!response.ok)throw Error(tr('offline'));
+  data=d;received=Date.now();offset=d.server_now_ms-received;el('error').textContent='';
+  render(d);
+  if(playingAlert&&(!activeAlert()||playingAlert!==d.alert_at_ms))stopAudio();
+  const replay=playRequest===d.alert_at_ms;
+  playRequest=null;
+  if(activeAlert()&&(replay||automatic&&spokenAt!==d.alert_at_ms))speakAlert();
+ }catch(error){if(id===requestId){stopAudio();el('error').textContent=tr('offline');}}
+ finally{if(id===requestId)loading=false;}
+}
+function render(d){
+  pushControls();voiceControls();
+  el('destination').textContent=tr('destination')+d.destination;
+  el('summary').hidden=!d.started_at_ms||!d.expires_at_ms;
+  el('expiry').textContent=new Date(d.expires_at_ms).toLocaleTimeString(document.documentElement.lang,{hour:'2-digit',minute:'2-digit'});
+  el('status').textContent=(d.mode==='REHEARSAL'?tr('demo')+' · ':'')+tr(d.state);
+  el('alert').hidden=d.state!=='SOS_ACTIVE';
+  el('alert').textContent=d.state==='SOS_ACTIVE'?tr(d.alert_status==='ACKNOWLEDGED'?'acknowledged':'unconfirmed'):'';
+  const check=d.check_in;
+  const scheduled=check?.status==='SCHEDULED';
+  el('watch').hidden=!scheduled&&check?.status!=='PENDING';
+  el('watchLabel').textContent=tr(scheduled?'next':'deadline');
+  el('join').hidden=el('watchNotice').hidden=scheduled;
+  el('joined').textContent='';
+  if(scheduled)el('watchText').textContent=tr('upcoming');
   if(check?.status==='PENDING'){
-   el('watchText').textContent=d.mode==='REHEARSAL'?'Practice countdown. No real alerts.':check.delivery_ready?'Deadline saved on the server. The timer continues if the traveller’s phone disconnects.':'Deadline saved, but automatic contact calls are unavailable with the current configuration.';
-   el('joined').textContent=check.companion_seen_at_ms?'Someone with this link acknowledged at '+new Date(check.companion_seen_at_ms).toLocaleTimeString()+'.':'';
+   el('watchText').textContent=(check.kind==='DEVIATION'?tr('away'):'')+tr(d.mode==='REHEARSAL'?'practice':check.delivery_ready?'watching':'nocalls');
+   if(check.companion_seen_at_ms)el('joined').textContent=tr('seen')+new Date(check.companion_seen_at_ms).toLocaleTimeString()+'.';
   }
-  const xs=d.geometry.map(p=>p[0]),ys=d.geometry.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const xy=p=>[20+(p[0]-minX)/(maxX-minX||1)*360,240-(p[1]-minY)/(maxY-minY||1)*220];
+  // Include the traveller even when they have left the route's bounding box.
+  const points=d.location?[...d.geometry,[d.location.longitude,d.location.latitude]]:d.geometry;
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const midX=(minX+maxX)/2,midY=(minY+maxY)/2,longitudeScale=Math.cos(midY*Math.PI/180);
+  const scale=1/Math.max((maxX-minX)*longitudeScale/360,(maxY-minY)/220,1e-10);
+  const xy=p=>[200+(p[0]-midX)*longitudeScale*scale,130-(p[1]-midY)*scale];
   el('route').setAttribute('points',d.geometry.map(xy).map(p=>p.join(',')).join(' '));
   el('map').hidden=!d.location;el('position').setAttribute('visibility',d.location?'visible':'hidden');
-  if(d.location){const p=xy([d.location.longitude,d.location.latitude]);el('position').setAttribute('cx',p[0]);el('position').setAttribute('cy',p[1]);el('map').href='https://maps.google.com/?q='+encodeURIComponent(d.location.latitude+','+d.location.longitude);}
+  if(d.location){const p=xy([d.location.longitude,d.location.latitude]);el('position').setAttribute('cx',p[0]);el('position').setAttribute('cy',p[1]);el('map').href='https://www.google.com/maps/place/'+encodeURIComponent(d.location.latitude+','+d.location.longitude);}
+  else el('map').removeAttribute('href');
   clock();
- }catch(error){el('error').textContent=error.message;}
 }
 el('join').addEventListener('click',async()=>{
- el('join').disabled=true;
- try{const r=await fetch(location.pathname+'/companion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_id:data?.check_in?.id})});const result=await r.json();if(!r.ok)throw Error(result.message);await refresh();}catch(error){el('error').textContent=error.message;el('join').disabled=false;}
+ if(joining||stopped||el('join').disabled||data?.check_in?.status!=='PENDING')return;
+ joining=true;el('join').disabled=true;
+ try{const r=await fetch(location.pathname+'/companion',{method:'POST',headers:{...authorized(),'Content-Type':'application/json'},body:JSON.stringify({event_id:data?.check_in?.id})});if(r.status===410||r.status===404){clearJourney();return}await refresh();if(!r.ok&&!stopped)throw Error(tr('offline'));}catch(error){if(!stopped)el('error').textContent=error.message;}finally{joining=false;clock();}
 });
-refresh();setInterval(refresh,10000);setInterval(clock,1000);
+el('refresh').onclick=refresh;
+el('lang').onchange=()=>{stopAudio();lang=el('lang').selectedIndex;labels();if(data)render(data);if(stopped)clearJourney()};
+window.addEventListener('pagehide',clearJourney);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio();else refresh();});
+speech?.addEventListener?.('voiceschanged',voiceControls);
+// An automatic poll must not invalidate a slower response. Explicit refreshes
+// can still request a newer view. A denial always closes this single-use session.
+setInterval(()=>{if(!loading)return refresh();},3000);setInterval(clock,1000);
 </script>
 </html>

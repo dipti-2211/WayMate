@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHmac} from 'node:crypto';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code} from './fixture.js';
 import {Store} from '../src/store.js';
 import {batteryHeartbeat,batterySmsMessage,BATTERY_POLICY} from '../src/battery_watch.js';
 
@@ -11,13 +11,13 @@ const config={LIVE_ALERTS_ENABLED:'true',LIVE_SMS_ENABLED:'true',N8N_WEBHOOK_URL
 test('battery texts keep essential location and uncertainty without Unicode segment expansion',()=>{
  for(const address of ['Indian Museum, Kolkata','\u0995\u09b2\u0995\u09be\u09a4\u09be',"Park\u2019s Road\u2014Sector II",'Long address '.repeat(30)]){
   const sms=batterySmsMessage({percent:5,location:{...location,accuracy:12,address}},start+300000);
-  assert.ok(/^[\x20-\x7e]+$/.test(sms));assert.ok(sms.length+40<=459);assert.ok(sms.includes('5%'));assert.ok(sms.includes('connection failed'));assert.ok(sms.includes('maps.google.com/?q=22.558,88.351'));assert.ok(sms.includes('Not a live location'));
+  assert.ok(/^[\x20-\x7e]+$/.test(sms));assert.ok(sms.length+40<=459);assert.ok(sms.includes('5%'));assert.ok(sms.includes('connection failed'));assert.ok(sms.includes('www.google.com/maps/place/22.558,88.351'));assert.ok(sms.includes('Not a live location'));
  }
 });
 async function client(overrides={}){
  let at=start,n=0;const jobs=[],store=new Store();
  const options={disableWorker:true,store,config:{...config,...overrides},now:()=>at,locationResolver:async()=> 'Indian Museum, Jawaharlal Nehru Road, Kolkata',routeLive:async(a,b)=>[{route_id:'r',geometry:[a,b],duration_seconds:200,distance_meters:200,steps:[]}],dispatch:async(url,request)=>{jobs.push(JSON.parse(request.body));return {ok:true};}};
- let app=buildApp(options);const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();
+ let app=buildApp(options);const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();
  const call=(method,url,payload)=>app.inject({method,url,payload,headers:{authorization:'Bearer '+session.session_token,'idempotency-key':'cmd-'+n++}});
  const plan=(await call('POST','/v1/plans',{mode:'LIVE',origin:{label:'Start',latitude:22.558,longitude:88.351},destination:{label:'Finish',latitude:22.56,longitude:88.352}})).json();
  const trip=(await call('POST','/v1/trips',{plan_id:plan.id,route_id:'r',contacts:people})).json();
@@ -37,7 +37,7 @@ test('server persists last position and alerts every eligible Circle recipient o
   c.advance(299999);await c.app.tick();assert.equal(c.jobs.length,0);c.advance(2);await c.app.tick();await c.app.tick();
   assert.equal(c.jobs.length,2);assert.ok(c.jobs.every(j=>j.channel==='SMS'));const watch=(await c.call('GET',`/v1/trips/${c.trip.id}/battery`)).json();assert.equal(watch.state,'ALERTED');assert.equal(watch.sms_attempts.length,2);
   const sms=watch.sms_attempts[0];const claim=await c.app.inject({method:'POST',url:`/internal/sms/${sms.id}/claim`,headers:{'x-worker-token':'worker'},payload:{}});
-  assert.equal(claim.statusCode,200);const message=claim.json().message;assert.ok(message.includes('5%'));assert.ok(message.includes('5 minutes'));assert.ok(message.includes('may have run out'));assert.ok(message.includes('Indian Museum'));assert.ok(message.includes('maps.google.com'));assert.ok(message.toLowerCase().includes('not a live location'));
+  assert.equal(claim.statusCode,200);const message=claim.json().message;assert.ok(message.includes('5%'));assert.ok(message.includes('5 minutes'));assert.ok(message.includes('may have run out'));assert.ok(message.includes('Indian Museum'));assert.ok(message.includes('www.google.com/maps/place'));assert.ok(message.toLowerCase().includes('not a live location'));
   const sid='SM'+'a'.repeat(32),url=`/v1/provider/twilio/sms-status?attempt_id=${sms.id}`,payload={MessageSid:sid,MessageStatus:'delivered'},signed=config.PUBLIC_BASE_URL+url+Object.keys(payload).sort().map(k=>k+payload[k]).join('');
   const result=await c.app.inject({method:'POST',url,headers:{'content-type':'application/x-www-form-urlencoded','x-twilio-signature':createHmac('sha1','token').update(signed).digest('base64')},payload:new URLSearchParams(payload).toString()});assert.equal(result.statusCode,200);assert.equal(c.app.store.get('sms_attempt',sms.id).status,'DELIVERED');
   c.advance(1000);assert.equal((await c.heartbeat()).json().state,'RECOVERED');c.advance(300001);await c.app.tick();assert.equal(c.jobs.length,2);
@@ -67,7 +67,7 @@ test('battery demo runs the server deadline and shows explicitly simulated messa
  }finally{await c.close();}
 });
 test('worker voice payload reverse-geocodes a real position without accepting client-supplied addresses',async()=>{
- const c=await client();try{
+ const c=await client({SOS_CHANNEL:'voice'});try{
   const sos=(await c.call('POST','/v1/sos',{mode:'LIVE',contacts:people,location:{...location,address:'invented address'}})).json();await c.app.tick();const claim=await c.app.inject({method:'POST',url:`/internal/attempts/${sos.attempts[0].id}/claim`,headers:{'x-worker-token':'worker'},payload:{}});assert.equal(claim.statusCode,200);assert.ok(claim.json().message.includes('Indian Museum'));assert.ok(!claim.json().message.includes('latitude'));assert.ok(!claim.json().message.includes('invented'));
  }finally{await c.close();}
 });

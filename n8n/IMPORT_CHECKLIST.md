@@ -1,12 +1,12 @@
 # n8n Cloud delivery setup
 
-Use your existing Cloud instance: https://alluvia.app.n8n.cloud. No local n8n installation is needed.
+WayMate uses this workflow for cloud SMS. Direct Plivo calls do not use n8n.
 
-Import **only `n8n/workflows/04_cloud_delivery_v2.json`** for version 2. Workflows 01–03 and `SheShield.json` are historical references and are incompatible with the new API. Disable their old trip/SOS webhooks to avoid duplicate alerts.
+Import **only `n8n/workflows/04_cloud_delivery_v2.json`** for version 2. Incompatible legacy workflows 01–03 were removed from this checkout. Disable their old trip/SOS webhooks to avoid duplicate alerts.
 
 ## Cloud trial: reuse the existing Twilio credential
 
-The provided `SheShield.json` starts with Telegram and contains two Twilio calls, hardcoded recipients and an old callback address. Its text-message node sends Telegram messages; it has no Twilio SMS node or Android delivery webhook. The Android app needs the v2 delivery workflow.
+The historical bot workflow was removed. Optional import preparation requires a private Twilio source in `.tools/n8n/private-source.json`. Bind credentials directly in the cloud console.
 
 Save `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` from the same Twilio account in `api/.env`. `TEST_RECIPIENT_ALLOWLIST` contains the personal phones receiving test alerts; `TWILIO_FROM_NUMBER` is the Twilio sender. Set `TWILIO_SMS_FROM_NUMBER` if SMS has a separate sender; otherwise leave it blank. Keep country codes and use one assignment for each variable; a later blank assignment overrides an earlier value. Generate an import using the configured sender and the original Twilio credential reference:
 
@@ -45,13 +45,11 @@ Changing sender variables locally updates the generated import when you rerun pr
 5. Save and publish/activate the workflow. Use the production webhook URL:
    `https://alluvia.app.n8n.cloud/webhook/sheshield-delivery`.
 6. Set `TWILIO_AUTH_TOKEN` in the ignored `api/.env` as well. The API uses it to verify callbacks. Your Twilio account's outgoing calls must be allowed to the chosen test recipient; trial accounts restrict recipients.
-7. Set `TEST_RECIPIENT_ALLOWLIST` to the international numbers whose owners agreed to your test. Set `LIVE_ALERTS_ENABLED=true` only when ready for actual calls. Restart the API after changing its environment.
-   - Set `LIVE_SMS_ENABLED=true` only after publishing the worker with **Is SMS Job → Claim SMS → Build SMS → Send SMS → Record SMS Result**. Leave it false for the older call-only worker.
-8. In the Android app, set its API URL and enrollment code under Settings → Demo connection. Start with `/ready` and a live route calculation. For a real SOS test, use a consenting contact and keep the API and tunnel running.
+7. Keep `SOS_CHANNEL=sms` and `VOICE_PROVIDER=twilio`. Set `TEST_RECIPIENT_ALLOWLIST` to consenting recipients. Production also requires `APPROVED_CONTACTS` per installation. Verify **Is SMS Job → Claim SMS → Build SMS → Send SMS → Record SMS Result** before enabling `LIVE_ALERTS_ENABLED=true` and `LIVE_SMS_ENABLED=true` together. Restart the service after configuration changes. Do not enable a call-only worker for texts.
 
-The API dispatches one job; the worker must claim it before calling Twilio. Duplicate claims fail. Ringing, no answer, completed without acknowledgement, and acknowledgement are separate states. Pressing **1** acknowledges the alert and stops future queued calls. A lost request response produces **REQUEST_UNKNOWN**, rather than placing a duplicate call. Cancel stops future escalation; an already ringing call or sent message cannot be recalled.
+The worker must claim each job before contacting Twilio. The following call states apply only to a separate voice deployment. Duplicate claims fail. Ringing, no answer, completed without acknowledgement, and acknowledgement are separate states. Pressing **1** acknowledges the alert and stops future queued calls. A lost request response produces **REQUEST_UNKNOWN**, rather than placing a duplicate call. Cancel stops future escalation; an already ringing call or sent message cannot be recalled.
 
-Cloud SMS is queued once for each eligible contact when SOS is created. It uses separate durable attempts and signed callbacks, showing queued/requested/sent/delivered/undelivered separately from voice. An SMS marked delivered never acknowledges safety. Cancelling prevents queued texts; a text already claimed can still arrive and report its final status. Uncertain sends are not automatically repeated. Rehearsal never dispatches cloud SMS. Device SMS and the SMS composer remain optional phone fallbacks; enabling both SIM texting and cloud SMS can result in both channels reaching the same contact.
+In SMS mode, the server queues one text per eligible contact per SOS and creates no voice attempts. It uses separate durable attempts and signed callbacks, showing queued/requested/sent/delivered/undelivered separately from voice. An SMS marked delivered never acknowledges safety. Cancelling prevents queued texts; a text already claimed can still arrive and report its final status. Uncertain sends are not automatically repeated. Rehearsal never dispatches cloud SMS. Device SMS and the SMS composer remain optional phone fallbacks; enabling both SIM texting and cloud SMS can result in both channels reaching the same contact.
 
 The phone's API URL is the SheShield API's HTTPS address. `https://alluvia.app.n8n.cloud` is the automation workspace, and the delivery production webhook belongs in `N8N_WEBHOOK_URL` on the API. It cannot substitute for the app's REST API.
 

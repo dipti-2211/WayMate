@@ -9,11 +9,17 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "node --test --test-isolation=none test/*.test.js",
-    "check": "node --check src/server.js"
+    "check": "node --check src/server.js",
+    "test:postgres": "node --test integration/postgres.test.js",
+    "import:sqlite": "node src/import_sqlite.js"
   },
   "dependencies": {
     "fastify": "^5.6.2",
     "opening_hours": "3.15.0",
-    "suncalc": "2.1.0"
+    "suncalc": "2.1.0",
+    "postgres": "3.4.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15"
   }
 }

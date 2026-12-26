@@ -1,0 +1,34 @@
+# Privacy and retention engineering record
+
+This inventory supports a privacy review. The service implements /privacy and /delete-account. Neither page has been published or production verified. Obtain approval for collection, retention, provider disclosures and deletion commitments before enabling a live service.
+
+| Data | Purpose, exposure and controls | Lifetime and deletion |
+|---|---|---|
+| Installation | Android Keystore protects enrollment, session and refresh values. SQLite holds token hashes and owner IDs. Activated personal codes use stored digests. There are no user email records | New access lasts up to one hour. Refresh has a 30-day absolute limit. Logout revokes installation sessions and shares. Legacy sessions retain previous expiry until revoked. Pending codes expire after 30 minutes. Activated personal codes remain valid until account deletion |
+| Route and current fix | Foreground journey monitoring, check-ins and last-known emergency position. Route geometry, latest fix and some incident, queue and command snapshots may exist | Journey end stops viewing. Revoking a link leaves the traveller's own active journey running. End the journey to stop monitoring. Permission loss stops GPS and attempts revocation if the service can run |
+| Circle | Name, phone and optional area on device and in synced trip snapshots. Contacts can be removed. Existing incident recipients remain a separate snapshot | New contact removal closes affected invitations when synced. Deleting server installation data does not clear the device Circle |
+| Invitation | 192 random bits, stored as a digest. Eight-digit code with salted scrypt proof, five attempts, up to ten minutes. Viewer credential stays in page memory. No token in query parameters | One verification per invite. Access expires in up to 120 minutes or upon revocation or journey end. New invitation needed after reload. Link alone is insufficient |
+| Delivery | Approved contacts, location summary and status. Plivo receives recipient, call metadata and spoken content. Optional n8n/Twilio processes queued messages and callback metadata | Provider copies, recipient devices and delivered messages cannot be recalled by the API. Disable saved n8n executions and review carrier retention |
+| Security events | Time and allowlisted event name only. Restricted daily files, no request logs | Default 14 UTC days. Cleanup on first event of a new day. Host logging and backup retention must be configured separately |
+
+## Storage and expiry
+
+Production encrypts new SQLite record bodies and idempotency responses with AES-256-GCM using independent nonces and authenticated record context. IDs, ownership, command hashes and indexes remain visible. Android uses Keystore-backed encryption for new or rewritten Room trip snapshots, plans, incident bodies, outbox payloads and Circle preferences. Lifecycle indexes, some preferences and queue metadata remain visible. Old rows remain readable and may contain plaintext. Neither an in-place migration nor a production deletion ran. An older client cannot reliably read rewritten protected rows. Verify upgrade and rollback with disposable copies.
+
+The hourly worker only removes eligible new terminal journeys when RETENTION_DAYS is enabled and their stamped lifetime has elapsed. Linked records and matching command snapshots are included. Expired newly stamped plans, proposals, session and share records are also swept. New standalone alerts with stamped retention expire after the configured number of days following their last update in a final state. Active journeys, unresolved alerts, historical unstamped records, some detached commands, local history, backup copies and provider records still need explicit lifecycle decisions. Expiring access is independent of physical deletion. SQLite secure deletion alone cannot erase prior WAL, snapshots or copies. Use encrypted disks and restricted backup storage.
+
+## Consent and limits
+
+Choose a Circle guardian and send the manual code separately to the intended number. The user can edit the SMS composer. A person with both messages or access to that phone can still view. A spoken call prompts for a keypress before disclosing location. A keypress cannot establish identity. Do not enable sensitive delivery without consent, number ownership review and a decision about shared phones.
+
+The browser polls every three seconds. Server checks apply to each request. Active pages clear on denial, expiry, page exit or prolonged stale data. A paused browser, an already delivered response, offline phone or screenshots limit immediate removal. A guardian expiry does not turn off independent safety monitoring. There is no automatic maximum duration for an unfinished foreground journey.
+
+Production app searches send request bodies. External geocoding and search providers can receive query text or coordinates in their own HTTPS URLs. Routing providers receive route points. Map tile providers can infer approximate areas and IP addresses. Opening an external map intentionally discloses position to that service. Review ORS, Nominatim, tile service, carrier and messaging policies, retention and access logs before launch. Suppress full URLs and request bodies at every proxy. No production log or external provider audit has been completed.
+
+## Future release decision
+
+The [approved new-deployment policy](RELEASE_STATUS.md) specifies 7 days for finished journey and resolved standalone records, 14 days for event files, and 30 days for eligible encrypted backups with a two-generation minimum. A single-use recovery code is optional and expires after 365 days. Reissuing it invalidates its predecessor. Recovery preparation expires after ten minutes. The server keeps only code digests. A caller who presses 9 can decline automated Plivo voice alerts for that installation. The suppression record remains in the keyed account store until account deletion. Do not erase it when deleting one trip. Review independent provider and off-site copies before publishing the policy.
+
+Verified guardians may opt in to per-invitation background notifications. The subscription endpoint is stored inside the encrypted share record. The API sends only a signed empty request to the browser push service. The provider sees routing, contact email and timing metadata. The server removes the endpoint on opt-out, invalid endpoint responses or worker detection of an unusable invitation. Revocation removes the share. Browser permission can outlast the journey. A previously accepted alert may still arrive.
+
+The optional SMS review build sends a generic help request via the user's SIM. Carriers and recipient message stores can retain sent texts. The debug SMS path can include GPS and is unsuitable for distribution. Local status entries for new texts use incident-specific digests and display masked numbers. Existing records keep their previous format and deletion rules.

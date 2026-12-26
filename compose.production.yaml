@@ -1,0 +1,77 @@
+name: waymate
+x-service: &service
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: local
+    options:
+      max-size: "5m"
+      max-file: "3"
+services:
+  api:
+    <<: *service
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: waymate-api:${RELEASE_TAG:?set immutable release tag}
+    env_file: [./secrets/api.env]
+    environment:
+      NODE_ENV: production
+      AUDIT_DIR: /data/security-events
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-0}
+      HOST: 0.0.0.0
+      DATABASE_PATH: /data/waymate.sqlite
+      PORT: 8787
+      PUBLIC_BASE_URL: https://${DOMAIN:?public domain required}
+      TRUSTED_PROXY_IP: ${EDGE_IP:?private edge IP required}
+    networks: [edge]
+    volumes: ["state:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+  gateway:
+    <<: *service
+    image: caddy:2-alpine
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      DOMAIN: ${DOMAIN}
+    networks:
+      edge:
+        ipv4_address: ${EDGE_IP}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - edge-config:/config
+  backups:
+    <<: *service
+    image: waymate-api:${RELEASE_TAG}
+    depends_on:
+      api: {condition: service_healthy}
+    env_file: [./secrets/backup.env]
+    environment:
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-0}
+    command: ["node","src/backup.js","schedule"]
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:mode=1777"]
+    volumes:
+      - state:/data:ro
+      - ./backups:/backups
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET:?private subnet required}
+volumes:
+  state:
+  certificates:
+  edge-config:

@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code,verifyInvitation} from './fixture.js';
 import {Store} from '../src/store.js';
 import {parseOrs,searchPlaces} from '../src/providers.js';
 async function client(options={}){
  let time=Date.parse('2026-10-01T12:00:00Z');const app=buildApp({disableWorker:true,now:()=>time,...options});
- const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();
+ const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();
  let sequence=0;
  const call=(method,url,payload,key)=>app.inject({method,url,payload,headers:{authorization:'Bearer '+session.session_token,'idempotency-key':key||'cmd-'+sequence++}});
  const plan=(await call('POST','/v1/plans',{mode:'REHEARSAL',recorded_scenario:true})).json();
@@ -43,13 +43,13 @@ test('safe acknowledgement prevents expiration, end prevents new SOS, unauthoriz
 });
 test('standalone SOS works without a trip; unconfigured live delivery never claims success',async()=>{
  const c=await client();try{
- const r=await c.call('POST','/v1/sos',{mode:'LIVE',contacts:[{name:'Test',phone:'+919999999999'}]});assert.equal(r.statusCode,200);assert.equal(r.json().status,'UNAVAILABLE');
+ const r=await c.call('POST','/v1/sos',{mode:'LIVE',contacts:[{name:'Test',phone:'+919999999999'}]});assert.equal(r.statusCode,200);assert.equal(r.json().status,'DEVICE_ONLY');
  const x=await c.call('POST',`/v1/sos/${r.json().id}/cancel`,{});assert.equal(x.json().status,'CANCELLED');
  assert.equal((await c.app.inject({method:'POST',url:'/v1/provider/twilio/status?attempt_id=bad',payload:{CallStatus:'completed'}})).statusCode,403);
  }finally{await c.app.close();}
 });
 test('a second installation cannot read another installation trip',async()=>{
- const c=await client();try{const s=(await c.app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();assert.equal((await c.app.inject({url:`/v1/trips/${c.trip.id}`,headers:{authorization:'Bearer '+s.session_token}})).statusCode,404);}finally{await c.app.close();}
+ const c=await client();try{const s=(await c.app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();assert.equal((await c.app.inject({url:`/v1/trips/${c.trip.id}`,headers:{authorization:'Bearer '+s.session_token}})).statusCode,404);}finally{await c.app.close();}
 });
 test('GeoJSON parser rejects reversed or distant geometry and accepts one provider route',()=>{
  const r={features:[{geometry:{type:'LineString',coordinates:[[88.35,22.56],[88.34,22.55]]},properties:{summary:{duration:1200,distance:1800},segments:[]}}]};
@@ -70,7 +70,7 @@ test('store transactions roll back failed commands',()=>{const s=new Store();ass
 
 test('signed Twilio callbacks are monotonic, duplicate-safe, and late acknowledgement stops the next queued contact',async()=>{
  const {createHmac}=await import('node:crypto');
- const c=await client({config:{LIVE_ALERTS_ENABLED:'true',N8N_WEBHOOK_URL:'https://n8n.example/webhook',WORKER_TOKEN:'worker',PUBLIC_BASE_URL:'https://api.example',TWILIO_AUTH_TOKEN:'test-token',TEST_RECIPIENT_ALLOWLIST:'+919999999999,+918888888888'}});
+ const c=await client({config:{SOS_CHANNEL:'voice',LIVE_ALERTS_ENABLED:'true',N8N_WEBHOOK_URL:'https://n8n.example/webhook',WORKER_TOKEN:'worker',PUBLIC_BASE_URL:'https://api.example',TWILIO_AUTH_TOKEN:'test-token',TEST_RECIPIENT_ALLOWLIST:'+919999999999,+918888888888'}});
  try{
   const incident=(await c.call('POST','/v1/sos',{mode:'LIVE',contacts:[{name:'One',phone:'+919999999999'},{name:'Two',phone:'+918888888888'}]})).json();
   const attempt=c.app.store.get('attempt',incident.attempt_ids[0]);attempt.status='DISPATCHING';c.app.store.put('attempt',attempt);
@@ -80,6 +80,9 @@ test('signed Twilio callbacks are monotonic, duplicate-safe, and late acknowledg
   assert.equal(c.app.store.get('attempt',attempt.id).status,'REQUEST_UNKNOWN');assert.equal(c.app.store.list('attempt').length,1);
   async function callback(endpoint,payload){const url=`/v1/provider/twilio/${endpoint}?attempt_id=${attempt.id}`;const input='https://api.example'+url+Object.keys(payload).sort().map(k=>k+payload[k]).join('');return c.app.inject({method:'POST',url,headers:{'content-type':'application/x-www-form-urlencoded','x-twilio-signature':createHmac('sha1','test-token').update(input).digest('base64')},payload:new URLSearchParams(payload).toString()});}
   const sid='CA'+'a'.repeat(32);
+  const wrong=await callback('ack',{Digits:'2',CallSid:sid});
+  assert.match(wrong.body,/No acknowledgement/);
+  assert.notEqual(c.app.store.get('attempt',attempt.id).status,'ACKNOWLEDGED');
   await callback('status',{CallStatus:'ringing',CallSid:sid});await callback('status',{CallStatus:'initiated',CallSid:sid});assert.equal(c.app.store.get('attempt',attempt.id).status,'RINGING');
   await callback('status',{CallStatus:'no-answer',CallSid:sid});await callback('status',{CallStatus:'no-answer',CallSid:sid});assert.equal(c.app.store.list('attempt').length,2);
   await callback('ack',{Digits:'1',CallSid:sid});assert.equal(c.app.store.get('sos',incident.id).status,'ACKNOWLEDGED');assert.equal(c.app.store.list('attempt')[1].status,'CANCELLED');
@@ -95,7 +98,7 @@ test('durable SQLite survives API restart and restores the selected route and de
 
 test('companion links accept an older client empty binary POST and the current JSON request',async()=>{
  const c=await client({config:{PUBLIC_BASE_URL:'https://api.example'}});try{
-  const session=(await c.app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();
+  const session=(await c.app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();
   const headers={'content-type':'application/octet-stream','content-length':'0'};
   const url=`/v1/trips/${c.trip.id}/share`;
   assert.equal((await c.app.inject({method:'POST',url,headers})).statusCode,401);
@@ -103,7 +106,7 @@ test('companion links accept an older client empty binary POST and the current J
   const ownedHeaders={...headers,authorization:'Bearer '+c.sessionToken};
   const legacy=await c.app.inject({method:'POST',url,headers:ownedHeaders});
   assert.equal(legacy.statusCode,200);
-  assert.equal((await c.app.inject({url:new URL(legacy.json().url).pathname+'/data'})).statusCode,200);
+  assert.equal((await c.app.inject({url:new URL(legacy.json().url).pathname+'/data'})).statusCode,403);
   assert.equal((await c.call('POST',url,{})).statusCode,200);
   await c.call('POST',`/v1/trips/${c.trip.id}/end`,{});
   assert.equal((await c.app.inject({method:'POST',url,headers:ownedHeaders})).statusCode,409);
@@ -123,7 +126,7 @@ test('sharing compatibility rejects nonempty unsupported bodies and does not cha
 test('invalid GPS fixes and expired share links fail explicitly',async()=>{
  const c=await client({config:{PUBLIC_BASE_URL:'https://api.example'}});try{
  assert.equal((await c.call('POST',`/v1/trips/${c.trip.id}/locations`,{latitude:22.56,longitude:88.35,timestamp_ms:0,sequence:1,accuracy_meters:5})).statusCode,400);
- const share=(await c.call('POST',`/v1/trips/${c.trip.id}/share`,{})).json();const path=new URL(share.url).pathname+'/data';assert.equal((await c.app.inject({url:path})).statusCode,200);c.advance(7200001);assert.equal((await c.app.inject({url:path})).statusCode,410);
+ const share=(await c.call('POST',`/v1/trips/${c.trip.id}/share`,{})).json();const path=new URL(share.url).pathname+'/data';assert.equal((await c.app.inject({url:path,headers:await verifyInvitation(c.app,share)})).statusCode,200);c.advance(7200001);assert.equal((await c.app.inject({url:path})).statusCode,410);
  }finally{await c.app.close();}
 });
 
@@ -171,10 +174,11 @@ test('companion acknowledgement is idempotent, never resolves safety, and links 
  const c=await client({config:{PUBLIC_BASE_URL:'https://api.example'}});try{
  await c.call('POST',`/v1/trips/${c.trip.id}/check-ins`,{event_id:'watch-companion',kind:'PERSONAL',window_seconds:120});
  const shared=(await c.call('POST',`/v1/trips/${c.trip.id}/share`,{})).json(),path=new URL(shared.url).pathname;
- const ack=()=>c.app.inject({method:'POST',url:path+'/companion',payload:{event_id:'watch-companion',status:'SAFE'}});
+ const headers=await verifyInvitation(c.app,shared);
+ const ack=()=>c.app.inject({headers,method:'POST',url:path+'/companion',payload:{event_id:'watch-companion',status:'SAFE'}});
  const a=await ack();c.advance(1000);const b=await ack();assert.equal(a.json().at_ms,b.json().at_ms);
  const trip=c.app.store.get('trip',c.trip.id);assert.equal(trip.state,'CHECK_IN_PENDING');assert.equal(trip.check_in.status,'PENDING');
- assert.equal((await c.app.inject({method:'POST',url:path+'/companion',payload:{event_id:'wrong'}})).statusCode,409);
+ assert.equal((await c.app.inject({headers,method:'POST',url:path+'/companion',payload:{event_id:'wrong'}})).statusCode,409);
  await c.call('DELETE',`/v1/trips/${c.trip.id}/share`);assert.equal((await ack()).statusCode,410);assert.equal((await c.app.inject({url:path+'/data'})).statusCode,410);
  c.advance(121000);await c.app.tick();assert.equal(c.app.store.list('sos').length,1);
  }finally{await c.app.close();}
@@ -217,18 +221,102 @@ test('a companion acknowledgement from a previous watch cannot acknowledge the n
  const link=(await c.call('POST',`/v1/trips/${c.trip.id}/share`,{})).json();const companion=new URL(link.url).pathname+'/companion';
  await c.call('POST',path+'/one/resolve',{status:'SAFE'});
  await c.call('POST',path,{event_id:'two',kind:'PERSONAL',window_seconds:120});
- assert.equal((await c.app.inject({method:'POST',url:companion,payload:{event_id:'one'}})).statusCode,409);
+ assert.equal((await c.app.inject({headers:await verifyInvitation(c.app,link),method:'POST',url:companion,payload:{event_id:'one'}})).statusCode,409);
  assert.equal(c.app.store.get('trip',c.trip.id).check_in.companion_seen_at_ms,null);
  }finally{await c.app.close();}
 });
 
 test('an unavailable first contact does not prevent escalation to a configured later contact',async()=>{
- const c=await client({config:{LIVE_ALERTS_ENABLED:'true',N8N_WEBHOOK_URL:'https://n8n.example/webhook',WORKER_TOKEN:'worker',PUBLIC_BASE_URL:'https://api.example',TWILIO_AUTH_TOKEN:'test-token',TEST_RECIPIENT_ALLOWLIST:'+918888888888'}});
+ const c=await client({config:{SOS_CHANNEL:'voice',LIVE_ALERTS_ENABLED:'true',N8N_WEBHOOK_URL:'https://n8n.example/webhook',WORKER_TOKEN:'worker',PUBLIC_BASE_URL:'https://api.example',TWILIO_AUTH_TOKEN:'test-token',TEST_RECIPIENT_ALLOWLIST:'+918888888888'}});
  try{
   const result=await c.call('POST','/v1/sos',{mode:'LIVE',contacts:[{name:'Unavailable first',phone:'+919999999999'},{name:'Configured second',phone:'+918888888888'}]});
   assert.equal(result.json().status,'CONTACTING');
   assert.deepEqual(result.json().attempts.map(a=>a.status),['UNAVAILABLE','QUEUED']);
   assert.equal(result.json().attempts[1].contact.name,'Configured second');
   assert.equal(c.app.store.list('attempt').length,2);
+ }finally{await c.app.close();}
+});
+
+test('retrying cancellation of an old SOS cannot clear a later watch or SOS',async()=>{
+ const c=await client();
+ try {
+  const trip='/v1/trips/'+c.trip.id;
+  const request=async()=> (await c.call('POST','/v1/sos',{trip_id:c.trip.id})).json();
+  const first=await request();
+  const cancel=()=>c.call('POST','/v1/sos/'+first.id+'/cancel',{});
+  await cancel();
+  await c.call('POST',trip+'/check-ins',{kind:'PERSONAL',window_seconds:60});
+  await cancel();
+  assert.equal((await c.call('GET',trip)).json().state,'CHECK_IN_PENDING');
+  const second=await request();
+  await cancel();
+  const current=(await c.call('GET',trip)).json();
+  assert.equal(current.state,'SOS_ACTIVE');
+  assert.equal(current.sos_id,second.id);
+ }finally{await c.app.close();}
+});
+
+test('a late GPS fix with a higher sequence cannot replace a newer position',async()=>{
+ const c=await client();
+ try{
+  const send=(sequence,timestamp_ms)=>c.call('POST','/v1/trips/'+c.trip.id+'/locations',{latitude:22.56,longitude:88.35,accuracy_meters:8,sequence,timestamp_ms});
+  const at=Date.parse('2026-10-01T12:00:00Z');
+  await send(1,at);
+  const result=(await send(2,at-90000)).json();
+  assert.equal(result.last_location.timestamp_ms,at);
+ }finally{await c.app.close();}
+});
+
+test('readiness does not advertise cloud delivery without HTTPS callbacks',async()=>{
+ const c=await client({config:{LIVE_ALERTS_ENABLED:'true',LIVE_SMS_ENABLED:'true',N8N_WEBHOOK_URL:'https://n8n.example',WORKER_TOKEN:'worker',PUBLIC_BASE_URL:'',TWILIO_AUTH_TOKEN:''}});
+ try{
+  const ready=(await c.app.inject('/ready')).json();
+  assert.equal(ready.live_alerts,false);assert.equal(ready.cloud_sms,false);
+ }finally{await c.app.close();}
+});
+test('a delayed SOS retains the newest known GPS and accuracy',async()=>{
+ const c=await client();
+ try{
+  const at=Date.parse('2026-10-01T12:00:00Z');
+  const fix={latitude:22.555,longitude:88.35,accuracy_meters:8,sequence:1,timestamp_ms:at};
+  await c.call('POST','/v1/trips/'+c.trip.id+'/locations',fix);
+  const sos=(await c.call('POST','/v1/sos',{trip_id:c.trip.id,location:{...fix,latitude:22.56,timestamp_ms:at-60000}})).json();
+  assert.equal(sos.location.latitude,fix.latitude);assert.equal(sos.location.accuracy_meters,8);
+ }finally{await c.app.close();}
+});
+
+test('50 simultaneous requests for help in one rehearsal create one simulated attempt',async()=>{
+ const c=await client();
+ try{
+  const responses=await Promise.all(Array.from({length:50},()=>c.call('POST','/v1/sos',{trip_id:c.trip.id})));
+  assert.ok(responses.every(r=>r.statusCode===200));
+  assert.equal(new Set(responses.map(r=>r.json().id)).size,1);
+  const calls=c.app.store.list('attempt');
+  assert.equal(calls.length,1);assert.equal(calls[0].mode,'REHEARSAL');
+  assert.equal(c.app.store.list('sms_attempt').length,0);
+ }finally{await c.app.close();}
+});
+
+test('health, generic notification landing, delivery eligibility and SOS status stay distinct',async()=>{
+ const c=await client({config:{VOICE_PROVIDER:'twilio',LIVE_ALERTS_ENABLED:'false',LIVE_SMS_ENABLED:'false'}});
+ try{
+  assert.equal((await c.app.inject('/health')).json().status,'ok');
+  const page=await c.app.inject('/guardian-alert');
+  assert.equal(page.statusCode,200);
+  assert.doesNotMatch(page.body,/share\/|latitude|longitude|<script/);
+  const contacts=[{name:'Sample',phone:'+12025550103'}];
+  const check=(await c.call('POST','/v1/delivery/check',{contacts})).json();
+  assert.equal(check.contacts[0].voice_configured,false);
+  assert.equal(check.contacts[0].delivery_confirmed,false);
+  const incident=(await c.call('POST','/v1/sos',{mode:'LIVE',contacts})).json();
+  const path='/v1/sos/'+incident.id;
+  assert.equal((await c.app.inject(path)).statusCode,401);
+  const other=(await c.app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();
+  const denied=await c.app.inject({url:path,headers:{authorization:'Bearer '+other.session_token}});
+  assert.equal(denied.statusCode,404);
+  assert.ok(!denied.body.includes(contacts[0].phone));
+  const own=(await c.call('GET',path)).json();
+  assert.equal(own.status,'DEVICE_ONLY');
+  assert.equal(own.id,incident.id);
  }finally{await c.app.close();}
 });

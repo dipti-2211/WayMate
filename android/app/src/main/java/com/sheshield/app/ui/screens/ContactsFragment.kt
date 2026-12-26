@@ -5,16 +5,17 @@ import android.view.*
 import android.widget.*
 import com.sheshield.app.R
 import com.sheshield.app.data.model.TrustedContact
+import com.sheshield.app.data.model.ContactArea
 import com.sheshield.app.ui.components.Ui
 
 class ContactsFragment:ScreenFragment(){
     private lateinit var list:LinearLayout
     override fun onCreateView(inflater:LayoutInflater,container:ViewGroup?,state:Bundle?):View{
-        val c=requireContext();val body=page("Your circle",false)
-        body.addView(Ui.text(c,"The people you want beside you.",17,tint=R.color.on_surface_secondary));body.addView(Ui.space(c,24))
-        body.addView(Ui.notice(c,"Called in order","If a contact does not acknowledge, the next person is tried. SMS and call status remain separate."));body.addView(Ui.section(c,"Trusted contacts"))
-        list=Ui.col(c);body.addView(list);body.addView(Ui.button(c,"Add a trusted contact"){edit(null)});body.addView(Ui.space(c,16))
-        body.addView(Ui.button(c,"Check cloud calls & SMS",true){runAction{
+        val c=requireContext();val body=page(getString(R.string.wm_your_circle),false)
+        body.addView(Ui.text(c,getString(R.string.wm_beside),17,tint=R.color.on_surface_secondary));body.addView(Ui.space(c,24))
+        body.addView(Ui.notice(c,getString(R.string.wm_first_call),"For missed route check-ins, saved areas within 5 km of a recent GPS fix go first, nearest first. Otherwise we use Circle order. We don’t track contacts."));body.addView(Ui.section(c,getString(R.string.wm_contacts)))
+        list=Ui.col(c);body.addView(list);body.addView(Ui.button(c,getString(R.string.wm_add_person)){edit(null)});body.addView(Ui.space(c,16))
+        body.addView(Ui.button(c,getString(R.string.wm_check_cloud),true){runAction{
             val check=repo.deliveryCheck();val content=Ui.col(c,20)
             check.contacts.forEach{entry->content.addView(Ui.card(c,Ui.col(c,16).apply{
                 addView(Ui.text(c,entry.contact.name,18,true))
@@ -22,32 +23,49 @@ class ContactsFragment:ScreenFragment(){
                 listOfNotNull(entry.voiceReason,entry.smsReason).distinct().forEach{addView(Ui.text(c,it,14,tint=R.color.risk_medium))}
             }))};content.addView(Ui.text(c,check.notice,13,tint=R.color.on_surface_secondary));Ui.sheet(c,"Cloud delivery",content)
         }})
-        body.addView(Ui.text(c,"Changes update an active journey after syncing. An SOS already in progress keeps its recipients. Trial recipients must be verified in Twilio.",13,tint=R.color.on_surface_secondary));render();return Ui.scroll(c,body)
+        body.addView(Ui.text(c,"Changes update an active journey after syncing. An SOS already in progress keeps its recipients. Only add people who agree to receive alerts. Live alerts can share your last position by automated call or text. Check availability before relying on a contact.",13,tint=R.color.on_surface_secondary));render();return Ui.scroll(c,body)
     }
     private fun render(){val c=requireContext();list.removeAllViews();val contacts=repo.contacts()
         if(contacts.isEmpty())list.addView(Ui.card(c,Ui.col(c,24).apply{addView(Ui.symbol(c,R.drawable.ic_contacts));addView(Ui.space(c,18));addView(Ui.text(c,"Make room for your people",20,true));addView(Ui.space(c,8));addView(Ui.text(c,"Add someone who knows you and can respond when you need help.",15,tint=R.color.on_surface_secondary))}))
         else {val group=Ui.col(c)
             contacts.forEachIndexed{index,contact->
                 if(index>0)group.addView(Ui.divider(c,64))
-                group.addView(Ui.rowItem(c,contact.name,"${if(index==0)"First contact" else "Contact ${index+1}"} · •••• ${contact.phone.takeLast(4)}",R.drawable.ic_contacts){
-                    Ui.dialog(c).setTitle(contact.name).setItems(arrayOf("Edit contact","Make first contact","Remove contact")){_,choice->when(choice){
+                group.addView(Ui.rowItem(c,contact.name,"${if(index==0)getString(R.string.wm_first) else "Contact ${index+1}"} · •••• ${contact.phone.takeLast(4)}"+(contact.area?.let{" · ${it.label.substringBefore(',')}"}?:""),R.drawable.ic_contacts){
+                    Ui.dialog(c).setTitle(contact.name).setItems(arrayOf(getString(R.string.wm_edit),getString(R.string.wm_make_first),getString(R.string.wm_remove_person))){_,choice->when(choice){
                         0->edit(index)
                         1->runAction{val updated=repo.contacts().toMutableList();updated.removeAt(index);updated.add(0,contact);repo.saveContacts(updated);render()}
-                        2->Ui.confirm(c,"Remove ${contact.name}?","They will no longer receive future alerts after your Circle syncs. An SOS already in progress keeps its recipients.","Remove"){runAction{repo.saveContacts(repo.contacts().filterIndexed{i,_->i!=index});render()}}
-                    }}.setNegativeButton("Cancel",null).show()
+                        2->Ui.confirm(c,"Remove ${contact.name}?","They will no longer receive future alerts after your Circle syncs. An SOS already in progress keeps its recipients.",getString(R.string.wm_remove)){runAction{repo.saveContacts(repo.contacts().filterIndexed{i,_->i!=index});render()}}
+                    }}.setNegativeButton(getString(R.string.wm_cancel),null).show()
                 })
             };list.addView(Ui.card(c,group))
         }
     }
-    private fun edit(index:Int?){val c=requireContext();val old=index?.let{repo.contacts().getOrNull(it)};val form=Ui.col(c,20);val name=Ui.input(c,"Name",old?.name?:"");val phone=Ui.input(c,"Phone number",old?.phone?:"",true);form.addView(name.first);form.addView(phone.first)
-        val dialog=Ui.dialog(c).setTitle(if(old==null)"Add to your circle" else "Edit contact").setView(form).setNegativeButton("Cancel",null).setPositiveButton("Save",null).create()
+    private fun edit(index:Int?){val c=requireContext();val old=index?.let{repo.contacts().getOrNull(it)};val form=Ui.col(c,20);val name=Ui.input(c,getString(R.string.wm_person_name),old?.name?:"");val phone=Ui.input(c,getString(R.string.wm_phone),old?.phone?:"",true);form.addView(name.first);form.addView(phone.first)
+        var area=old?.area
+        val areaLabel=Ui.text(c,"",14)
+        fun showArea(){areaLabel.text=area?.let{"Priority area · ${it.label}"}?:getString(R.string.wm_priority)}
+        showArea()
+        form.addView(areaLabel)
+        form.addView(Ui.button(c,getString(R.string.wm_pick_area),true){
+            val search=Ui.input(c,"Kolkata neighbourhood or public landmark")
+            Ui.dialog(c).setTitle("Optional call priority").setMessage("With their consent, choose a public place near this contact. This area is saved with your Circle and shared with the journey service. Avoid private addresses.")
+                .setView(search.first).setNeutralButton("Clear area"){_,_->area=null;showArea()}
+                .setNegativeButton(getString(R.string.wm_cancel),null).setPositiveButton(getString(R.string.wm_search_places)){_,_->runAction{
+                    val places=repo.search(search.second.text.toString().trim())
+                    if(places.isEmpty())error("No matching area found.")
+                    Ui.dialog(c).setTitle("Choose an area").setItems(places.map{it.label}.toTypedArray()){_,i->
+                        area=places[i].let{ContactArea(it.label.trim().take(100),it.latitude,it.longitude)};showArea()
+                    }.setNegativeButton(getString(R.string.wm_cancel),null).show()
+                }}.show()
+        })
+        val dialog=Ui.dialog(c).setTitle(if(old==null)getString(R.string.wm_add_to) else getString(R.string.wm_edit)).setView(Ui.scroll(c,form)).setNegativeButton(getString(R.string.wm_cancel),null).setPositiveButton(getString(R.string.wm_save),null).create()
         dialog.setOnShowListener{dialog.getButton(-1).setOnClickListener{
             val label=name.second.text.toString().trim();var number=phone.second.text.toString().replace(Regex("[\\s()-]"),"");if(number.matches(Regex("[6-9][0-9]{9}")))number="+91$number"
-            if(label.isEmpty()){name.first.error="Enter a name";return@setOnClickListener}
+            if(label.isEmpty()||label.length>80){name.first.error="Enter a name of up to 80 characters";return@setOnClickListener}
             if(!number.matches(Regex("\\+[1-9][0-9]{7,14}"))){phone.first.error="Use an international number, for example +91…";return@setOnClickListener}
             val updated=repo.contacts().toMutableList();if(updated.withIndex().any{it.index!=index&&it.value.phone==number}){phone.first.error="This number is already in your circle";return@setOnClickListener}
             if(index==null&&updated.size>=10){phone.first.error="Your circle can contain up to ten contacts";return@setOnClickListener}
-            val item=TrustedContact(label,number);if(index!=null)updated[index]=item else updated.add(item);runAction{repo.saveContacts(updated);render();dialog.dismiss()}
+            val item=TrustedContact(label,number,area);if(index!=null)updated[index]=item else updated.add(item);runAction{repo.saveContacts(updated);render();dialog.dismiss()}
         }};dialog.show()
     }
 }

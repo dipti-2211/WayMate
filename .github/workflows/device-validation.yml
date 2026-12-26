@@ -1,0 +1,48 @@
+name: Android release device validation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  instrumentation:
+    strategy:
+      fail-fast: false
+      matrix:
+        pages: [4096, 16384]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPECTED_PAGE_SIZE: ${{ matrix.pages }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with: {persist-credentials: false}
+      - name: Install a disposable Android image
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test -c /dev/kvm
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          image='system-images;android-36;google_apis;x86_64'
+          if [[ "$EXPECTED_PAGE_SIZE" == 16384 ]]; then
+            sdkmanager --list > "$RUNNER_TEMP/images.txt"
+            image=$(awk -F'|' '{gsub(/[[:space:]]/,"",$1);print $1}' "$RUNNER_TEMP/images.txt" |
+              grep -E '^system-images;android-(35|36);[a-zA-Z0-9_]*16k[a-zA-Z0-9_]*;x86_64$' |
+              sort -uV | tail -1)
+            test -n "$image"
+          fi
+          sdkmanager "platforms;android-36" "build-tools;35.0.0" "platform-tools" "emulator" "$image"
+          echo no | avdmanager create avd --name waymate --package "$image"
+      - name: Verify page size, run isolated Android tests and check APK alignment
+        run: |
+          set -euo pipefail
+          test ! -f api/.env
+          export ANDROID_SERIAL=emulator-5554
+          "$ANDROID_HOME/emulator/emulator" -avd waymate -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb -s "$ANDROID_SERIAL" emu kill >/dev/null 2>&1 || true' EXIT
+          timeout 360 adb wait-for-device
+          timeout 360 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 3; done'
+          test "$(adb shell getconf PAGE_SIZE | tr -d '\r')" = "$EXPECTED_PAGE_SIZE"
+          test "$(adb devices | awk '$2=="device"{print $1}')" = "$ANDROID_SERIAL"
+          (cd android && ./gradlew --no-daemon :app:connectedDebugAndroidTest)
+          apk=android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$apk" > "$RUNNER_TEMP/alignment.log"
+          python3 scripts/release_audit.py --artifact "$apk"

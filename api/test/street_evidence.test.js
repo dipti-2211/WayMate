@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {auditDataset,assessRoute,labelRoutes} from '../src/evidence.js';
 import {dateInterval,scopeIntersectsRoute} from '../src/street_evidence.js';
-import {buildApp} from '../src/app.js';
+import {buildApp,enrollment_code} from './fixture.js';
 import {publishEvidence} from '../../scripts/publish_evidence.mjs';
 import {evaluateEvidence} from '../../scripts/evaluate_evidence.mjs';
 import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
@@ -109,7 +109,7 @@ test('public route explanations and evidence status contain only safe fields and
  const d=input();d.incidents[0].victim_name='PRIVATE';d.incidents[0].reviews[0].notes='PRIVATE';d.sources[0].internal_token='PRIVATE';
  const app=buildApp({disableWorker:true,now:()=>now,evidenceDataset:d,routeLive:async()=>[route()],config:{INCIDENT_DATA_PATH:''}});
  try{
-  const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json();const headers={authorization:'Bearer '+session.session_token};
+  const session=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json();const headers={authorization:'Bearer '+session.session_token};
   const status=await app.inject({url:'/v1/evidence/status',headers});assert.equal(status.json().dataset.version,'test-1');assert.ok(!status.body.includes('PRIVATE'));
   const plan=await app.inject({method:'POST',url:'/v1/plans',headers,payload:{mode:'LIVE',origin:{longitude:88.43,latitude:22.57},destination:{longitude:88.43,latitude:22.58}}});
   assert.equal(plan.statusCode,200);assert.equal(plan.json().routes[0].incident_count,1);assert.deepEqual(plan.json().routes[0].decision.reasons.map(r=>r.kind),['TIME','REPORTS','GAPS','ENVIRONMENT']);assert.ok(!plan.body.includes('PRIVATE'));
@@ -153,7 +153,7 @@ test('accuracy is unmeasured for zero independent reference events, and errors a
 
 test('legacy saved live scores cannot initiate inferred risk-segment check-ins',async()=>{
  const app=buildApp({disableWorker:true,now:()=>now,evidenceDataset:input(),routeLive:async()=>[route()],config:{INCIDENT_DATA_PATH:''}});
- try{const token=(await app.inject({method:'POST',url:'/v1/sessions',payload:{}})).json().session_token;
+ try{const token=(await app.inject({method:'POST',url:'/v1/sessions',payload:{enrollment_code}})).json().session_token;
  const headers={authorization:'Bearer '+token,'idempotency-key':'test-start'};
  const plan=(await app.inject({method:'POST',url:'/v1/plans',headers,payload:{mode:'LIVE',origin:{longitude:88.43,latitude:22.57},destination:{longitude:88.43,latitude:22.58}}})).json();
  const trip=(await app.inject({method:'POST',url:'/v1/trips',headers,payload:{plan_id:plan.id,route_id:plan.routes[0].route_id,contacts:[]}})).json();

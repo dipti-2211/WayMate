@@ -43,13 +43,23 @@ Opening hours use [OSM `opening_hours`](https://wiki.openstreetmap.org/wiki/Key:
 
 On the real Technopolis → Wipro and BG Block → BJ Block checks, **lighting-known and walkway-known distance were both 0 m**. The route geometry often matched roads, but those roads lacked the necessary condition tags. Both preferences correctly remained unavailable. OSM record counts do not solve this gap. Current official/partner lighting/access records and real independent validation are still required; see [prepared partner requests](PARTNER_REQUESTS.md). No organization has been contacted.
 
+## Repeating personal check-ins
+
+In an active journey, open **Walk with me · set check-ins** and select **Every 10 minutes**, **Every 5 minutes** or **Every 2 minutes**. The journey screen shows the time until the first question and whether the server registered the schedule. A scheduled check does not require an immediate answer. When the interval ends, the two-minute response countdown starts with reminders at 0, 40 and 80 seconds. Practice uses a 20-second reply window and also offers a 20-second interval.
+
+Tapping **I'm safe** on the phone starts the next interval from the tap. For example, starting at 18:00 and answering the first prompt at 18:10:15 schedules the second prompt for 18:20:15. The server saves the next event in the same transaction that resolves the current one. The companion page shows the next prompt separately from its reply deadline. A companion acknowledgement applies only to the current prompt.
+
+A missed deadline starts one SOS and stops the repeating cycle. **Stop repeating check-ins** leaves navigation and departure protection active. **Finish journey** stops all checks once synced. GPS proximity alone never ends the journey. Offline replies remain unconfirmed until received by the server. Earlier registered deadlines may still alert contacts.
+
 ## Departure monitoring
 
-Before starting, enable **Check on me if I leave my route**, select a two- or five-minute response window, and review the named recipients. Protection defaults off. It monitors departure from the selected route; it cannot determine why a person changed direction.
+Before starting, review **Check on me if I leave my route**, the two- or five-minute response window and the named recipients. Live journeys default to enabled unless the user has already made a choice. The first prompt appears at detection. Two more reminders at one third and two thirds of the window keep the same deadline.
+
+For missed departure checks, Circle contacts with consented, saved public landmarks within 5 km get call priority by straight-line distance. This needs a position no older than two minutes with accuracy of 100 m or better. Other contacts retain Circle order. Contact positions are never tracked. Cloud SMS eligibility is separate from call order.
 
 A departure needs at least four increasing GPS readings spanning 45 seconds, no gaps over 20 seconds, accuracy at most 35 m, and distance over both 60 m and twice the reported accuracy. Implausible walking jumps over 6 m/s reset the candidate. Duplicate/old readings cannot arm the timer. Selected entrances have exclusion buffers to accommodate route snapping.
 
-The candidate and route revision persist on the phone. The API independently validates the submitted trail, opt-in and selected window. An existing pending personal/route check-in is retained instead of creating a second deadline. A changed route or uncertain GPS resets the candidate.
+The candidate and route revision persist on the phone. The API independently validates the submitted trail, opt-in and selected window. An existing pending check-in retains its deadline. A departure during the waiting interval can bring the question forward and retains the earlier of the two deadlines. A safe answer restarts the chosen interval. A changed route or uncertain GPS resets the candidate.
 
 The pending screen and notification offer SAFE/SOS, an alternative route, and nearby places. **I'm safe · change my route** confirms safety before requesting a proposal; merely previewing an alternative does not cancel the timer. SAFE gives three minutes of departure grace. Accepting a new route resets detection and gives one minute of grace. Ending the journey cancels pending escalation and closes shared location access.
 

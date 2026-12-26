@@ -5,7 +5,7 @@ import androidx.room.*
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities=[ActiveTrip::class,SavedPlan::class,OutboxEvent::class,SavedIncident::class],version=2,exportSchema=true)
+@Database(entities=[ActiveTrip::class,SavedPlan::class,OutboxEvent::class,SavedIncident::class],version=3,exportSchema=true)
 @TypeConverters(Converters::class)
 abstract class AppDatabase: RoomDatabase() {
     abstract fun tripDao(): TripDao
@@ -24,9 +24,14 @@ abstract class AppDatabase: RoomDatabase() {
                 db.execSQL("CREATE TABLE IF NOT EXISTS sos_incidents (id TEXT NOT NULL PRIMARY KEY,json TEXT NOT NULL)")
             }
         }
+        val repeatMigration = object: Migration(2,3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE active_trip ADD COLUMN repeatSeconds INTEGER NOT NULL DEFAULT 0")
+            }
+        }
         fun get(ctx: Context): AppDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(ctx.applicationContext,AppDatabase::class.java,"sheshield.db")
-                .addMigrations(migration).build().also { instance=it }
+                .addMigrations(migration,repeatMigration).build().also { instance=it }
         }
     }
 }

@@ -1,0 +1,26 @@
+# Exotel in India · setup and migration
+
+**Current status on 13 December 2026.** The supplied checkout implements Twilio through n8n. The owner reports that the Twilio trial ended and Exotel verification is unfinished. No Exotel credentials, account state, external workflow or phone number were inspected. Completing KYC does not change the provider in this code.
+
+## Account steps
+
+1. Sign in directly to the Exotel dashboard. Check **My Account → Company Info** against the legal name and address on the documents. Open **My Account → KYC Docs** and follow the verification prompts for your entity. Use the [official document checklist](https://support.exotel.com/support/solutions/articles/35760-where-do-i-upload-my-kyc-verification-docs-and-what-documents-qualify-for-kyc-). Company and sole-proprietorship checklists differ. For example, the latter lists business registration evidence, proprietor PAN, address proof and a photograph. If this is a student project without a registered business, ask dashboard support which onboarding option applies before uploading anything. Keep documents and tokens out of chat, Git and the APK.
+2. [Exotel's trial guide](https://support.exotel.com/support/solutions/articles/3000019921-i-have-an-exotel-trial-account-how-do-i-test-it-out-or-how-do-i-get-started-with-my-exotel-trial-) limits outgoing calls before document submission to verified users added to the trial account. Check the trial balance and the account's actual restrictions. Use the recorded app rehearsal for a demonstration with no messages or calls.
+3. After approval, check **Manage → ExoPhones**. Confirm an outbound-capable number, its assigned call flow and approval for consent-based alert calls in India. The common sandbox number is a separate resource. [Exotel onboarding](https://docs.exotel.com/business-phone-system/onboarding?hl=en-IN) advises contacting support if approval has not arrived within 24 working hours or a number cannot be assigned.
+4. For Indian SMS, review [Exotel's DLT requirements](https://developer.exotel.com/docs/sms-api/overview). Obtain the entity ID, approved sender header and applicable template IDs. Ask Exotel to review the actual SOS, check-in, battery and private-link messages, including URL and variable rules. Voice approval alone does not establish SMS readiness.
+
+## Required implementation before switching on real alerts
+
+Keep `LIVE_ALERTS_ENABLED=false`, `LIVE_SMS_ENABLED=false` and `TRIAL_SYNC_VERIFIED_RECIPIENTS=false` during migration. Never insert Exotel tokens into Twilio fields. Use a separate disabled workflow and isolated test account. Retain existing sessions, active trips, history, contacts and pending attempts.
+
+| Component | Change required |
+|---|---|
+| `api/src/delivery.js` and `api/src/app.js` | Add explicit provider selection, channel-specific configuration and recipient consent checks. Bind each attempt to one provider. Keep the current claim-once and cancellation rules. Disable Twilio trial lookup for Exotel. |
+| `n8n/workflows/04_cloud_delivery_v2.json` | Duplicate the workflow in staging. Preserve authenticated claim and result calls. Replace Twilio calls with Exotel requests using credentials stored in n8n. Select the API region shown for the account. [Voice API](https://developer.exotel.com/docs/voice) describes connecting a number to a call flow and obtaining API credentials. |
+| Voice acknowledgement | Collect one explicit digit using a supported IVR flow. With [ExoML Gather](https://developer.exotel.com/docs/exoml/verbs/gather) the input is `DigitsPressed`. Only a verified, matching call with digit 1 should acknowledge. Call completion, a wrong digit or voicemail cannot acknowledge. Confirm the selected flow supports this callback with Exotel. |
+| Provider callbacks | Create separate HTTPS endpoints for Exotel. Confirm callback authentication with Exotel for the selected product. Match attempt and provider IDs and verify status through authenticated provider APIs where necessary. Reject unverified acknowledgements. Keep callback handling idempotent and reconcile uncertain sends without blindly redialling. See [callback fields](https://developer.exotel.com/docs/references/webhooks/) and [call details](https://developer.exotel.com/docs/voice-v1/api-reference/call-details). Twilio signatures, SID validation and TwiML responses are provider-specific. |
+| Android and readiness | Show separate voice and SMS eligibility, failed or uncertain outcomes and actual acknowledgement. Do not advertise delivery solely because flags are enabled. Keep the phone and configured API on the same running public HTTPS tunnel. |
+
+## Acceptance before live use
+
+Test with mocks first. Then obtain explicit approval for a small test with consenting recipients only. Verify wrong digit, no answer, busy, callback retries, out-of-order events, uncertain requests, cancellation during dispatch, expired links, a second recipient and SMS failure. Check the phone, server and provider records agree. Confirm that an SMS delivery receipt never resolves a check-in. Test any device-SIM fallback separately to avoid duplicate messages. Keep automatic delivery disabled if any channel remains uncertain.

@@ -10,6 +10,15 @@ object RouteEvidenceDialog {
     fun show(c:Context,route:RouteOption){
         val body=Ui.col(c,22)
         if(route.isDemoData)body.addView(Ui.badge(c,"FICTIONAL EVIDENCE · RECORDED DEMO"))
+        route.decision?.takeIf{route.isDemoData&&it.basis=="RECORDED_CONDITIONS"}?.let{comparison->
+            body.addView(Ui.section(c,"Evening walk simulation"))
+            body.addView(Ui.text(c,comparison.summary,16,true))
+            comparison.reasons.orEmpty().forEach { reason ->
+                body.addView(Ui.space(c,8))
+                body.addView(Ui.text(c,reason.text,14))
+            }
+            body.addView(Ui.space(c,14))
+        }
         route.preview?.let{p->
             body.addView(Ui.badge(c,"SYNTHETIC CONDITIONS · LIVE ROUTE"))
             body.addView(Ui.card(c,Ui.rowItem(c,p.label,ConditionPreviewUi.detail(p),R.drawable.ic_walk){ConditionPreviewUi.show(c,p)}))

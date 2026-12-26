@@ -42,7 +42,7 @@ object BatteryProtection {
         val preview=Ui.text(c,"",14);body.addView(preview)
         val dialog=Ui.dialog(c).setTitle("Battery protection demo").setView(Ui.scroll(c,body)).setPositiveButton("Close",null).create()
         var polling:Job?=null
-        if(recipient==null)body.addView(Ui.button(c,"Send a real demo SMS",true){
+        if(recipient==null&&!repo.demo())body.addView(Ui.button(c,"Send a real demo SMS",true){
             val circle=repo.contacts()
             if(circle.isEmpty()){Ui.error(c,"Add someone to your Circle to receive the demo SMS.");return@button}
             Ui.dialog(c).setTitle("Choose a demo recipient").setItems(circle.map{"${it.name} · •••• ${it.phone.takeLast(4)}"}.toTypedArray()){_,index->

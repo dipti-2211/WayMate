@@ -27,7 +27,7 @@ try {
   token = session.session_token;
   if (!token) throw Error('Enrollment did not return a session.');
   console.log('Enrollment verified; credentials are hidden.');
-  const result = await call('GET', '/v1/places?q=Indian%20Museum%20Kolkata');
+  const result = await call('POST', '/v1/places',{q:'Indian Museum Kolkata'});
   if (!result.places?.length) throw Error('Place search returned no results.');
   console.log('Place search verified:', result.places.length, 'matches.');
   const plan = await call('POST', '/v1/plans', {

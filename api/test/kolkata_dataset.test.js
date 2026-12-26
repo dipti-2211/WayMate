@@ -19,3 +19,22 @@ test('city-wide facility extract provides source-linked police and hospitals bey
  assert.ok(r.environment.help_places.some(p=>p.category==='police'));assert.ok(r.environment.help_places.length<=8);assert.equal(r.environment.activity,'UNKNOWN');
  assert.ok(r.environment.help_places.every(p=>p.source_url.startsWith('https://www.openstreetmap.org/')&&p.assistance_status==='UNCONFIRMED'));
 });
+
+test('service readiness distinguishes old, recent and missing walking snapshots',async()=>{
+ const {buildApp}=await import('../src/app.js');
+ let time=now;
+ const app=buildApp({disableWorker:true,now:()=>time,config:{
+  INCIDENT_DATA_PATH:new URL('../../evidence/kolkata/reports.v4.json',import.meta.url),
+  WALKING_DATA_PATH:new URL('../../evidence/kolkata/environment/walking.v1.json',import.meta.url)}});
+ try{
+  const ready=async()=>(await app.inject('/ready')).json();
+  const recent=await ready();
+  assert.equal(recent.evidence_context,10);assert.equal(recent.street_reports,0);
+  assert.equal(recent.walking_data,'CURRENT');
+  time+=31*86400000;
+  assert.equal((await ready()).walking_data,'STALE');
+ }finally{await app.close();}
+ const empty=buildApp({disableWorker:true,config:{WALKING_DATA_PATH:'',INCIDENT_DATA_PATH:''}});
+ try{assert.equal((await empty.inject('/ready')).json().walking_data,'UNAVAILABLE');}
+ finally{await empty.close();}
+});

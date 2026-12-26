@@ -4,7 +4,7 @@ export async function fetchJson(url,options={},timeout=15000,policy={}) {
   const attempts=policy.singleAttempt?1:2;
   for(let attempt=0;attempt<attempts;attempt++){
     try{
-      const r=await fetch(url,{...options,signal:AbortSignal.timeout(timeout)});
+      const r=await fetch(url,{...options,redirect:"error",signal:AbortSignal.timeout(timeout)});
       if(!r.ok){
         // Routing calculations have no delivery side effects. Retry one transient gateway failure,
         // but do not retry bad credentials, invalid requests or provider rate limits.
@@ -48,7 +48,7 @@ export async function routeLive(origin,destination,key,options={},request=fetchJ
   const body={coordinates:options.via?[origin,options.via,destination]:[origin,destination],instructions:true};
   if(!options.via)body.alternative_routes={target_count:3,share_factor:.8,weight_factor:1.6};
   if(options.avoid_polygons)body.options={avoid_polygons:options.avoid_polygons};
-  const calculate=(payload,timeout)=>request('https://api.openrouteservice.org/v2/directions/foot-walking/geojson',{method:'POST',headers:{Authorization:key,'Content-Type':'application/json'},body:JSON.stringify(payload)},timeout,{singleAttempt:true});
+  const calculate=(payload,timeout)=>request('https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson',{method:'POST',headers:{Authorization:key,'Content-Type':'application/json'},body:JSON.stringify(payload)},timeout,{singleAttempt:true});
   const transient=e=>e.code==='PROVIDER_UNAVAILABLE'||/^Provider returned HTTP (502|503|504)\./.test(e.message);
   let response,reduced=false;
   try{response=await calculate(body,10000);}
@@ -75,14 +75,14 @@ export async function routeLive(origin,destination,key,options={},request=fetchJ
 export async function searchPlaces(q,key,request=fetchJson) {
   if(q.length<3)return [];
   // Greater Kolkata, including Howrah and the airport. A focus point alone is not a filter.
-  const within=places=>places.filter(p=>p.label&&Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)&&p.latitude>=22.35&&p.latitude<=22.80&&p.longitude>=88.15&&p.longitude<=88.60);
-  const terms=q.toLowerCase().split(/[^a-z0-9]+/).filter(t=>t&&!['kolkata','calcutta','india','west','bengal','wb'].includes(t));
+  const within=places=>places.filter(p=>typeof p.label==='string'&&p.label.trim()&&Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)&&p.latitude>=22.35&&p.latitude<=22.80&&p.longitude>=88.15&&p.longitude<=88.60);
+  const terms=q.normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}\p{M}]+/u).filter(t=>t&&!['kolkata','calcutta','india','west','bengal','wb'].includes(t));
   if(key)try{
     // Try the independent fallback on primary failure as well as missing matches.
     // One bounded attempt per provider keeps the total below Android's 25-second timeout.
-    const body=await request(`https://api.openrouteservice.org/geocode/search?text=${encodeURIComponent(q)}&boundary.country=IND&boundary.rect.min_lon=88.15&boundary.rect.min_lat=22.35&boundary.rect.max_lon=88.60&boundary.rect.max_lat=22.80&focus.point.lat=22.56&focus.point.lon=88.35&size=6`,{headers:{Authorization:key}},7000,{singleAttempt:true});
+    const body=await request(`https://api.heigit.org/pelias/v1/search?text=${encodeURIComponent(q)}&boundary.country=IND&boundary.rect.min_lon=88.15&boundary.rect.min_lat=22.35&boundary.rect.max_lon=88.60&boundary.rect.max_lat=22.80&focus.point.lat=22.56&focus.point.lon=88.35&size=6`,{headers:{Authorization:key}},7000,{singleAttempt:true});
     const places=within((body.features||[]).map(f=>({id:f.properties?.id,label:f.properties?.label,latitude:f.geometry?.coordinates?.[1],longitude:f.geometry?.coordinates?.[0]})));
-    const matches=places.filter(p=>terms.every(t=>p.label.toLowerCase().includes(t)));
+    const matches=places.filter(p=>terms.every(t=>p.label.normalize('NFC').toLowerCase().includes(t)));
     if(matches.length)return matches;
   }catch{/* A provider failure must not prevent the other provider from searching. */}
   let body;

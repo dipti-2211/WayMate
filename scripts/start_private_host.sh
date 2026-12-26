@@ -25,7 +25,8 @@ docker run --rm --network none --user "$(id -u):$(id -g)" --cap-drop ALL --secur
     cp -R /input/api /input/evidence /input/n8n /input/demo /input/android /input/deploy /input/scripts .
     ln -s /app/node_modules api/node_modules
     cd api
-    node --test --test-isolation=none test/*.test.js'
+    # Never use the runtime database volume for tests.
+    DATABASE_PATH=:memory: node --test --test-isolation=none test/*.test.js'
 if [[ "${1:-}" == "--test-only" ]]; then echo "Isolated server checks passed."; exit 0; fi
 [[ $# == 0 ]] || die "Unknown argument."
 read -r -p "Public DNS hostname pointing to this server (no https://) > " domain

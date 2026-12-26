@@ -10,6 +10,7 @@ function harness(t,opts={}){
   let time=now;
   const calls=[],callId=randomUUID(),request=randomUUID();
   const app=buildApp({disableWorker:true,now:()=>time,config:{
+    DATABASE_PATH:':memory:',
     VOICE_PROVIDER:'plivo',SOS_CHANNEL:'voice',LIVE_ALERTS_ENABLED:'true',LIVE_SMS_ENABLED:'false',
     PUBLIC_BASE_URL:base,PLIVO_AUTH_ID:'MOCK123456',PLIVO_AUTH_TOKEN:token,PLIVO_FROM_NUMBER:sender,
     PLIVO_APPROVED_CONTACTS:JSON.stringify({[owner]:[first.phone,second.phone]}),...opts.config

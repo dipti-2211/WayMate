@@ -8,13 +8,15 @@ jobs:
       fail-fast: false
       matrix:
         pages: [4096, 16384]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       EXPECTED_PAGE_SIZE: ${{ matrix.pages }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with: {persist-credentials: false}
+      - name: Locate Android command-line tools
+        run: bash scripts/android_ci_path.sh
       - name: Install a disposable Android image
         run: |
           set -euo pipefail

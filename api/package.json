@@ -14,7 +14,7 @@
     "import:sqlite": "node src/import_sqlite.js"
   },
   "dependencies": {
-    "fastify": "^5.6.2",
+    "fastify": "^5.12.10",
     "opening_hours": "3.15.0",
     "suncalc": "2.1.0",
     "postgres": "3.4.7"
